@@ -108,6 +108,7 @@ function buildLapGapSummary(passedLapNum) {
   });
   var rkIdx = all.findIndex(function(x) { return x.isPlayer; });
   var rk = rkIdx + 1;
+  if (window.kidsModeActive === true) return "いまは " + rk + "いだよ";
   var parts = [rk + "位/" + all.length + "台"];
   if (rkIdx > 0) {
     var ahead = all[rkIdx - 1];

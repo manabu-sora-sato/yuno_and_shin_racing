@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.33</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.34</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -121,15 +121,17 @@
     if (screen === "controls") {
       root.innerHTML =
         '<section class="kids-card kids-controls-card">' +
-          '<h2>キーの つかいかた</h2>' +
-          '<p class="kids-lead">このキーを おすと、こんなうごきになるよ！</p>' +
+          '<h2>くるまの そうさ</h2>' +
+          '<p class="kids-lead">キーの つかいかたと、くるまの ゲージを おぼえよう！</p>' +
           '<div class="kids-control-list">' +
             '<div class="kids-control-item"><b class="kids-control-key">↑</b><span><strong>アクセル</strong>：くるまが まえにすすむよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key">←</b><span><strong>ひだり</strong>：くるまが ひだりに まがるよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key">→</b><span><strong>みぎ</strong>：くるまが みぎに まがるよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">Space</b><span><strong>ブースト</strong>：アクセルを おしながら つかうと はやくなるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">Space</b><span><strong>ブースト</strong>：アクセルと いっしょに おすと はやくなるよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-durability-key">たいきゅう</b><span><strong>たいきゅうゲージ</strong>：ぶつかると へっていくよ。のこりに きをつけよう。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">ブースト</b><span><strong>ブーストゲージ</strong>：つかうと へるよ。ゲージを みながら つかおう。</span></div>' +
           '</div>' +
           '<p class="kids-note">スマホ・タブレットは、がめんの下にある そうさボタンをつかってね。</p>' +
           makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +
@@ -450,6 +452,8 @@
 
     applyTabletPreference();
     showScreen("title");
+    // キッズ版タイトルを用意してから通常版の初期非表示を解除します。
+    document.documentElement.classList.remove("kids-startup");
 
     // レース終了後は通常版の設定画面ではなくキッズ版タイトルへ戻します。
     if (typeof returnToSetupScreen === "function") {

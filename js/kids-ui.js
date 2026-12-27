@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.20
+ * Version: 0.21
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -90,7 +90,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.20</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.21</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -419,13 +419,13 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
-            '<div class="kids-message-frame">すばらしい はしりだったね！<br>3人が ヘルメットを とると……</div>' +
+            '<div class="kids-message-frame">すばらしい はしりだったね！</div>' +
           '</div>';
       } else if (step === 2) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
-            '<div class="kids-message-frame">こんかいの ゆうしょうは<br>' + (window.kidsSelectedCharacter === "brother" ? "しんさんです！" : "ゆのさんです！") + '<br>おめでとうございます！</div>' +
+            '<div class="kids-message-frame">なんと レーサーは<br>おかあさん、おとうさん、おじさんだった！</div>' +
           '</div>';
       } else if (step === 3) {
         bodyEl.innerHTML =
@@ -441,6 +441,7 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image kids-winner-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
+            '<div class="kids-message-frame">こんかいの ゆうしょうは<br>' + (window.kidsSelectedCharacter === "brother" ? "しんさんです！" : "ゆのさんです！") + '<br>おめでとうございます！</div>' +
           '</div>';
       } else {
         bodyEl.innerHTML =

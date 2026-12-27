@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.21
+ * Version: 0.22
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -9,6 +9,21 @@
 
   // ヒント本文はユーザー提供分のみ登録します。空配列の間はヒント画面を出しません。
   window.kidsRetireHints = window.kidsRetireHints || [];
+  window.kidsHardFinishHints = [
+    "ブーストがとてもだいじ。うまくつかおう。",
+    "スタートはゆっくりでもいいからぶつからないことがたいせつです。",
+    "ブーストはいちどへっても、はしっていればかいふくするよ。",
+    "ダメージがたまりすぎるとくるまがこわれてリタイアになるよ。",
+    "ダメージははしっていればすこしずつかいふくするよ。",
+    "こんざつしているときにはブーストでにげよう。",
+    "いつもぜんりょくではしるひつようはないよ。あぶないときはアクセルをゆるめよう。",
+    "コースのそとにでると、くるまのそくどが大きくおちるよ。",
+    "みどりがいちばんはやいよ。",
+    "ハンドルはすこしずつおしてみよう。おしすぎるとコースアウトするよ。",
+    "コースをおぼえるとはしるのがらくになるよ。",
+    "おいぬきのときにブーストをつかえばぶつかりにくくなるかも。",
+    "うまくいかないときはおじさんにそうだんしよう。"
+  ];
   var selectedCharacter = "sister";
   var selectedDifficulty = "easy";
   var selectedCarType = "std";
@@ -90,13 +105,31 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.21</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.22</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice kids-character-yuno" data-action="choose-sister"><strong>ユノ</strong></button>' +
             '<button type="button" class="kids-choice kids-character-shin" data-action="choose-brother"><strong>シン</strong></button>' +
           '</div>' + makeButton("せってい", "open-config", "kids-secondary") +
+        '</section>';
+      return;
+    }
+
+    if (screen === "controls") {
+      root.innerHTML =
+        '<section class="kids-card kids-controls-card">' +
+          '<h2>そうさを おぼえよう！</h2>' +
+          '<p class="kids-lead">レースでは このボタンをつかうよ</p>' +
+          '<div class="kids-control-list">' +
+            '<div class="kids-control-item"><b class="kids-control-key">ACCEL</b><span><strong>アクセル</strong>：おして はしろう！<small>キーボード：↑ または W</small></span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">◀ ▶</b><span><strong>ひだり・みぎ</strong>：ハンドルをきろう！<small>キーボード：← → または A・D</small></span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">▲ BOOST</b><span><strong>ブースト</strong>：つかうと はやくなるよ！<small>キーボード：スペースキー</small></span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">BRAKE</b><span><strong>ブレーキ</strong>：スピードを おとそう！<small>キーボード：↓ または S</small></span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">3びょう</b><span><strong>リタイア</strong>：ブレーキを3びょう おしつづけると レースをやめるよ。</span></div>' +
+          '</div>' +
+          '<p class="kids-note">スマホ・タブレットは、画面の下にあるボタンをつかってね。</p>' +
+          makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +
         '</section>';
       return;
     }
@@ -299,8 +332,8 @@
       case "open-mode": showScreen("mode"); break;
       case "choose-story": selectedMode = "story"; selectedCarType = "std"; showScreen("difficulty"); break;
       case "choose-free": if (getProgress().hardCleared) { selectedMode = "free"; showScreen("machine"); } break;
-      case "choose-sister": selectedCharacter = "sister"; selectedMode = "story"; showScreen("mode"); break;
-      case "choose-brother": selectedCharacter = "brother"; selectedMode = "story"; showScreen("mode"); break;
+      case "choose-sister": selectedCharacter = "sister"; selectedMode = "story"; showScreen("controls"); break;
+      case "choose-brother": selectedCharacter = "brother"; selectedMode = "story"; showScreen("controls"); break;
       case "open-character": showScreen("character"); break;
       case "open-machine": showScreen("machine"); break;
       case "choose-car-std": selectedCarType = "std"; showScreen("machine"); break;
@@ -393,8 +426,12 @@
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank === 1 &&
         window.raceResultState.maxStep === 5;
+      var isHardLowerFinish = window.kidsModeActive === true &&
+        window.kidsSelectedDifficulty === "hard" &&
+        player && player.finished && !player.retired && player.rank > 1 &&
+        window.raceResultState.maxStep === 2;
 
-      if (!isKidsVictory) {
+      if (!isKidsVictory && !isHardLowerFinish) {
         if (typeof originalRenderRaceResultStep === "function") originalRenderRaceResultStep();
         return;
       }
@@ -413,9 +450,23 @@
       if (subEl) subEl.textContent = "";
       if (prevBtn) prevBtn.style.display = "none";
       if (finishBtn) finishBtn.style.display = "none";
-      titleEl.textContent = step === 1 ? "優勝おめでとう！" : "優勝記念";
+      titleEl.textContent = isHardLowerFinish ? (step === 1 ? "レースけっか" : "れんしゅうのヒント") : (step === 1 ? "優勝おめでとう！" : "優勝記念");
 
-      if (step === 1) {
+      if (isHardLowerFinish && step === 1) {
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
+            '<div class="kids-message-frame">まだまだ れんしゅうが たりないな。<br>つぎは がんばってね。</div>' +
+          '</div>';
+      } else if (isHardLowerFinish && step === 2) {
+        var hints = window.kidsHardFinishHints || [];
+        var hint = hints.length ? hints[Math.floor(Math.random() * hints.length)] : "";
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
+            '<div class="kids-message-frame"><strong>ヒント</strong><br>' + hint + '</div>' +
+          '</div>';
+      } else if (step === 1) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
@@ -463,6 +514,11 @@
       if (isKidsVictory) {
         window.raceResultState.step = 1;
         window.raceResultState.maxStep = 5;
+        window.renderRaceResultStep();
+      } else if (window.kidsModeActive === true && player && player.finished && !player.retired &&
+        window.kidsSelectedDifficulty === "hard" && player.rank > 1) {
+        window.raceResultState.step = 1;
+        window.raceResultState.maxStep = 2;
         window.renderRaceResultStep();
       } else if (window.kidsModeActive === true && player && player.retired) {
         var availableHints = Array.isArray(window.kidsRetireHints)

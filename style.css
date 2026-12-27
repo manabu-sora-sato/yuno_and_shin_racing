@@ -502,3 +502,10 @@ body.kids-racing #tireConditionGroup{display:none!important}
   .kids-start-name-yuno{left:18%}
   .kids-start-name-shin{right:18%}
 }
+
+
+/* Kids Edition v0.25: 未解放の難易度を視覚的にロック */
+.kids-choice.kids-choice-locked,.kids-choice:disabled{background:#d9dee6!important;border-color:#aab4c2!important;color:#687386!important;box-shadow:0 4px 0 #9aa5b4!important;cursor:not-allowed!important;filter:grayscale(1);opacity:.58;}
+.kids-choice.kids-choice-locked strong,.kids-choice:disabled strong{color:#687386!important;}
+.kids-choice.kids-choice-locked span,.kids-choice:disabled span{color:#778294!important;}
+.kids-choice.kids-choice-locked:after{content:"🔒 まだ あそべないよ";display:block;margin-top:5px;font-size:13px;font-weight:900;color:#596579;}

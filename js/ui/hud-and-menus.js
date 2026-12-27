@@ -1057,6 +1057,10 @@ function draw(now) {
     else { turboDisplay.textContent = tbp + "%"; turboBar.style.width = tbp + "%"; }
     bodyDisplay.textContent = bhp + "%"; bodyBar.style.width = bhp + "%";
     tireDisplay.textContent = tp + "%"; tireBar.style.width = tp + "%";
+    var kbv = document.getElementById("kidsBodyValue"), kbb = document.getElementById("kidsBodyBar");
+    var ktv = document.getElementById("kidsBoostValue"), ktb = document.getElementById("kidsBoostBar");
+    if (kbv) kbv.textContent = bhp + "%"; if (kbb) kbb.style.width = bhp + "%";
+    if (ktv) ktv.textContent = tbp + "%"; if (ktb) ktb.style.width = tbp + "%";
     applyConditionStyle(bodyDisplay, bhp, effectiveNow);
     applyConditionStyle(tireDisplay, tp, effectiveNow);
   }

@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.24
+ * Version: 0.25
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -105,7 +105,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=025" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.24</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.25</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -207,7 +207,7 @@
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
-            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled" : "") + '>' +
+            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + (!getProgress().easyCleared ? " kids-choice-locked" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled aria-disabled=\"true\"" : "") + '>' +
               '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
           (selectedMode === "story" ? "" : makeButton("つぎへ", "open-course", "kids-primary")) +
@@ -454,11 +454,13 @@
       var finishBtn = document.getElementById("resultFinishBtn");
       if (!titleEl || !bodyEl || !nextBtn) return;
 
-      if (badgeEl) badgeEl.textContent = "";
-      if (subEl) subEl.textContent = "";
+      if (badgeEl) badgeEl.style.display = "none";
+      if (subEl) subEl.style.display = "none";
       if (prevBtn) prevBtn.style.display = "none";
       if (finishBtn) finishBtn.style.display = "none";
-      titleEl.textContent = isHardLowerFinish ? (step === 1 ? "レースけっか" : "れんしゅうのヒント") : (step === 1 ? "優勝おめでとう！" : "優勝記念");
+      var headerEl = titleEl.closest(".raceResultHeader");
+      if (headerEl) headerEl.style.display = "none";
+      titleEl.textContent = "";
 
       if (isHardLowerFinish && step === 1) {
         bodyEl.innerHTML =
@@ -478,13 +480,13 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
-            '<div class="kids-message-frame">すばらしい はしりだったね！</div>' +
+            '<div class="kids-message-frame">すばらしい はしりだったね！<br>優勝おめでとう！</div>' +
           '</div>';
       } else if (step === 2) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
-            '<div class="kids-message-frame">なんと レーサーは<br>おかあさん、おとうさん、おじさんだった！</div>' +
+            '<div class="kids-message-frame">ヘルメットを とってみると……<br>なんと レーサーは<br>おかあさん、おとうさん、おじさんだった！</div>' +
           '</div>';
       } else if (step === 3) {
         bodyEl.innerHTML =
@@ -502,12 +504,15 @@
             '<img class="kids-story-image kids-winner-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
             '<div class="kids-message-frame">こんかいの ゆうしょうは<br>' + (window.kidsSelectedCharacter === "brother" ? "しんさんです！" : "ゆのさんです！") + '<br>おめでとうございます！</div>' +
           '</div>';
-      } else {
+      } else if (step === 5) {
         bodyEl.innerHTML =
           '<div class="kids-prize-scene"><img class="kids-prize-card" src="img/card.jpeg" alt="記念品のカード"><div class="kids-message-frame">おじさんから プレゼントがあるよ！<br>このがめんを おじさんにみせてね。</div></div>';
+      } else {
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene"><div class="kids-message-frame">フリーレースで<br>あそべるようになったよ！</div></div>';
       }
 
-      nextBtn.textContent = isHardLowerFinish ? (step < 2 ? "つぎへ" : "もどる") : (step < 5 ? "次へ" : "戻る");
+      nextBtn.textContent = isHardLowerFinish ? (step < 2 ? "つぎへ" : "もどる") : (step < 6 ? "次へ" : "戻る");
       bodyEl.scrollTop = 0;
     };
 
@@ -521,7 +526,7 @@
         player && player.finished && !player.retired && player.rank === 1;
       if (isKidsVictory) {
         window.raceResultState.step = 1;
-        window.raceResultState.maxStep = 5;
+        window.raceResultState.maxStep = 6;
         window.renderRaceResultStep();
       } else if (window.kidsModeActive === true && player && player.finished && !player.retired &&
         window.kidsSelectedDifficulty === "hard" && player.rank > 1) {

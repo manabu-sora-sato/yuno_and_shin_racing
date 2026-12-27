@@ -429,7 +429,7 @@ function initGrid() {
     gridSlots.push(getGridPosByRank(g));
   }
 
-  var playerGridRank = (window.kidsModeActive === true) ? 0 : getQualifyingGridRank("PLAYER");
+  var playerGridRank = getQualifyingGridRank("PLAYER"); // 予選なしの場合は従来どおり最後尾を既定位置にします。
   if (playerGridRank < 0 || playerGridRank >= totalGrid) playerGridRank = totalGrid - 1;
   var pSlot = gridSlots[playerGridRank];
   player = {

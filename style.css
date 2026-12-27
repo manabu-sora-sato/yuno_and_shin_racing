@@ -526,3 +526,43 @@ html.kids-startup #kidsFlow{visibility:visible!important}
   .kids-controls-card .kids-control-item strong{font-size:14px}
   .kids-controls-card .kids-control-key.kids-durability-key{font-size:11px}
 }
+
+
+/* v0.35: 操作説明内の耐久・ブースト表示をレースHUDと同じゲージ色に統一 */
+.kids-controls-card .kids-explain-gauge{
+  flex-direction:column;
+  flex:0 0 100px;
+  min-height:52px;
+  gap:5px;
+  padding:6px 8px;
+  border:2px solid #fff;
+  border-radius:10px;
+  background:rgba(15,27,44,.9);
+  color:#fff;
+  font-size:13px;
+  line-height:1;
+}
+.kids-controls-card .kids-explain-gauge>span{font-weight:900}
+.kids-controls-card .kids-explain-gauge .kids-gauge-track{
+  display:block;
+  width:100%;
+  height:9px;
+  border-width:1px;
+}
+.kids-controls-card .kids-explain-durability .kids-gauge-track>i{
+  width:72%;
+  background:#ff6262;
+}
+.kids-controls-card .kids-explain-boost .kids-gauge-track>i{
+  width:72%;
+  background:#58a6ff;
+}
+@media(max-width:560px){
+  .kids-controls-card .kids-explain-gauge{
+    flex:0 0 66px;
+    min-height:48px;
+    padding:5px;
+    font-size:11px;
+  }
+  .kids-controls-card .kids-explain-gauge .kids-gauge-track{height:8px}
+}

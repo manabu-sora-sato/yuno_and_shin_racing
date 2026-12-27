@@ -502,7 +502,7 @@ function drawHudRank(all, rk) {
   ctx.fillStyle = "rgba(13,17,23,0.86)"; ctx.fillRect(10, 12, 216, bh);
   ctx.strokeStyle = "#444c56"; ctx.lineWidth = 1.5; ctx.strokeRect(10, 12, 216, bh);
   ctx.textAlign = "left"; ctx.font = "bold 12px sans-serif"; ctx.fillStyle = "#8b949e";
-  ctx.fillText("POS " + rk + "/" + all.length + (rivals.length === 0 ? " (ソロ)" : " (前後マシン)"), 20, 30);
+  ctx.fillText(window.kidsModeActive === true ? ("じゅんい " + rk + "/" + all.length) : ("POS " + rk + "/" + all.length + (rivals.length === 0 ? " (ソロ)" : " (前後マシン)")), 20, 30);
   for (var i = s; i <= e; i++) {
     var item = all[i], ry = 52 + (i - s) * 26, isMe = item.isPlayer;
     if (isMe) { ctx.fillStyle = "rgba(31,111,235,0.35)"; ctx.fillRect(14, ry - 15, 208, 21); }
@@ -518,9 +518,9 @@ function drawHudRank(all, rk) {
       ctx.fillStyle = "#f2cc60";
       ctx.fillText(curLap + "/" + formatLapsLabel(LAPS), 216, ry);
     } else if (item.retired) {
-      ctx.fillStyle = "#f85149"; ctx.fillText("OUT", 216, ry);
+      ctx.fillStyle = "#f85149"; ctx.fillText(window.kidsModeActive === true ? "リタイア" : "OUT", 216, ry);
     } else if (item.finished) {
-      ctx.fillStyle = "#7ee787"; ctx.fillText("GOAL", 216, ry);
+      ctx.fillStyle = "#7ee787"; ctx.fillText(window.kidsModeActive === true ? "ゴール" : "GOAL", 216, ry);
     } else {
       var dm = Math.round(getDisplayDistanceMeters(item.z - player.z));
       ctx.fillStyle = dm > 0 ? "#ff7b72" : "#7ee787";
@@ -978,7 +978,7 @@ function draw(now) {
       ctx.textAlign = "center";
       ctx.fillStyle = "#ff7b72";
       ctx.font = "bold 22px sans-serif";
-      ctx.fillText("RETIRED", W / 2, 100);
+      ctx.fillText(window.kidsModeActive === true ? "リタイア" : "RETIRED", W / 2, 100);
       ctx.fillStyle = "#c9d1d9";
       ctx.font = "13px sans-serif";
       ctx.fillText("リタイア処理中...", W / 2, 122);
@@ -1015,9 +1015,9 @@ function draw(now) {
     drawRaceResultTable(all, crs);
   }
   if (frameCnt % 3 === 0) {
-    eventDisplay.textContent = "第" + ((courses[ck] && courses[ck].round) || 1) + "戦";
+    eventDisplay.textContent = window.kidsModeActive === true ? "レース" : ("第" + ((courses[ck] && courses[ck].round) || 1) + "戦");
     raceCourseDisplay.textContent = (courses[ck] && courses[ck].name) ? courses[ck].name : ck;
-    rankDisplay.textContent = (phase === "qualifying") ? "予選タイムアタック" : (rk + "位 / " + all.length + "台");
+    rankDisplay.textContent = window.kidsModeActive === true ? (rk + "い / " + all.length + "だい") : ((phase === "qualifying") ? "予選タイムアタック" : (rk + "位 / " + all.length + "台"));
     var cl = Math.floor(player.z / LAP) + 1;
     if (isFinite(LAPS)) cl = Math.min(LAPS, cl);
     if (phase === "qualifying") {
@@ -1025,24 +1025,24 @@ function draw(now) {
     } else if (phase === "qualifying_result") {
       lapDisplay.textContent = "予選終了";
     } else if (phase === "retired") {
-      lapDisplay.textContent = "リタイア";
+      lapDisplay.textContent = window.kidsModeActive === true ? "リタイア" : "リタイア";
     } else if (player.finished) {
-      lapDisplay.textContent = "ゴール";
+      lapDisplay.textContent = window.kidsModeActive === true ? "ゴール！" : "ゴール";
     } else {
       var remainingLapsText = isFinite(LAPS) ? Math.max(0, LAPS - cl) : "∞";
       lapDisplay.textContent = cl + "しゅうめ、のこり" + remainingLapsText + "しゅう";
     }
-    spdDisplay.textContent = Math.round(player.speed * KMH_SCALE * getDisplaySpeedScale()) + " km/h";
-    var stLabel = (onPuddle ? "水たまり走行(大雨相当)!" : (slip ? "スリップストリーム!" : "通常走行")) + " [" + (onPuddle ? "大雨(水たまり)" : wInfo.label) + "]";
+    spdDisplay.textContent = Math.round(player.speed * KMH_SCALE * getDisplaySpeedScale()) + (window.kidsModeActive === true ? " キロ" : " km/h");
+    var stLabel = window.kidsModeActive === true ? (onPuddle ? "みずたまり" : (slip ? "スリップしているよ" : "ふつうにはしっているよ")) : ((onPuddle ? "水たまり走行(大雨相当)!" : (slip ? "スリップストリーム!" : "通常走行")) + " [" + (onPuddle ? "大雨(水たまり)" : wInfo.label) + "]");
     if (phase === "qualifying") {
       stLabel = qualifyingStopTimer > 0 ? ("終了判定中 " + qualifyingStopTimer.toFixed(1) + " / 3.0秒") : "予選タイムアタック";
     } else if (phase === "retired") stLabel = "リタイア";
     else if (player.finished) {
-      stLabel = (!isFinite(LAPS) || isNextActionButtonEnabled()) ? "完走（ウイニングラン）" : "他車結果集計中";
+      stLabel = window.kidsModeActive === true ? "ゴール！" : ((!isFinite(LAPS) || isNextActionButtonEnabled()) ? "完走（ウイニングラン）" : "他車結果集計中");
     }
-    else if (player.pitMode === "entering") stLabel = "ピット進入中";
-    else if (player.pitMode === "stopped") stLabel = "ピット作業中";
-    else if (player.pitMode === "exiting") stLabel = "ピット発進合流中";
+    else if (player.pitMode === "entering") stLabel = window.kidsModeActive === true ? "ピットにはいるよ" : "ピット進入中";
+    else if (player.pitMode === "stopped") stLabel = window.kidsModeActive === true ? "くるまをなおしているよ" : "ピット作業中";
+    else if (player.pitMode === "exiting") stLabel = window.kidsModeActive === true ? "コースにもどるよ" : "ピット発進合流中";
     slipDisplay.textContent = stLabel;
     slipDisplay.style.color = (phase === "retired") ? "#ff7b72" : ((player.finished || player.pitMode !== "none") ? "#7ee787" : (slip ? "#79c0ff" : "#e6edf3"));
     if (phase === "qualifying" && !qualifyingTimingStarted) {

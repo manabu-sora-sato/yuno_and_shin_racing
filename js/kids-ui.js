@@ -211,7 +211,7 @@
     if (!courseSelect || !carSelect || !diffSelect || typeof syncDesc !== "function") return;
 
     // キッズ版の基本ルールを毎回ここで強制します。
-    selectedCourse = "mix"; // ストーリーは標準ミックス1コース。
+    if (selectedMode === "story") selectedCourse = "mix"; // ストーリーは標準ミックス固定。フリーは選択コースを使います。
     courseSelect.value = selectedCourse;
     carSelect.value = selectedCarType;
     diffSelect.value = selectedDifficulty;

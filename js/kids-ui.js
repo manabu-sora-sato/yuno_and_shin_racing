@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.04
+ * Version: 0.05
  * 第1段階：タイトルからレース開始までの画面遷移を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -14,7 +14,7 @@
   var selectedMode = "story";
   var selectedCourse = "mix";
   var tabletControlsEnabled = true;
-  var storyCleared = false; // ストーリー進行・解放処理は後続段階で実装します。
+  var progress = { easyCleared: false, hardCleared: false };
   var root = null;
   var originalReturnToSetupScreen = null;
 
@@ -24,6 +24,39 @@
       tabletControlsEnabled = saved.tabletControls !== false;
     } catch (e) {
       tabletControlsEnabled = true;
+    }
+  }
+
+  function loadProgress() {
+    try {
+      var saved = JSON.parse(localStorage.getItem("yunoShinKidsProgress") || "{}");
+      progress.easyCleared = saved.easyCleared === true;
+      progress.hardCleared = saved.hardCleared === true;
+      if (progress.hardCleared) progress.easyCleared = true;
+    } catch (e) {
+      progress = { easyCleared: false, hardCleared: false };
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem("yunoShinKidsProgress", JSON.stringify(progress));
+    } catch (e) {
+      // 保存できない環境では、このページを開いている間だけ解放状態を保持します。
+    }
+  }
+
+  function recordStoryResult() {
+    if (selectedMode !== "story" || typeof raceResultState === "undefined" || !raceResultState.summary) return;
+    var player = raceResultState.summary.playerEntry;
+    if (!player || player.retired || !player.finished || player.rank !== 1) return;
+    if (selectedDifficulty === "easy" && !progress.easyCleared) {
+      progress.easyCleared = true;
+      saveProgress();
+    } else if (selectedDifficulty === "hard" && !progress.hardCleared) {
+      progress.easyCleared = true;
+      progress.hardCleared = true;
+      saveProgress();
     }
   }
 
@@ -81,7 +114,9 @@
           '<h2>どのレースにする？</h2>' +
           '<p class="kids-lead">まずは ストーリーに ちょうせん！</p>' +
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
-          '<div class="kids-locked"><strong>ふつうのレース</strong><span>ストーリーを クリアすると あそべるよ</span></div>' +
+          (progress.hardCleared
+            ? makeButton("フリーレース", "choose-free", "kids-primary")
+            : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
           makeButton("タイトルへ", "open-title", "kids-secondary") +
         '</section>';
       return;
@@ -125,8 +160,8 @@
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
-            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard">' +
-              '<strong>むずかしい</strong><span>つよい ライバルが とうじょう</span></button>' +
+            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!progress.easyCleared ? " disabled" : "") + '>' +
+              '<strong>むずかしい</strong><span>' + (progress.easyCleared ? "つよい ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
           makeButton("つぎへ", "open-course", "kids-primary") +
           makeButton("もどる", "open-machine", "kids-secondary") +
@@ -242,6 +277,9 @@
       case "open-config": showScreen("config"); break;
       case "open-mode": showScreen("mode"); break;
       case "choose-story": selectedMode = "story"; showScreen("character"); break;
+      case "choose-free":
+        if (progress.hardCleared) { selectedMode = "free"; showScreen("character"); }
+        break;
       case "choose-sister": selectedCharacter = "sister"; showScreen("character"); break;
       case "choose-brother": selectedCharacter = "brother"; showScreen("character"); break;
       case "open-character": showScreen("character"); break;
@@ -251,8 +289,10 @@
       case "choose-car-grip": selectedCarType = "grip"; showScreen("machine"); break;
       case "open-difficulty": showScreen("difficulty"); break;
       case "choose-easy": selectedDifficulty = "easy"; showScreen("difficulty"); break;
-      case "choose-hard": selectedDifficulty = "hard"; showScreen("difficulty"); break;
-      case "open-course": selectedCourse = "mix"; showScreen("course"); break;
+      case "choose-hard":
+        if (progress.easyCleared) { selectedDifficulty = "hard"; showScreen("difficulty"); }
+        break;
+      case "open-course": selectedCourse = selectedMode === "story" ? "mix" : "mix"; showScreen("course"); break;
       case "choose-course-mix": selectedCourse = "mix"; showScreen("course"); break;
       case "choose-course-speed": selectedCourse = "speed"; showScreen("course"); break;
       case "choose-course-tech": selectedCourse = "tech"; showScreen("course"); break;
@@ -268,6 +308,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     loadPreferences();
+    loadProgress();
     document.body.classList.add("kids-mode");
 
     root = document.createElement("div");
@@ -302,6 +343,7 @@
     if (typeof returnToSetupScreen === "function") {
       originalReturnToSetupScreen = returnToSetupScreen;
       returnToSetupScreen = function () {
+        recordStoryResult();
         originalReturnToSetupScreen();
         if (typeof setSetupFloatVisible === "function") setSetupFloatVisible(false);
         document.body.classList.remove("kids-racing");

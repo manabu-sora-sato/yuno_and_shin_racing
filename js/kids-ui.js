@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.22
+ * Version: 0.23
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -105,7 +105,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.22</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.23</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -119,16 +119,17 @@
     if (screen === "controls") {
       root.innerHTML =
         '<section class="kids-card kids-controls-card">' +
-          '<h2>そうさを おぼえよう！</h2>' +
-          '<p class="kids-lead">レースでは このボタンをつかうよ</p>' +
+          '<h2>キーの つかいかた</h2>' +
+          '<p class="kids-lead">このキーを おすと、こんなうごきになるよ！</p>' +
           '<div class="kids-control-list">' +
-            '<div class="kids-control-item"><b class="kids-control-key">ACCEL</b><span><strong>アクセル</strong>：おして はしろう！<small>キーボード：↑ または W</small></span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key">◀ ▶</b><span><strong>ひだり・みぎ</strong>：ハンドルをきろう！<small>キーボード：← → または A・D</small></span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">▲ BOOST</b><span><strong>ブースト</strong>：つかうと はやくなるよ！<small>キーボード：スペースキー</small></span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">BRAKE</b><span><strong>ブレーキ</strong>：スピードを おとそう！<small>キーボード：↓ または S</small></span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">3びょう</b><span><strong>リタイア</strong>：ブレーキを3びょう おしつづけると レースをやめるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">↑ / W</b><span><strong>アクセル</strong>：くるまが まえにすすむよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">← / A</b><span><strong>ひだり</strong>：くるまが ひだりに まがるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">→ / D</b><span><strong>みぎ</strong>：くるまが みぎに まがるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">Space</b><span><strong>ブースト</strong>：アクセルを おしながら つかうと はやくなるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓ / S</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓ / S<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
           '</div>' +
-          '<p class="kids-note">スマホ・タブレットは、画面の下にあるボタンをつかってね。</p>' +
+          '<p class="kids-note">スマホ・タブレットは、画面の下にある そうさボタンをつかってね。</p>' +
           makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +
         '</section>';
       return;

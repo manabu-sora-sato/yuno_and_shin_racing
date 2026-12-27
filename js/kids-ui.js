@@ -499,7 +499,7 @@
           '<div class="kids-prize-scene"><img class="kids-prize-card" src="img/card.jpeg" alt="記念品のカード"><div class="kids-message-frame">おじさんから プレゼントがあるよ！<br>このがめんを おじさんにみせてね。</div></div>';
       }
 
-      nextBtn.textContent = step < 5 ? "次へ" : "戻る";
+      nextBtn.textContent = isHardLowerFinish ? (step < 2 ? "つぎへ" : "もどる") : (step < 5 ? "次へ" : "戻る");
       bodyEl.scrollTop = 0;
     };
 

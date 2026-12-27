@@ -511,23 +511,29 @@ function initGrid() {
       i < window.kidsHardRivalProfiles.length)
       ? window.kidsHardRivalProfiles[i]
       : null;
+    var kidsNpcColor = null;
     if (kidsSpecialRival) {
       rBody = kidsSpecialRival.body;
       rWing = kidsSpecialRival.wing;
     } else if (window.kidsModeActive === true && Array.isArray(window.kidsNpcColorPalette)) {
       var kidsNpcColorIndex = (dk === "hard") ? (i - 3) : i;
-      var kidsNpcColor = window.kidsNpcColorPalette[
+      kidsNpcColor = window.kidsNpcColorPalette[
         ((kidsNpcColorIndex % window.kidsNpcColorPalette.length) + window.kidsNpcColorPalette.length) %
         window.kidsNpcColorPalette.length
       ];
       rBody = kidsNpcColor.body;
       rWing = kidsNpcColor.wing;
     }
-    var kidsRivalDisplayName = kidsSpecialRival ? kidsSpecialRival.name : displayCharName;
+    // ハードモードの特別な3台以外は、実在レーサー名ではなくマシン色を選手名にします。
+    var kidsRivalDisplayName = kidsSpecialRival
+      ? kidsSpecialRival.name
+      : ((window.kidsModeActive === true && dk === "hard" && kidsNpcColor && kidsNpcColor.name)
+        ? kidsNpcColor.name
+        : displayCharName);
     rivals.push({
       driverId: driverId,
       name: kidsRivalDisplayName,
-      shortCodeName: kidsSpecialRival ? kidsSpecialRival.name : (col.code + "-" + usedNameNum[col.code]),
+      shortCodeName: kidsRivalDisplayName,
       teamName: displayTeamName,
       teamCode: col.code,
       isPlayer: false,

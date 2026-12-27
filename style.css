@@ -375,3 +375,16 @@ body.kids-racing #tireConditionGroup{display:none!important}
 @media (prefers-reduced-motion: reduce) {
   .kids-result-scene .kids-polaroid-photo { animation: none; }
 }
+
+
+/* Kids v0.22: 操作説明画面 */
+.kids-controls-card{max-width:760px}
+.kids-control-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.kids-control-item{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 12px;border:2px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.08);text-align:left}
+.kids-control-item>span{display:flex;flex-direction:column;gap:3px;font-size:16px;font-weight:700}
+.kids-control-item small{font-size:12px;color:#c8d7eb;font-weight:500}
+.kids-control-key{display:flex;flex:0 0 92px;min-height:48px;align-items:center;justify-content:center;border-radius:10px;background:#238636;color:#fff;font-size:16px;font-weight:1000}
+.kids-boost-key{background:#d65d12}
+.kids-brake-key{background:#b62324}
+.kids-retire-key{background:#596579}
+@media(max-width:560px){.kids-control-list{grid-template-columns:1fr}.kids-control-item{min-height:64px}.kids-control-item>span{font-size:15px}}

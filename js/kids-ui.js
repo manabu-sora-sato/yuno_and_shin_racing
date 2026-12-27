@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.10
+ * Version: 0.11
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -261,21 +261,21 @@
     window.kidsSteeringLevel = steeringLevel;
     // 通常NPC用の色（家族5色：赤・黄・ピンク・青・緑とは重複させません）。
     window.kidsNpcColorPalette = [
-      { body: "#8b5cf6", wing: "#e9d5ff" },
-      { body: "#ff8c00", wing: "#ffe0b2" },
-      { body: "#a0a8b4", wing: "#f1f5f9" },
-      { body: "#263238", wing: "#90a4ae" },
-      { body: "#f5f5f5", wing: "#607d8b" },
-      { body: "#00a6a6", wing: "#b2f5ea" },
-      { body: "#8d6e63", wing: "#d7ccc8" }
+      { name: "むらさき", body: "#8b5cf6", wing: "#e9d5ff" },
+      { name: "オレンジ", body: "#ff8c00", wing: "#ffe0b2" },
+      { name: "グレー", body: "#a0a8b4", wing: "#f1f5f9" },
+      { name: "くろ", body: "#263238", wing: "#90a4ae" },
+      { name: "しろ", body: "#f5f5f5", wing: "#607d8b" },
+      { name: "みずいろ", body: "#00a6a6", wing: "#b2f5ea" },
+      { name: "ちゃいろ", body: "#8d6e63", wing: "#d7ccc8" }
     ];
 
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
     window.kidsHardRivalProfiles = [
       // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
-      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.08 },
-      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.04 },
-      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.00 }
+      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.04 },
+      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.03 },
+      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.02 }
     ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";

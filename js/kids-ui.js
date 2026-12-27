@@ -129,7 +129,7 @@
               '<strong>むずかしい</strong><span>つよい ライバルが とうじょう</span></button>' +
           '</div>' +
           makeButton("つぎへ", "open-course", "kids-primary") +
-          makeButton("もどる", "open-character", "kids-secondary") +
+          makeButton("もどる", "open-difficulty", "kids-secondary") +
         '</section>';
       return;
     }

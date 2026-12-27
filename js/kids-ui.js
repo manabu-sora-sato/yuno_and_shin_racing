@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.23
+ * Version: 0.24
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -105,7 +105,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.23</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.24</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -129,7 +129,7 @@
             '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓ / S</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓ / S<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
           '</div>' +
-          '<p class="kids-note">スマホ・タブレットは、画面の下にある そうさボタンをつかってね。</p>' +
+          '<p class="kids-note">スマホ・タブレットは、がめんの下にある そうさボタンをつかってね。</p>' +
           makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +
         '</section>';
       return;
@@ -152,12 +152,19 @@
 
     if (screen === "mode") {
       var progress = getProgress();
+      var chosenName = selectedCharacter === "sister" ? "ユノ" : "シン";
+      var startVisualClass = selectedCharacter === "sister" ? "kids-start-yuno" : "kids-start-shin";
       root.innerHTML =
         '<section class="kids-card"><h2>どのレースにする？</h2>' +
-          '<p class="kids-lead">' + (selectedCharacter === "sister" ? "ユノ" : "シン") + 'で あそぼう！</p>' +
-          '<p class="kids-note">' + (getProgress().hardCleared ? "ストーリー クリア！フリーレース OK！" : (getProgress().easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
+          '<div class="kids-start-visual ' + startVisualClass + '">' +
+            '<img src="img/yunoshin_start.jpeg" alt="ユノとシン。選んだキャラクターが明るく表示されます。">' +
+            '<span class="kids-start-name kids-start-name-yuno">ユノ</span>' +
+            '<span class="kids-start-name kids-start-name-shin">シン</span>' +
+          '</div>' +
+          '<p class="kids-lead">' + chosenName + 'で あそぼう！</p>' +
+          '<p class="kids-note">' + (progress.hardCleared ? "ストーリー クリア！フリーレース OK！" : (progress.easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
-          (getProgress().hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
+          (progress.hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
           makeButton("キャラクターを かえる", "open-title", "kids-secondary") + '</section>';
       return;
     }

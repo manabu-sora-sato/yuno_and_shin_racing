@@ -252,3 +252,52 @@ button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-
 .postRaceDrawChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .postRaceDrawChoice{padding:10px;border:1px solid #484f58;border-radius:7px;background:#21262d;color:#e6edf3;font-weight:bold;cursor:pointer}
 .postRaceDrawChoice.selected{border:2px solid #58a6ff;background:#17365d;padding:9px;color:#fff}
+
+
+/* FormulaStyle キッズ版 UI / Version 0.01 */
+body.kids-mode > h1{display:none}
+body.kids-mode .modeFloat,
+body.kids-mode .careerFlowFloat,
+body.kids-mode .setupFloat,
+body.kids-mode .qualifyingResultFloat,
+body.kids-mode .machineSettingFloat{display:none!important}
+body.kids-mode #openSetupBtn{display:none!important}
+body.kids-mode:not(.kids-tablet-controls) .vPadDock{display:none!important}
+body.kids-mode.kids-racing .vPadDock{display:flex}
+.kids-flow{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 15%,#263c5a 0%,#111a2b 58%,#090e18 100%);color:#fff;font-family:Meiryo,sans-serif;overflow-y:auto}
+.kids-flow.hidden{display:none!important}
+.kids-card{width:min(100%,620px);max-height:calc(100vh - 40px);overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:clamp(22px,5vw,42px);background:#f7f9fc;color:#1d2939;border:5px solid #fff;border-radius:28px;box-shadow:0 18px 60px rgba(0,0,0,.45);text-align:center}
+.kids-logo{font-size:clamp(30px,7vw,54px);font-weight:1000;letter-spacing:.04em;color:#172b4d;text-shadow:2px 3px 0 #dce7f5}
+.kids-logo span{color:#e53935}
+.kids-version{margin-top:-13px;font-size:20px;font-weight:900;color:#e53935}
+.kids-lead{margin:0;font-size:clamp(18px,3.4vw,24px);font-weight:800;line-height:1.5}
+.kids-card h2{margin:0 0 4px;font-size:clamp(24px,4vw,34px);color:#172b4d}
+.kids-button{width:100%;min-height:64px;margin:0;padding:13px 18px;border:3px solid #d0d9e5;border-radius:18px;background:#fff;color:#172b4d;font-size:clamp(19px,3vw,25px);font-weight:900;cursor:pointer;box-shadow:0 4px 0 #c4cfdd}
+.kids-button:active,.kids-choice:active{transform:translateY(2px);box-shadow:0 2px 0 #c4cfdd}
+.kids-button.kids-primary{background:#ffcf36;border-color:#f2b900;color:#392b00;box-shadow:0 5px 0 #d59f00}
+.kids-button.kids-secondary{min-height:52px;background:#e8eef6;border-color:#d0d9e5;font-size:18px}
+.kids-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kids-choice{min-height:142px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:4px solid #d0d9e5;border-radius:20px;background:#fff;color:#172b4d;cursor:pointer;box-shadow:0 4px 0 #c4cfdd}
+.kids-choice strong{font-size:clamp(19px,3vw,25px);font-weight:900}
+.kids-choice span:not(.kids-car-swatch){font-size:15px;font-weight:700;color:#52647a}
+.kids-choice.selected{border-color:#f2b900;background:#fff8dc;box-shadow:0 4px 0 #d59f00}
+.kids-car-swatch{width:82px;height:38px;border:4px solid #26364a;border-radius:13px 20px 9px 9px;position:relative;display:block}
+.kids-car-swatch:before{content:"";position:absolute;left:25px;top:-13px;width:28px;height:14px;border:3px solid #26364a;border-bottom:0;border-radius:12px 12px 0 0;background:#dce7f5}
+.kids-car-swatch:after{content:"";position:absolute;left:9px;right:9px;bottom:-8px;height:8px;border-left:5px solid #26364a;border-right:5px solid #26364a}
+.kids-car-swatch.car-red{background:#e53935}
+.kids-car-swatch.car-yellow{background:#ffd21f}
+.kids-setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:16px;background:#e8eef6;font-size:20px;font-weight:900}
+.kids-toggle{min-width:100px;min-height:54px;border:0;border-radius:14px;background:#16834a;color:white;font-size:21px;font-weight:900;cursor:pointer}
+.kids-note{margin:0;color:#52647a;font-size:15px;line-height:1.6}
+.kids-locked{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px dashed #aab7c7;border-radius:16px;background:#e8eef6;color:#63748a}
+.kids-locked strong{font-size:20px;color:#52647a}
+.kids-locked span{font-size:15px}
+.kids-course-fixed{padding:24px 14px;border:3px solid #f2b900;border-radius:18px;background:#fff8dc;display:flex;flex-direction:column;gap:8px}
+.kids-course-fixed strong{font-size:25px;color:#172b4d}
+.kids-course-fixed span{font-size:16px;color:#52647a}
+@media(max-width:560px){
+  .kids-flow{padding:10px}
+  .kids-card{max-height:calc(100vh - 20px);padding:20px 16px;border-radius:20px;gap:13px}
+  .kids-choice-grid{gap:8px}
+  .kids-choice{min-height:124px;padding:12px 6px}
+}

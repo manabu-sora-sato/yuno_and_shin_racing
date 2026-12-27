@@ -312,7 +312,7 @@ function renderRaceResultStep() {
 
   if (window.kidsModeActive === true) {
     badgeEl.textContent = "";
-    titleEl.textContent = "レースけっか";
+    titleEl.textContent = "レースのけっか";
     subEl.textContent = "";
     var playerRetired = !!(sum.playerEntry && sum.playerEntry.retired);
     var playerRank = sum.playerEntry && sum.playerEntry.rank ? Number(sum.playerEntry.rank) : "-";
@@ -321,7 +321,7 @@ function renderRaceResultStep() {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
-          '<div class="kids-message-frame">すばらしい はしりだったね！<br>3人が ヘルメットを とると……</div>' +
+          '<div class="kids-message-frame">すばらしい はしりだったね！<br>3にんが ヘルメットを とると……</div>' +
         '</div>';
     } else if (playerRetired && step === 2) {
       var hints = Array.isArray(window.kidsRetireHints) ? window.kidsRetireHints.filter(function(h) { return typeof h === "string" && h.trim(); }) : [];
@@ -340,7 +340,7 @@ function renderRaceResultStep() {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
-          '<div class="kids-message-frame">まだまだ れんしゅうが たりないな。<br>つぎは がんばってね！</div>' +
+          '<div class="kids-message-frame">まだまだ れんしゅうが たりないね。<br>つぎは がんばってね！</div>' +
         '</div>';
     } else if (playerRetired) {
       bodyEl.innerHTML = '<div class="kids-result-message">ざんねん！<br>さいごまで はしれなかったね。</div>';

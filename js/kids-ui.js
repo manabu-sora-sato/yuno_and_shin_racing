@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.25
+ * Version: 0.26
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -104,8 +104,8 @@
     if (screen === "title") {
       root.innerHTML =
         '<section class="kids-card">' +
-          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=025" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.25</span></div>' +
+          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=026" alt="ユノ＆シンレーシング" loading="eager">' +
+          '<div class="kids-version">キッズ版 <span>v0.26</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -430,11 +430,13 @@
     window.renderRaceResultStep = function () {
       var summary = window.raceResultState && window.raceResultState.summary;
       var player = summary && summary.playerEntry;
-      var isKidsVictory = window.kidsModeActive === true &&
+      var isKidsVictory = selectedMode === "story" &&
+        window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank === 1 &&
         window.raceResultState.maxStep === 6;
-      var isHardLowerFinish = window.kidsModeActive === true &&
+      var isHardLowerFinish = selectedMode === "story" &&
+        window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank > 1 &&
         window.raceResultState.maxStep === 2;
@@ -521,19 +523,22 @@
       originalOpenRaceResultFlow(sortedAll);
       var summary = window.raceResultState && window.raceResultState.summary;
       var player = summary && summary.playerEntry;
-      var isKidsVictory = window.kidsModeActive === true &&
+      var isKidsVictory = selectedMode === "story" &&
+        window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank === 1;
       if (isKidsVictory) {
         window.raceResultState.step = 1;
         window.raceResultState.maxStep = 6;
         window.renderRaceResultStep();
-      } else if (window.kidsModeActive === true && player && player.finished && !player.retired &&
+      } else if (selectedMode === "story" && window.kidsModeActive === true &&
+        player && player.finished && !player.retired &&
         window.kidsSelectedDifficulty === "hard" && player.rank > 1) {
         window.raceResultState.step = 1;
         window.raceResultState.maxStep = 2;
         window.renderRaceResultStep();
-      } else if (window.kidsModeActive === true && player && player.retired) {
+      } else if (selectedMode === "story" && window.kidsModeActive === true &&
+        player && player.retired) {
         var availableHints = Array.isArray(window.kidsRetireHints)
           ? window.kidsRetireHints.filter(function(h) { return typeof h === "string" && h.trim(); })
           : [];

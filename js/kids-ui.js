@@ -104,7 +104,7 @@
     if (screen === "title") {
       root.innerHTML =
         '<section class="kids-card">' +
-          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
+          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=025" alt="ユノ＆シンレーシング" loading="eager">' +
           '<div class="kids-version">キッズ版 <span>v0.24</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +

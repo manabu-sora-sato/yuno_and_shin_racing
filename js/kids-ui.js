@@ -56,9 +56,9 @@
     if (!player || player.retired || !player.finished || player.rank !== 1) return;
     var progress = getProgress();
     if (selectedDifficulty === "easy" && !getProgress().easyCleared) {
-      progress.easyCleared = true; saveProgress();
+      getProgress().easyCleared = true; saveProgress();
     } else if (selectedDifficulty === "hard" && !getProgress().hardCleared) {
-      progress.easyCleared = true; progress.hardCleared = true; saveProgress();
+      getProgress().easyCleared = true; getProgress().hardCleared = true; saveProgress();
     }
   }
 
@@ -118,9 +118,9 @@
       root.innerHTML =
         '<section class="kids-card"><h2>どのレースにする？</h2>' +
           '<p class="kids-lead">' + (selectedCharacter === "sister" ? "おねえちゃん" : "おとうと") + 'で あそぼう！</p>' +
-          '<p class="kids-note">' + (progress.hardCleared ? "ストーリー クリア！フリーレース OK！" : (progress.easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
+          '<p class="kids-note">' + (getProgress().hardCleared ? "ストーリー クリア！フリーレース OK！" : (getProgress().easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
-          (progress.hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
+          (getProgress().hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
           makeButton("キャラクターを かえる", "open-title", "kids-secondary") + '</section>';
       return;
     }
@@ -163,8 +163,8 @@
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
-            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!progress.easyCleared ? " disabled" : "") + '>' +
-              '<strong>むずかしい</strong><span>' + (progress.easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
+            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled" : "") + '>' +
+              '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
           makeButton("つぎへ", selectedMode === "story" ? "start-race" : "open-course", "kids-primary") +
           makeButton("もどる", selectedMode === "story" ? "open-mode" : "open-machine", "kids-secondary") +

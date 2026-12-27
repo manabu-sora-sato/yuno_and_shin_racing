@@ -683,6 +683,8 @@ function finalizeRaceResultAfterPlayerRetire() {
   beginPostRaceStandingsProcessing();
 }
 
+var brakeRetireHoldTime = 0;
+
 function triggerPlayerRetire() {
   if (player.retired) return;
   player.retired = true;
@@ -702,6 +704,18 @@ function triggerPlayerRetire() {
 
 function update(dt) {
   var cs = cars[vk], ds = diffs[dk];
+
+  // レース中にブレーキを3秒連続で押すとプレイヤーはリタイアします。
+  if (phase === "racing" && player && !player.finished && !player.retired && isPressed("ArrowDown")) {
+    brakeRetireHoldTime += dt;
+    if (brakeRetireHoldTime >= 3.0) {
+      brakeRetireHoldTime = 0;
+      triggerPlayerRetire();
+      return;
+    }
+  } else {
+    brakeRetireHoldTime = 0;
+  }
   var isInv = !!(cs && cs.invincible);
   var isInfLaps = !isFinite(LAPS);
 

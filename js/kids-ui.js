@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.12
+ * Version: 0.13
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -88,7 +88,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版</div>' +
+          '<div class="kids-version">キッズ版 <span>v0.13</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -167,7 +167,7 @@
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled" : "") + '>' +
               '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
-          makeButton("つぎへ", selectedMode === "story" ? (selectedDifficulty === "hard" ? "show-hard-intro" : "start-race") : "open-course", "kids-primary") +
+          (selectedMode === "story" ? "" : makeButton("つぎへ", "open-course", "kids-primary")) +
           makeButton("もどる", selectedMode === "story" ? "open-mode" : "open-machine", "kids-secondary") +
         '</section>';
       return;
@@ -305,9 +305,17 @@
       case "choose-car-spd": selectedCarType = "spd"; showScreen("machine"); break;
       case "choose-car-grip": selectedCarType = "grip"; showScreen("machine"); break;
       case "open-difficulty": showScreen("difficulty"); break;
-      case "choose-easy": selectedDifficulty = "easy"; showScreen("difficulty"); break;
+      case "choose-easy":
+        selectedDifficulty = "easy";
+        if (selectedMode === "story") startKidsRace();
+        else showScreen("difficulty");
+        break;
       case "choose-hard":
-        if (getProgress().easyCleared) { selectedDifficulty = "hard"; showScreen("difficulty"); }
+        if (getProgress().easyCleared) {
+          selectedDifficulty = "hard";
+          if (selectedMode === "story") showScreen("hard-intro");
+          else showScreen("difficulty");
+        }
         break;
       case "open-course": selectedCourse = selectedMode === "story" ? "mix" : "mix"; showScreen("course"); break;
       case "show-hard-intro": if (selectedMode === "story" && selectedDifficulty === "hard") showScreen("hard-intro"); break;

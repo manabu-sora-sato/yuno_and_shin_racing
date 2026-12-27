@@ -316,7 +316,7 @@ function renderRaceResultStep() {
     subEl.textContent = "";
     var playerRetired = !!(sum.playerEntry && sum.playerEntry.retired);
     var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
-    var hardMode = window.kidsSelectedDifficulty === "hard";
+    var hardMode = window.kidsSelectedDifficulty === "hard" && window.kidsSelectedMode === "story";
     if (hardMode && !playerRetired && playerRank === 1) {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +

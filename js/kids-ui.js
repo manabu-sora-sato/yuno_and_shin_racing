@@ -143,8 +143,8 @@
           '<h2>せってい</h2>' +
           '<p class="kids-lead">そうさを えらぼう</p>' +
           '<div class="kids-setting-row"><span>タブレットそうさ</span><button type="button" class="kids-toggle" data-action="toggle-tablet">' + (tabletControlsEnabled ? "ON" : "OFF") + '</button></div>' +
-          '<div class="kids-setting-row"><span>ハンドル操作</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "1：かるい" : (steeringLevel === 5 ? "5：おもい" : "3：ふつう")) + '</button></div>' +
-          '<p class="kids-note">かるい：すばやく曲がる ／ おもい：ゆっくり曲がる</p>' +
+          '<div class="kids-setting-row"><span>ハンドルのうごき</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "1：かるい" : (steeringLevel === 5 ? "5：おもい" : "3：ふつう")) + '</button></div>' +
+          '<p class="kids-note">かるい：すばやくまがる ／ おもい：ゆっくりまがる</p>' +
           makeButton("セーブデータを リセット", "confirm-reset", "kids-secondary") +
           (resetConfirmOpen ? '<div class="kids-reset-confirm"><strong>セーブデータを リセットしますか？</strong>' + makeButton("はい","reset-progress","kids-primary") + makeButton("いいえ","cancel-reset","kids-secondary") + '</div>' : '') +
           makeButton("もどる", "open-title", "kids-secondary") +
@@ -159,7 +159,7 @@
       root.innerHTML =
         '<section class="kids-card"><h2>どのレースにする？</h2>' +
           '<div class="kids-start-visual ' + startVisualClass + '">' +
-            '<img src="img/yunoshin_start.jpeg" alt="ユノとシン。選んだキャラクターが明るく表示されます。">' +
+            '<img src="img/yunoshin_start.jpeg" alt="ユノとシン。えらんだキャラクターがひかってみえるよ。">' +
             '<span class="kids-start-name kids-start-name-yuno">ユノ</span>' +
             '<span class="kids-start-name kids-start-name-shin">シン</span>' +
           '</div>' +
@@ -222,8 +222,8 @@
       root.innerHTML =
         '<section class="kids-card kids-hard-intro-card">' +
           '<h2>なぞの ライバルが あらわれた！</h2>' +
-          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
-          '<div class="kids-message-frame">この3人に かてるかな？<br>さいごまで あきらめずに はしろう！</div>' +
+          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3にんのライバル">' +
+          '<div class="kids-message-frame">この3にんに かてるかな？<br>さいごまで あきらめずに はしろう！</div>' +
           makeButton("レースへ！", "start-race", "kids-primary") +
         '</section>';
       return;
@@ -526,7 +526,7 @@
       } else if (isHardLowerFinish && step === 1) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
+            '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3にん">' +
             '<div class="kids-message-frame">まだまだ れんしゅうが たりないな。<br>つぎは がんばってね。</div>' +
           '</div>';
       } else if (isHardLowerFinish && step === 2) {
@@ -546,13 +546,13 @@
       } else if (step === 2) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
+            '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットをとった3にん">' +
             '<div class="kids-message-frame">ヘルメットを とってみると……<br>なんと レーサーは<br>おかあさん、おとうさん、おじさんだった！</div>' +
           '</div>';
       } else if (step === 3) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image kids-polaroid-photo" src="img/family.jpeg" alt="家族みんなのきねんしゃしん">' +
+            '<img class="kids-story-image kids-polaroid-photo" src="img/family.jpeg" alt="かぞくみんなのきねんしゃしん">' +
             '<div class="kids-message-frame">みんなで きねんさつえい！</div>' +
           '</div>';
       } else if (step === 4) {

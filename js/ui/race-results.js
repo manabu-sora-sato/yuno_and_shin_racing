@@ -320,25 +320,34 @@ function renderRaceResultStep() {
     if (hardMode && !playerRetired && playerRank === 1) {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
-          '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
-          '<div class="kids-message-frame kids-congratulations">優勝おめでとう！</div>' +
+          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
+          '<div class="kids-message-frame">すばらしい はしりだったね！<br>3人が ヘルメットを とると……</div>' +
+        '</div>';
+    } else if (playerRetired && step === 2) {
+      var hints = Array.isArray(window.kidsRetireHints) ? window.kidsRetireHints.filter(function(h) { return typeof h === "string" && h.trim(); }) : [];
+      var hint = hints.length ? hints[Math.floor(Math.random() * hints.length)] : "";
+      bodyEl.innerHTML = '<div class="kids-result-message kids-retire-hint"><strong>ヒント</strong><br>' + hint + '</div>';
+    } else if (hardMode && playerRetired) {
+      bodyEl.innerHTML =
+        '<div class="kids-result-scene">' +
+          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
+          '<div class="kids-message-frame">ざんねん！<br>さいごまで はしれなかったね。</div>' +
         '</div>';
     } else if (hardMode) {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
-          '<div class="kids-message-frame">' +
-            (playerRetired ? 'リタイアでした、残念！<br>' : '') +
-            'まだまだ練習が足りないな。<br>次は頑張ってね！' +
-          '</div>' +
+          '<div class="kids-message-frame">ざんねん！<br>つぎは がんばってね！</div>' +
         '</div>';
     } else if (playerRetired) {
-      bodyEl.innerHTML = '<div class="kids-result-message">リタイアでした、残念！</div>';
+      bodyEl.innerHTML = '<div class="kids-result-message">ざんねん！<br>さいごまで はしれなかったね。</div>';
+    } else if (playerRank === 1) {
+      bodyEl.innerHTML = '<div class="kids-result-message">1いで ゴール！ おめでとう！<br>つぎは「むずかしい」に チャレンジしてね。</div>';
     } else {
       bodyEl.innerHTML = '<div class="kids-result-message">こんかいは ' + playerRank + 'いでした！</div>';
     }
     if (prevBtn) prevBtn.style.display = "none";
-    if (nextBtn) nextBtn.textContent = "もどる";
+    if (nextBtn) nextBtn.textContent = (playerRetired && raceResultState.maxStep > 1 && step === 1) ? "つぎへ" : "もどる";
     bodyEl.scrollTop = 0;
     return;
   }

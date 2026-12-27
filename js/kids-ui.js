@@ -124,12 +124,12 @@
           '<h2>キーの つかいかた</h2>' +
           '<p class="kids-lead">このキーを おすと、こんなうごきになるよ！</p>' +
           '<div class="kids-control-list">' +
-            '<div class="kids-control-item"><b class="kids-control-key">↑ / W</b><span><strong>アクセル</strong>：くるまが まえにすすむよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key">← / A</b><span><strong>ひだり</strong>：くるまが ひだりに まがるよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key">→ / D</b><span><strong>みぎ</strong>：くるまが みぎに まがるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">↑</b><span><strong>アクセル</strong>：くるまが まえにすすむよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">←</b><span><strong>ひだり</strong>：くるまが ひだりに まがるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key">→</b><span><strong>みぎ</strong>：くるまが みぎに まがるよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">Space</b><span><strong>ブースト</strong>：アクセルを おしながら つかうと はやくなるよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓ / S</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓ / S<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
           '</div>' +
           '<p class="kids-note">スマホ・タブレットは、がめんの下にある そうさボタンをつかってね。</p>' +
           makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +
@@ -164,7 +164,7 @@
             '<span class="kids-start-name kids-start-name-shin">シン</span>' +
           '</div>' +
           '<p class="kids-lead">' + chosenName + 'で あそぼう！</p>' +
-          '<p class="kids-note">' + (progress.hardCleared ? "ストーリー クリア！フリーレース OK！" : (progress.easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
+          '
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
           (progress.hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
           makeButton("キャラクターを かえる", "open-title", "kids-secondary") + '</section>';
@@ -331,7 +331,7 @@
       if (conditionLabels[2]) conditionLabels[2].textContent = "ブースト：";
     }
     if (sidePanels[2]) {
-      sidePanels[2].innerHTML = '<div class="ptitle">そうさ</div>はしっているとき：Escで おやすみ<br>Space：ブースト<br>↓ / Sを 3びょう おすと リタイア<br>スマホは がめんのボタンを つかってね。';
+      sidePanels[2].innerHTML = '<div class="ptitle">そうさ</div>Space：ブースト<br>↓を 3びょう おすと リタイア<br>スマホは がめんのボタンを つかってね。';
     }
     var steerHint = document.querySelector(".vSteerSub");
     if (steerHint) steerHint.textContent = "ひだり・みぎ";

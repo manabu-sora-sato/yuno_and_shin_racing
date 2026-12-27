@@ -261,6 +261,7 @@ function openRaceResultFlow(sortedAll) {
   raceResultState.standingsPreview = cloneSeasonStandingsStore();
   applyRaceSummaryToSeasonStandings(summary, raceResultState.standingsPreview);
   raceResultState.step = 1;
+  raceResultState.maxStep = (window.kidsModeActive === true) ? 1 : 4;
   raceResultState.isCompleted = false;
   raceResultState.isOpen = true;
   renderRaceResultStep();
@@ -308,6 +309,18 @@ function renderRaceResultStep() {
   var step = raceResultState.step;
   var sum = raceResultState.summary;
 
+  if (window.kidsModeActive === true) {
+    badgeEl.textContent = "";
+    titleEl.textContent = "レースけっか";
+    subEl.textContent = "";
+    var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
+    bodyEl.innerHTML = '<div class="kids-result-message">こんかいは ' + playerRank + 'いでした！</div>';
+    if (prevBtn) prevBtn.style.display = "none";
+    if (nextBtn) nextBtn.textContent = "もどる";
+    bodyEl.scrollTop = 0;
+    return;
+  }
+  if (prevBtn) prevBtn.style.display = "";
   badgeEl.textContent = "STEP " + step + " / " + raceResultState.maxStep;
   if (prevBtn) prevBtn.disabled = (step <= 1);
   if (nextBtn) nextBtn.textContent = (step < raceResultState.maxStep) ? "次へ" : "完了";

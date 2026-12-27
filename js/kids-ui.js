@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.28
+ * Version: 0.29
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.28</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.29</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -210,7 +210,7 @@
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + (!getProgress().easyCleared ? " kids-choice-locked" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled aria-disabled=\"true\"" : "") + '>' +
-              '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
+              '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "早いライバルが登場" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
           (selectedMode === "story" ? "" : makeButton("つぎへ", "open-course", "kids-primary")) +
           makeButton("もどる", selectedMode === "story" ? "open-mode" : "open-machine", "kids-secondary") +
@@ -221,7 +221,7 @@
     if (screen === "hard-intro") {
       root.innerHTML =
         '<section class="kids-card kids-hard-intro-card">' +
-          '<h2>なぞの ライバルが あらわれた！</h2>' +
+          '<h2>早いライバルが登場</h2>' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
           '<div class="kids-message-frame">この3人に かてるかな？<br>さいごまで あきらめずに はしろう！</div>' +
           makeButton("レースへ！", "start-race", "kids-primary") +

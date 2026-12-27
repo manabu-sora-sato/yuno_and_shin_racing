@@ -1,7 +1,7 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.06
- * 第1段階：タイトルからレース開始までの画面遷移を担当します。
+ * Version: 0.08
+ * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
 (function () {
@@ -87,8 +87,9 @@
     if (screen === "title") {
       root.innerHTML =
         '<section class="kids-card">' +
-          '<div class="kids-logo">FORMULA<span>STYLE</span></div>' +
+          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
           '<div class="kids-version">キッズ版</div>' +
+          '<img class="kids-character-image" src="img/yunoshin_start.jpeg" alt="おねえちゃんとシンちゃん">' +
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice" data-action="choose-sister"><span class="kids-car-swatch car-red"></span><strong>おねえちゃん</strong></button>' +
@@ -166,8 +167,19 @@
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled" : "") + '>' +
               '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "なぞの ライバルが とうじょう" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
           '</div>' +
-          makeButton("つぎへ", selectedMode === "story" ? "start-race" : "open-course", "kids-primary") +
+          makeButton("つぎへ", selectedMode === "story" ? (selectedDifficulty === "hard" ? "show-hard-intro" : "start-race") : "open-course", "kids-primary") +
           makeButton("もどる", selectedMode === "story" ? "open-mode" : "open-machine", "kids-secondary") +
+        '</section>';
+      return;
+    }
+
+    if (screen === "hard-intro") {
+      root.innerHTML =
+        '<section class="kids-card kids-hard-intro-card">' +
+          '<h2>なぞの ライバルが あらわれた！</h2>' +
+          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
+          '<div class="kids-message-frame">この3人に かてるかな？<br>さいごまで あきらめずに はしろう！</div>' +
+          makeButton("レースへ！", "start-race", "kids-primary") +
         '</section>';
       return;
     }
@@ -244,6 +256,8 @@
     }
 
     window.kidsModeActive = true;
+    window.kidsSelectedDifficulty = selectedDifficulty;
+    window.kidsSelectedCharacter = selectedCharacter;
     window.kidsSteeringLevel = steeringLevel;
     // 通常NPC用の色（家族5色：赤・黄・ピンク・青・緑とは重複させません）。
     window.kidsNpcColorPalette = [
@@ -295,6 +309,7 @@
         if (getProgress().easyCleared) { selectedDifficulty = "hard"; showScreen("difficulty"); }
         break;
       case "open-course": selectedCourse = selectedMode === "story" ? "mix" : "mix"; showScreen("course"); break;
+      case "show-hard-intro": if (selectedMode === "story" && selectedDifficulty === "hard") showScreen("hard-intro"); break;
       case "choose-course-mix": selectedCourse = "mix"; showScreen("course"); break;
       case "choose-course-speed": selectedCourse = "speed"; showScreen("course"); break;
       case "choose-course-tech": selectedCourse = "tech"; showScreen("course"); break;

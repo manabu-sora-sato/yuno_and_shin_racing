@@ -1,8 +1,8 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.03
+ * Version: 0.04
  * 第1段階：タイトルからレース開始までの画面遷移を担当します。
- * キッズ版の固定ルールを設定し、キッズ専用の走行・ダメージ処理を有効にします。
+ * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
 (function () {
   "use strict";
@@ -206,6 +206,7 @@
     }
 
     window.kidsModeActive = true;
+    // 通常NPC用の色（家族5色：赤・黄・ピンク・青・緑とは重複させません）。
     window.kidsNpcColorPalette = [
       { body: "#8b5cf6", wing: "#e9d5ff" },
       { body: "#ff8c00", wing: "#ffe0b2" },
@@ -214,6 +215,13 @@
       { body: "#f5f5f5", wing: "#607d8b" },
       { body: "#00a6a6", wing: "#b2f5ea" },
       { body: "#8d6e63", wing: "#d7ccc8" }
+    ];
+
+    // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
+    window.kidsHardRivalProfiles = [
+      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6" },
+      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff" },
+      { name: "おじさん", body: "#22a447", wing: "#b8f2c8" }
     ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";

@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.29
+ * Version: 0.30
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.29</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.30</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -480,7 +480,7 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image kids-winner-image" src="' + freeWinnerImage + '" alt="' + freeWinnerName + 'の優勝写真">' +
-            '<div class="kids-message-frame">1いで ゴール！<br>' + freeWinnerName + '、優勝おめでとう！</div>' +
+            '<div class="kids-message-frame">1いで ゴール！<br>' + freeWinnerName + '、ゆうしょうおめでとう！</div>' +
           '</div>';
       } else if (isHardLowerFinish && step === 1) {
         bodyEl.innerHTML =
@@ -500,7 +500,7 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
-            '<div class="kids-message-frame">すばらしい はしりだったね！<br>優勝おめでとう！</div>' +
+            '<div class="kids-message-frame">すばらしい はしりだったね！<br>ゆうしょうおめでとう！</div>' +
           '</div>';
       } else if (step === 2) {
         bodyEl.innerHTML =

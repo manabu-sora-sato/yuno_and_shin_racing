@@ -1,3 +1,4 @@
+// Kids Edition v0.07: リタイア時もNPC集計を行わず、プレイヤーのみ表示。
 var RACE_POINTS_TABLE = [20, 15, 12, 9, 6, 4, 2, 1];
 
 var postRaceModeUiState = { selected: "standard", drawEnabled: true, isOpen: false };
@@ -313,8 +314,13 @@ function renderRaceResultStep() {
     badgeEl.textContent = "";
     titleEl.textContent = "レースけっか";
     subEl.textContent = "";
-    var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
-    bodyEl.innerHTML = '<div class="kids-result-message">こんかいは ' + playerRank + 'いでした！</div>';
+    var playerRetired = !!(sum.playerEntry && sum.playerEntry.retired);
+    if (playerRetired) {
+      bodyEl.innerHTML = '<div class="kids-result-message">リタイアでした、残念！</div>';
+    } else {
+      var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
+      bodyEl.innerHTML = '<div class="kids-result-message">こんかいは ' + playerRank + 'いでした！</div>';
+    }
     if (prevBtn) prevBtn.style.display = "none";
     if (nextBtn) nextBtn.textContent = "もどる";
     bodyEl.scrollTop = 0;

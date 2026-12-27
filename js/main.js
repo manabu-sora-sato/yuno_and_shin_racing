@@ -527,7 +527,7 @@ function initGrid() {
     // ハードモードの特別な3台以外は、実在レーサー名ではなくマシン色を選手名にします。
     var kidsRivalDisplayName = kidsSpecialRival
       ? kidsSpecialRival.name
-      : ((window.kidsModeActive === true && dk === "hard" && kidsNpcColor && kidsNpcColor.name)
+      : ((window.kidsModeActive === true && kidsNpcColor && kidsNpcColor.name)
         ? kidsNpcColor.name
         : displayCharName);
     rivals.push({

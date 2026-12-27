@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.01
+ * Version: 0.02
  * 第1段階：タイトルからレース開始までの画面遷移を担当します。
  * 既存の走行エンジン・物理処理は変更せず、既存のレース開始関数を呼び出します。
  */
@@ -9,6 +9,8 @@
 
   var selectedCharacter = "sister";
   var selectedDifficulty = "easy";
+  var selectedCarType = "std";
+  var originalCarColors = null;
   var selectedMode = "story";
   var selectedCourse = "mix";
   var tabletControlsEnabled = true;
@@ -95,8 +97,23 @@
             '<button type="button" class="kids-choice ' + (selectedCharacter === "brother" ? "selected" : "") + '" data-action="choose-brother">' +
               '<span class="kids-car-swatch car-yellow"></span><strong>おとうと</strong></button>' +
           '</div>' +
-          makeButton("つぎへ", "open-difficulty", "kids-primary") +
+          makeButton("つぎへ", "open-machine", "kids-primary") +
           makeButton("もどる", "open-mode", "kids-secondary") +
+        '</section>';
+      return;
+    }
+
+    if (screen === "machine") {
+      root.innerHTML =
+        '<section class="kids-card">' +
+          '<h2>マシンを えらぼう</h2>' +
+          '<div class="kids-choice-grid kids-machine-grid">' +
+            '<button type="button" class="kids-choice ' + (selectedCarType === "std" ? "selected" : "") + '" data-action="choose-car-std"><strong>バランス</strong><span>はやさも カーブも とくい</span></button>' +
+            '<button type="button" class="kids-choice ' + (selectedCarType === "spd" ? "selected" : "") + '" data-action="choose-car-spd"><strong>スピード</strong><span>まっすぐが はやい</span></button>' +
+            '<button type="button" class="kids-choice ' + (selectedCarType === "grip" ? "selected" : "") + '" data-action="choose-car-grip"><strong>カーブ</strong><span>まがるのが とくい</span></button>' +
+          '</div>' +
+          makeButton("つぎへ", "open-difficulty", "kids-primary") +
+          makeButton("もどる", "open-character", "kids-secondary") +
         '</section>';
       return;
     }
@@ -158,27 +175,46 @@
 
     if (!courseSelect || !carSelect || !diffSelect || typeof syncDesc !== "function") return;
 
-    selectedCourse = selectedMode === "story" ? "mix" : selectedCourse;
+    // キッズ版の基本ルールを毎回ここで強制します。
+    selectedCourse = "mix"; // ストーリーは標準ミックス1コース。
     courseSelect.value = selectedCourse;
-    carSelect.value = "std";
+    carSelect.value = selectedCarType;
     diffSelect.value = selectedDifficulty;
     lapsSelect.value = "10";
     carsCountSelect.value = "8";
     weatherSelect.value = "clear";
     weatherRandSelect.value = "off";
 
-    // プレイヤー色だけを選択キャラクターに合わせます。
-    if (window.cars && window.cars.std) {
-      if (selectedCharacter === "sister") {
-        cars.std.body = "#e53935";
-        cars.std.wing = "#ffb3b3";
-        cars.std.name = "おねえちゃん";
-      } else {
-        cars.std.body = "#ffd21f";
-        cars.std.wing = "#fff0a6";
-        cars.std.name = "おとうと";
+    // 元の車体色を一度だけ保存し、選択中のマシンだけをキャラクター色にします。
+    if (window.cars) {
+      if (!originalCarColors) {
+        originalCarColors = {};
+        Object.keys(cars).forEach(function (key) {
+          originalCarColors[key] = { body: cars[key].body, wing: cars[key].wing };
+        });
+      }
+      Object.keys(originalCarColors).forEach(function (key) {
+        if (cars[key]) {
+          cars[key].body = originalCarColors[key].body;
+          cars[key].wing = originalCarColors[key].wing;
+        }
+      });
+      if (cars[selectedCarType]) {
+        cars[selectedCarType].body = selectedCharacter === "sister" ? "#e53935" : "#ffd21f";
+        cars[selectedCarType].wing = selectedCharacter === "sister" ? "#ffb3b3" : "#fff0a6";
       }
     }
+
+    window.kidsModeActive = true;
+    window.kidsNpcColorPalette = [
+      { body: "#8b5cf6", wing: "#e9d5ff" },
+      { body: "#ff8c00", wing: "#ffe0b2" },
+      { body: "#a0a8b4", wing: "#f1f5f9" },
+      { body: "#263238", wing: "#90a4ae" },
+      { body: "#f5f5f5", wing: "#607d8b" },
+      { body: "#00a6a6", wing: "#b2f5ea" },
+      { body: "#8d6e63", wing: "#d7ccc8" }
+    ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";
     syncDesc();
@@ -201,6 +237,10 @@
       case "choose-sister": selectedCharacter = "sister"; showScreen("character"); break;
       case "choose-brother": selectedCharacter = "brother"; showScreen("character"); break;
       case "open-character": showScreen("character"); break;
+      case "open-machine": showScreen("machine"); break;
+      case "choose-car-std": selectedCarType = "std"; showScreen("machine"); break;
+      case "choose-car-spd": selectedCarType = "spd"; showScreen("machine"); break;
+      case "choose-car-grip": selectedCarType = "grip"; showScreen("machine"); break;
       case "open-difficulty": showScreen("difficulty"); break;
       case "choose-easy": selectedDifficulty = "easy"; showScreen("difficulty"); break;
       case "choose-hard": selectedDifficulty = "hard"; showScreen("difficulty"); break;

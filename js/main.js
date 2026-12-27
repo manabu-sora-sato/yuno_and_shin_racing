@@ -1,4 +1,4 @@
-// Kids Edition v0.06: hard mode adds three named family rivals; grid ranks remain unique.
+// Kids Edition v0.07: hard mode adds three named family rivals; grid ranks remain unique.
 window.addEventListener("DOMContentLoaded", function() {
   c = document.getElementById("game");
   ctx = c.getContext("2d");

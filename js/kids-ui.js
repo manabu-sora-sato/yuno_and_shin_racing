@@ -42,6 +42,7 @@
 
   function showScreen(screen) {
     if (!root) return;
+    root.classList.remove("hidden");
     root.dataset.screen = screen;
     root.innerHTML = "";
 

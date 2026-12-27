@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.15
+ * Version: 0.16
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -88,7 +88,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.15</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.16</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -230,7 +230,7 @@
     courseSelect.value = selectedCourse;
     carSelect.value = selectedCarType;
     diffSelect.value = selectedDifficulty;
-    lapsSelect.value = "10";
+    lapsSelect.value = "5";
     carsCountSelect.value = "8";
     weatherSelect.value = "clear";
     weatherRandSelect.value = "off";
@@ -438,11 +438,11 @@
         var winnerAlt = window.kidsSelectedCharacter === "brother" ? "シンの優勝記念写真" : "ユノの優勝記念写真";
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
+            '<img class="kids-story-image kids-winner-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
           '</div>';
       } else {
         bodyEl.innerHTML =
-          '<div class="kids-message-frame">おじさんが記念品を用意しているよ。<br>この画面をおじさんに見せてね。</div>';
+          '<div class="kids-prize-scene"><img class="kids-prize-card" src="img/card.jpeg" alt="記念品のカード"><div class="kids-message-frame">おじさんが記念品を用意しているよ。<br>この画面をおじさんに見せてね。</div></div>';
       }
 
       nextBtn.textContent = step < 5 ? "次へ" : "戻る";

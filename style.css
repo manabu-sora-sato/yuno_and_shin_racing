@@ -301,3 +301,14 @@ body.kids-mode.kids-racing .vPadDock{display:flex}
   .kids-choice-grid{gap:8px}
   .kids-choice{min-height:124px;padding:12px 6px}
 }
+
+
+/* FormulaStyle キッズ版 レース基本ルール / Version 0.02 */
+.kids-machine-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kids-machine-grid .kids-choice{min-height:150px}
+body.kids-mode #qualifyingBtn,
+body.kids-mode #qualifyingResultFloat{display:none!important}
+@media(max-width:560px){
+  .kids-machine-grid{grid-template-columns:1fr}
+  .kids-machine-grid .kids-choice{min-height:86px}
+}

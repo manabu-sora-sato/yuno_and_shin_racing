@@ -348,3 +348,30 @@ body.kids-racing #tireConditionGroup{display:none!important}
 .kids-choice.kids-character-yuno{background:#ffe3e3;border-color:#e53935;color:#8f1714}
 .kids-choice.kids-character-shin{background:#fff4bf;border-color:#e5b800;color:#604900}
 .kids-choice.kids-character-yuno:focus-visible,.kids-choice.kids-character-shin:focus-visible{outline:4px solid #26364a;outline-offset:3px}
+
+
+/* キッズ版 v0.20：記念写真をポラロイド風に演出 */
+.kids-result-scene .kids-polaroid-photo {
+  display: block;
+  width: min(88%, 430px);
+  max-height: 48vh;
+  object-fit: contain;
+  margin: 12px auto 18px;
+  padding: 12px 12px 38px;
+  background: #fffdf5;
+  border: 1px solid #e8dfca;
+  box-shadow: 0 9px 22px rgba(0,0,0,.35);
+  filter: sepia(.12) saturate(1.08) contrast(.97);
+  transform: rotate(-1.2deg);
+  animation: kidsPhotoFlash .75s ease-out both;
+}
+@keyframes kidsPhotoFlash {
+  0% { opacity: .35; filter: brightness(2.2) sepia(.08); transform: rotate(-1.2deg) scale(1.025); }
+  28% { opacity: 1; filter: brightness(1.35) sepia(.08); }
+  100% { opacity: 1; filter: sepia(.12) saturate(1.08) contrast(.97); transform: rotate(-1.2deg) scale(1); }
+}
+.kids-retire-hint { font-size: clamp(20px, 4vw, 30px); line-height: 1.8; }
+.kids-retire-hint strong { display: inline-block; margin-bottom: 12px; color: #f2cc60; }
+@media (prefers-reduced-motion: reduce) {
+  .kids-result-scene .kids-polaroid-photo { animation: none; }
+}

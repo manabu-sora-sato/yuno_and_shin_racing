@@ -1,4 +1,4 @@
-// Kids Edition v0.07: リタイア時もNPC集計を行わず、プレイヤーのみ表示。
+// Kids Edition v0.08: ハードモードのライバル演出と優勝演出を追加。
 var RACE_POINTS_TABLE = [20, 15, 12, 9, 6, 4, 2, 1];
 
 var postRaceModeUiState = { selected: "standard", drawEnabled: true, isOpen: false };
@@ -315,10 +315,26 @@ function renderRaceResultStep() {
     titleEl.textContent = "レースけっか";
     subEl.textContent = "";
     var playerRetired = !!(sum.playerEntry && sum.playerEntry.retired);
-    if (playerRetired) {
+    var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
+    var hardMode = window.kidsSelectedDifficulty === "hard";
+    if (hardMode && !playerRetired && playerRank === 1) {
+      bodyEl.innerHTML =
+        '<div class="kids-result-scene">' +
+          '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
+          '<div class="kids-message-frame kids-congratulations">優勝おめでとう！</div>' +
+        '</div>';
+    } else if (hardMode) {
+      bodyEl.innerHTML =
+        '<div class="kids-result-scene">' +
+          '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
+          '<div class="kids-message-frame">' +
+            (playerRetired ? 'リタイアでした、残念！<br>' : '') +
+            'まだまだ練習が足りないな。<br>次は頑張ってね！' +
+          '</div>' +
+        '</div>';
+    } else if (playerRetired) {
       bodyEl.innerHTML = '<div class="kids-result-message">リタイアでした、残念！</div>';
     } else {
-      var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
       bodyEl.innerHTML = '<div class="kids-result-message">こんかいは ' + playerRank + 'いでした！</div>';
     }
     if (prevBtn) prevBtn.style.display = "none";

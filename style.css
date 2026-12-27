@@ -509,3 +509,20 @@ body.kids-racing #tireConditionGroup{display:none!important}
 .kids-choice.kids-choice-locked strong,.kids-choice:disabled strong{color:#687386!important;}
 .kids-choice.kids-choice-locked span,.kids-choice:disabled span{color:#778294!important;}
 .kids-choice.kids-choice-locked:after{content:"🔒 まだ あそべないよ";display:block;margin-top:5px;font-size:13px;font-weight:900;color:#596579;}
+
+
+/* Kids Edition v0.34: キッズ版タイトル準備前の通常版ちらつきを防止 */
+html.kids-startup body > h1,
+html.kids-startup body > .wrap{visibility:hidden!important}
+html.kids-startup #kidsFlow{visibility:visible!important}
+
+/* v0.34: 操作・ゲージ説明を1ページにまとめる */
+.kids-controls-card .kids-durability-key{background:#8b5e16;color:#fff;font-size:15px}
+@media(max-width:560px){
+  .kids-controls-card .kids-control-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .kids-controls-card .kids-control-item{min-height:64px;padding:7px;gap:6px}
+  .kids-controls-card .kids-control-key{flex:0 0 48px;min-height:44px;font-size:16px}
+  .kids-controls-card .kids-control-item>span{font-size:12px;line-height:1.3}
+  .kids-controls-card .kids-control-item strong{font-size:14px}
+  .kids-controls-card .kids-control-key.kids-durability-key{font-size:11px}
+}

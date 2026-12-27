@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.09
+ * Version: 0.10
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -272,9 +272,10 @@
 
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
     window.kidsHardRivalProfiles = [
-      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6" },
-      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff" },
-      { name: "おじさん", body: "#22a447", wing: "#b8f2c8" }
+      // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
+      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.08 },
+      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.04 },
+      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.00 }
     ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";

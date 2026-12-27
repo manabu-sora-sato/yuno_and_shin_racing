@@ -988,7 +988,7 @@ function draw(now) {
     }
   } else if (phase === "finished") {
     drawRaceResultTable(all, crs);
-  } else if (bTimer > 0) {
+  } else if (bTimer > 0 && !(window.kidsModeActive === true && /CRASH|BLOCK|WALL HIT|PIT WALL/i.test(bText || ""))) {
     if (bSubText) {
       ctx.font = "bold 22px sans-serif";
       var w1 = ctx.measureText(bText).width;

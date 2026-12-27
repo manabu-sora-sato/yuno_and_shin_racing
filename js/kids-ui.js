@@ -182,7 +182,6 @@
 
     if (typeof gameMode !== "undefined") gameMode = "test";
     syncDesc();
-    if (typeof initGrid === "function") initGrid();
 
     root.classList.add("hidden");
     document.body.classList.add("kids-racing");
@@ -233,6 +232,14 @@
       handleAction(button.getAttribute("data-action"));
     });
     document.body.appendChild(root);
+
+    // メニュー表示中にSpaceキーで通常版のレース開始処理へ抜けないようにします。
+    window.addEventListener("keydown", function (event) {
+      if (root && !root.classList.contains("hidden") && event.code === "Space") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
 
     // 既存の通常版メニューは表示せず、キッズ版の画面を入口にします。
     ["modeFloat", "careerFlowFloat", "setupFloat", "qualifyingResultFloat", "machineSettingFloat"].forEach(function (id) {

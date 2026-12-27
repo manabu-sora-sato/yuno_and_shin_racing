@@ -388,3 +388,64 @@ body.kids-racing #tireConditionGroup{display:none!important}
 .kids-brake-key{background:#b62324}
 .kids-retire-key{background:#596579}
 @media(max-width:560px){.kids-control-list{grid-template-columns:1fr}.kids-control-item{min-height:64px}.kids-control-item>span{font-size:15px}}
+
+
+/* Kids v0.23: キーを先に見せる操作説明・高コントラスト */
+.kids-controls-card{
+  max-width:760px;
+  background:#172b4d;
+  color:#fff;
+  border:5px solid #f2b900;
+}
+.kids-controls-card h2{color:#fff}
+.kids-controls-card .kids-lead{color:#e7eef8}
+.kids-controls-card .kids-control-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:12px 0;
+}
+.kids-controls-card .kids-control-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:78px;
+  padding:12px;
+  border:2px solid #d5dfec;
+  border-radius:14px;
+  background:#fff;
+  color:#172b4d;
+  text-align:left;
+}
+.kids-controls-card .kids-control-item>span{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  color:#172b4d;
+  font-size:16px;
+  font-weight:700;
+}
+.kids-controls-card .kids-control-item strong{font-size:18px;color:#172b4d}
+.kids-controls-card .kids-control-key{
+  display:flex;
+  flex:0 0 100px;
+  min-height:52px;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px;
+  background:#176b36;
+  color:#fff;
+  font-size:19px;
+  font-weight:1000;
+  text-align:center;
+  line-height:1.15;
+}
+.kids-controls-card .kids-boost-key{background:#c6530d}
+.kids-controls-card .kids-brake-key{background:#b62324}
+.kids-controls-card .kids-retire-key{background:#596579;font-size:16px}
+.kids-controls-card .kids-note{color:#fff}
+@media(max-width:560px){
+  .kids-controls-card .kids-control-list{grid-template-columns:1fr}
+  .kids-controls-card .kids-control-item{min-height:68px}
+  .kids-controls-card .kids-control-key{flex-basis:92px}
+}

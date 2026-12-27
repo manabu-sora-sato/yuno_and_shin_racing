@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title>FormulaStyle v1.7.00.9</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>FormulaStyle v1.7.00.9</h1>
+  <div class="wrap">
+    <div class="gameArea">
+      <div class="canvasBox" id="canvasBox">
+        <canvas id="game" width="740" height="900"></canvas>
+        <div class="modeFloat" id="modeFloat">
+          <div class="modeCard">
+            <div class="modeTitle">FORMULA STYLE</div>
+            <div class="modeSub">ゲームモードを選択してください</div>
+            <button id="testRaceModeBtn" class="mainBtn modeButton">TEST RACE <span>テストレース</span></button>
+            <button id="teamRaceModeBtn" class="mainBtn modeButton teamModeButton">TEAM RACE <span>チームレース</span></button>
+          </div>
+        </div>
+        <div class="modeFloat careerFlowFloat hidden" id="careerFlowFloat">
+          <div class="modeCard careerFlowCard">
+            <div class="modeTitle" id="careerFlowTitle">TEAM RACE</div>
+            <div class="modeSub" id="careerFlowSub">チームを選択してください</div>
+            <div id="careerFlowContent"></div>
+            <div class="careerFlowActions">
+              <button id="careerBackBtn" class="subBtn">戻る</button>
+              <button id="careerNextBtn" class="mainBtn" disabled>次へ</button>
+            </div>
+          </div>
+        </div>
+        <div class="setupFloat hidden" id="setupFloat">
+          <div class="setupCard">
+            <div class="setupTitle">レース設定・スタート</div>
+            <div class="setupSub">設定を選んで「予選開始」または「レース開始」を選択</div>
+            <div class="setupGrid">
+              <div class="setupField">
+                <label for="courseSelect">コース</label>
+                <select id="courseSelect">
+                  <optgroup label="初級 — はじめてのコース">
+                    <option value="mix">コースA: 標準ミックス</option>
+                    <option value="speed">コースC: ハイスピード</option>
+                    <option value="wide">コースE: ワイド（直線・超広幅）</option>
+                    <option value="desertmirage">コースQ: 砂漠の蜃気楼（超高速・長直線）</option>
+                    <option value="thunderrun">コースU: サンダーラン（超高速S字）</option>
+                    <option value="oceanlink">コースZ: オーシャンリンク（海岸沿い高速複合）</option>
+                    <option value="indoordome">コースAA: インドア・ドームサーキット（全天候型・屋内）</option>
+                  </optgroup>
+                  <optgroup label="中級 — テクニカルコース">
+                    <option value="tech">コースB: テクニカル</option>
+                    <option value="narrow">コースF: ナロー（幅狭・カーブ）</option>
+                    <option value="silverstone">コースH: グリーンフィールドGP</option>
+                    <option value="monza">コースI: ロンバルディア・スピードウェイ</option>
+                    <option value="interlagos">コースL: サンパウロ・ヒル</option>
+                    <option value="redbullring">コースM: アルペン・リンク</option>
+                    <option value="montreal">コースO: セントローレンス・パーク</option>
+                    <option value="barcelona">コースP: イベリア・グランプリサーキット</option>
+                    <option value="greenforest">コースV: グリーンフォレスト（緩急変化の森林コース）</option>
+                    <option value="skyline">コースW: スカイライン（極端な高低差）</option>
+                  </optgroup>
+                  <optgroup label="上級 — 高難度コース">
+                    <option value="chicane">コースD: 急シケイン（減速必須）</option>
+                    <option value="monaco">コースG: リヴィエラ・ストリート</option>
+                    <option value="spa">コースJ: アルペン・フォレスト</option>
+                    <option value="suzuka">コースK: サクラ・テクニカル</option>
+                    <option value="singapore">コースN: マリーナ・ナイトサーキット</option>
+                    <option value="dragonridge">コースR: ドラゴンリッジ（険しい山岳・急勾配）</option>
+                    <option value="neonbay">コースS: ネオンベイ（夜景の超低速市街地）</option>
+                    <option value="ironvalley">コースT: アイアンバレー（極狭・連続ヘアピン）</option>
+                    <option value="deadzone">コースX: デッドゾーン（極端な道幅変化を想定した難所）</option>
+                    <option value="crossfire">コースY: クロスファイア（複合シケイン連続）</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="carSelect">マシン</label>
+                <select id="carSelect">
+                  <option value="std">マシン1: バランス型（ブルー）</option>
+                  <option value="spd">マシン2: 最高速型（レッド）</option>
+                  <option value="grip">マシン3: コーナリング型（グリーン）</option>
+                  <option value="light">マシン4: 軽量ノンターボ型</option>
+                  <option value="invincible">マシン5: 無敵（テスト用・減衰なし）</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="diffSelect">難易度</label>
+                <select id="diffSelect">
+                  <option value="easy">EASY</option>
+                  <option value="normal" selected>NORMAL</option>
+                  <option value="hard">HARD</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="lapsSelect">周回数</label>
+                <select id="lapsSelect">
+                  <option value="3">3 周（標準）</option>
+                  <option value="5">5 周</option>
+                  <option value="10">10 周</option>
+                  <option value="15" selected>15 周</option>
+                  <option value="20">20 周</option>
+                  <option value="30">30 周</option>
+                  <option value="infinite">無限</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="carsCountSelect">マシン台数</label>
+                <select id="carsCountSelect">
+                  <option value="8">8 台（標準）</option>
+                  <option value="10">10 台</option>
+                  <option value="12">12 台</option>
+                  <option value="14">14 台</option>
+                  <option value="20" selected>20 台</option>
+                  <option value="0">0 台（敵車なし）</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="soundSelect">効果音</label>
+                <select id="soundSelect">
+                  <option value="on" selected>ON</option>
+                  <option value="off">OFF</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="weatherSelect">天候</label>
+                <select id="weatherSelect">
+                  <option value="clear" selected>晴天</option>
+                  <option value="cloudy">曇</option>
+                  <option value="rain">雨</option>
+                  <option value="heavy_rain">大雨</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="weatherRandSelect">天候ランダム変化</label>
+                <select id="weatherRandSelect">
+                  <option value="on" selected>ON</option>
+                  <option value="off">OFF</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="bgmSelect">BGM</label>
+                <select id="bgmSelect">
+                  <option value="__random__" selected>★ランダム</option>
+                  <option value="none">音楽なし</option>
+                  <option value="sound/music001.mp3">music001.mp3</option>
+                  <option value="sound/music002.mp3">music002.mp3</option>
+                  <option value="sound/music003.mp3">music003.mp3</option>
+                  <option value="sound/music004.mp3">music004.mp3</option>
+                  <option value="sound/music005.mp3">music005.mp3</option>
+                  <option value="sound/music006.mp3">music006.mp3</option>
+                </select>
+              </div>
+              <div class="setupField">
+                <label for="bgmVolSelect">音楽ボリューム</label>
+                <select id="bgmVolSelect">
+                  <option value="0.15">15%</option>
+                  <option value="0.30">30%</option>
+                  <option value="0.50" selected>50%</option>
+                  <option value="0.75">75%</option>
+                  <option value="1.00">100%</option>
+                </select>
+              </div>
+            </div>
+            <div id="specDesc" style="color:#8b949e;font-size:11px;text-align:center"></div>
+            <div class="setupBestBox">
+              <span id="floatBestLabel">最速記録</span>
+              <b id="floatBestVal">--.---</b>
+            </div>
+            <button id="qualifyingBtn" class="mainBtn qualifyingBtn">予選へ進む（セッティング → 最大3周タイムアタック）</button>
+            <button id="startBtn" class="mainBtn raceStartBtn">本戦へ進む（セッティング → レース開始）</button>
+          </div>
+        </div>
+        <div class="qualifyingResultFloat hidden" id="qualifyingResultFloat">
+          <div class="qualifyingResultCard">
+            <div class="qualifyingResultTitle">予選結果（本戦グリッド順）</div>
+            <div class="qualifyingResultSub" id="qualifyingResultSummary">ベストラップ順</div>
+            <div class="qualifyingLapSummary" id="qualifyingLapSummary"></div>
+            <div class="qualifyingResultList" id="qualifyingResultList"></div>
+            <div class="qualifyingResultActions">
+              <button id="qualifyingRaceBtn" class="mainBtn">本戦セッティングへ進む</button>
+              <button id="qualifyingSetupBtn" class="subBtn">設定画面に戻る</button>
+            </div>
+          </div>
+        </div>
+        <div class="machineSettingFloat hidden" id="machineSettingFloat">
+          <div class="verticalSettingPanel">
+            <div class="topHeader">
+              <div>
+                <div class="topTitle" id="settingStageTitle">マシンセッティング（MACHINE SETTING）</div>
+                <div class="topSub" id="settingStageSub">項目枠のマウスオーバー／タップでメカニック解説と注目部位が切り替わります</div>
+              </div>
+              <div class="settingTeamBadge" id="settingTeamBadge">TEAM: STANDARD</div>
+            </div>
+            <div class="upperStage">
+              <div class="carPreviewBox">
+                <div class="carGridLines"></div>
+                <div class="partHighlightTag" id="activePartTag">部位：エンジン</div>
+                <canvas id="carPreviewCanvas" width="116" height="168"></canvas>
+              </div>
+              <div class="mechanicStageRight">
+                <div class="speechBubbleFull">
+                  <div>
+                    <div class="speechTitle" id="speechTitle">1. エンジン</div>
+                    <div id="speechBody">マシンの動力性能と消耗を決める中核パーツです。星が多いほど有利な特性を表し、出力を重視するとストレートで伸びますが、壊れにくさや燃費は控えめになります。</div>
+                  </div>
+                  <div class="speechTradeoff" id="speechTradeoff">トレードオフ：出力↑ ⇔ 壊れにくさ・燃費・軽さ↓</div>
+                </div>
+                <div class="mechanicBottomRow">
+                  <div class="mechanicCaptionBox">
+                    <div class="mechanicLabel" id="mechanicNameLabel">担当メカニック</div>
+                    <div class="mechanicSubHint" id="mechanicHintLabel">チーム担当メカニック解説枠（後日イラスト反映）</div>
+                  </div>
+                  <div class="mechanicFaceSlot" id="mechanicFaceSlot">
+                    <div class="mechanicFacePlaceholder">
+                      <span>🔧</span>
+                      顔画像枠
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="partsScrollArea" id="partsList">
+              <div class="partCard isActive" data-part="engine">
+                <div class="partCardTop">
+                  <span class="partLabel">1. エンジン</span>
+                  <span class="partCurrentBadge" id="badge-engine">バランス型</span>
+                </div>
+                <div class="segGroup segCols4" data-key="engine">
+                  <button type="button" class="segBtn" data-val="power" data-label="パワー型">パワー型<span class="segSubText">最高速重視</span></button>
+                  <button type="button" class="segBtn selected" data-val="balance" data-label="バランス型">バランス型<span class="segSubText">標準仕様</span></button>
+                  <button type="button" class="segBtn" data-val="eco" data-label="高耐久・エコ">高耐久エコ<span class="segSubText">長寿命・低燃費</span></button>
+                  <button type="button" class="segBtn" data-val="light" data-label="軽量型">軽量型<span class="segSubText">加速・旋回重視</span></button>
+                </div>
+                <div class="engineAxes">
+                  <div>出力<b id="ax-power"></b></div>
+                  <div>壊れにくさ<b id="ax-fragile"></b></div>
+                  <div>燃費<b id="ax-fuel"></b></div>
+                  <div>軽さ<b id="ax-weight"></b></div>
+                </div>
+              </div>
+              <div class="partCard" data-part="tire">
+                <div class="partCardTop">
+                  <span class="partLabel">2. タイヤ</span>
+                  <span class="partCurrentBadge" id="badge-tire">オールラウンド</span>
+                </div>
+                <div class="segGroup segCols4" data-key="tire">
+                  <button type="button" class="segBtn" data-val="soft" data-label="ソフト">ソフト<span class="segSubText">高グリップ・短寿命</span></button>
+                  <button type="button" class="segBtn" data-val="hard" data-label="ハード">ハード<span class="segSubText">低〜中・長持ち</span></button>
+                  <button type="button" class="segBtn selected" data-val="all" data-label="オールラウンド">オールラウンド<span class="segSubText">標準・小雨対応</span></button>
+                  <button type="button" class="segBtn" data-val="rain" data-label="レイン">レイン<span class="segSubText">雨・水たまり専用</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="suspension">
+                <div class="partCardTop">
+                  <span class="partLabel">3. サスペンション</span>
+                  <span class="partCurrentBadge" id="badge-suspension">ノーマル</span>
+                </div>
+                <div class="segGroup segCols3" data-key="suspension">
+                  <button type="button" class="segBtn" data-val="soft" data-label="ソフト">ソフト<span class="segSubText">反応穏やか・タイヤ温存</span></button>
+                  <button type="button" class="segBtn selected" data-val="normal" data-label="ノーマル">ノーマル<span class="segSubText">標準バランス</span></button>
+                  <button type="button" class="segBtn" data-val="hard" data-label="ハード">ハード<span class="segSubText">反応速い・タイヤ負荷増</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="frontWing">
+                <div class="partCardTop">
+                  <span class="partLabel">4. フロントウイング</span>
+                  <span class="partCurrentBadge" id="badge-frontWing">20°（ミディアム）</span>
+                </div>
+                <div class="segGroup segCols3" data-key="frontWing">
+                  <button type="button" class="segBtn" data-val="10" data-label="10°（ロー）">10° ロー<span class="segSubText">最高速重視</span></button>
+                  <button type="button" class="segBtn selected" data-val="20" data-label="20°（ミディアム）">20° ミディアム<span class="segSubText">標準バランス</span></button>
+                  <button type="button" class="segBtn" data-val="36" data-label="36°（ハイ）">36° ハイ<span class="segSubText">回頭性・曲がりやすさ</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="rearWing">
+                <div class="partCardTop">
+                  <span class="partLabel">5. リアウイング</span>
+                  <span class="partCurrentBadge" id="badge-rearWing">20°（ミディアム）</span>
+                </div>
+                <div class="segGroup segCols3" data-key="rearWing">
+                  <button type="button" class="segBtn" data-val="10" data-label="10°（ロー）">10° ロー<span class="segSubText">最高速重視</span></button>
+                  <button type="button" class="segBtn selected" data-val="20" data-label="20°（ミディアム）">20° ミディアム<span class="segSubText">標準バランス</span></button>
+                  <button type="button" class="segBtn" data-val="36" data-label="36°（ハイ）">36° ハイ<span class="segSubText">高速安定・旋回踏ん張り</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="gear">
+                <div class="partCardTop">
+                  <span class="partLabel">6. ギア比</span>
+                  <span class="partCurrentBadge" id="badge-gear">3（標準）</span>
+                </div>
+                <div class="segGroup segCols5" data-key="gear">
+                  <button type="button" class="segBtn" data-val="1" data-label="1（超加速寄り）">1<span class="segSubText">超加速</span></button>
+                  <button type="button" class="segBtn" data-val="2" data-label="2（加速寄り）">2<span class="segSubText">加速寄り</span></button>
+                  <button type="button" class="segBtn selected" data-val="3" data-label="3（標準）">3<span class="segSubText">標準</span></button>
+                  <button type="button" class="segBtn" data-val="4" data-label="4（最高速寄り）">4<span class="segSubText">最高速寄り</span></button>
+                  <button type="button" class="segBtn" data-val="5" data-label="5（超最高速寄り）">5<span class="segSubText">超最高速</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="brake">
+                <div class="partCardTop">
+                  <span class="partLabel">7. ブレーキ</span>
+                  <span class="partCurrentBadge" id="badge-brake">中</span>
+                </div>
+                <div class="segGroup segCols3" data-key="brake">
+                  <button type="button" class="segBtn" data-val="weak" data-label="弱">弱<span class="segSubText">穏やか・タイヤ温存</span></button>
+                  <button type="button" class="segBtn selected" data-val="mid" data-label="中">中<span class="segSubText">標準制動力</span></button>
+                  <button type="button" class="segBtn" data-val="strong" data-label="強">強<span class="segSubText">強力制動・摩耗増</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="ers">
+                <div class="partCardTop">
+                  <span class="partLabel">8. 回生ブレーキ（ERS）</span>
+                  <span class="partCurrentBadge" id="badge-ers">中</span>
+                </div>
+                <div class="segGroup segCols3" data-key="ers">
+                  <button type="button" class="segBtn" data-val="weak" data-label="弱">弱<span class="segSubText">惰性が伸びやすい</span></button>
+                  <button type="button" class="segBtn selected" data-val="mid" data-label="中">中<span class="segSubText">標準回生</span></button>
+                  <button type="button" class="segBtn" data-val="strong" data-label="強">強<span class="segSubText">アクセルオフ減速強</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="chassis">
+                <div class="partCardTop">
+                  <span class="partLabel">9. ボディ・シャーシ</span>
+                  <span class="partCurrentBadge" id="badge-chassis">スタンダード</span>
+                </div>
+                <div class="segGroup segCols3" data-key="chassis">
+                  <button type="button" class="segBtn" data-val="light" data-label="ライト">ライト<span class="segSubText">軽量・低耐久</span></button>
+                  <button type="button" class="segBtn selected" data-val="standard" data-label="スタンダード">スタンダード<span class="segSubText">標準耐久・重量</span></button>
+                  <button type="button" class="segBtn" data-val="heavy" data-label="ヘビー">ヘビー<span class="segSubText">高耐久・重量増</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="steeringLock">
+                <div class="partCardTop">
+                  <span class="partLabel">10. ステアリングロック</span>
+                  <span class="partCurrentBadge" id="badge-steeringLock">3（標準）</span>
+                </div>
+                <div class="segGroup segCols5" data-key="steeringLock">
+                  <button type="button" class="segBtn" data-val="1" data-label="1（穏やか）">1<span class="segSubText">穏やか</span></button>
+                  <button type="button" class="segBtn" data-val="2" data-label="2（やや穏やか）">2<span class="segSubText">やや穏やか</span></button>
+                  <button type="button" class="segBtn selected" data-val="3" data-label="3（標準）">3<span class="segSubText">標準</span></button>
+                  <button type="button" class="segBtn" data-val="4" data-label="4（やや鋭い）">4<span class="segSubText">やや鋭い</span></button>
+                  <button type="button" class="segBtn" data-val="5" data-label="5（鋭い）">5<span class="segSubText">鋭い・大舵角</span></button>
+                </div>
+              </div>
+              <div class="partCard" data-part="response">
+                <div class="partCardTop">
+                  <span class="partLabel">11. ハンドルレスポンス</span>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <button type="button" class="segBtn" id="toggle-responseEnabled" data-role="responseToggle" style="padding:2px 8px;font-size:11px">OFF</button>
+                    <span class="partCurrentBadge" id="badge-response">OFF（従来挙動）</span>
+                  </div>
+                </div>
+                <div class="segGroup segCols5" data-key="response">
+                  <button type="button" class="segBtn" data-val="1" data-label="1（遅い）">1<span class="segSubText">立ち上がり遅い</span></button>
+                  <button type="button" class="segBtn" data-val="2" data-label="2（やや遅い）">2<span class="segSubText">やや遅い</span></button>
+                  <button type="button" class="segBtn selected" data-val="3" data-label="3（標準）">3<span class="segSubText">標準</span></button>
+                  <button type="button" class="segBtn" data-val="4" data-label="4（やや早い）">4<span class="segSubText">やや早い</span></button>
+                  <button type="button" class="segBtn" data-val="5" data-label="5（早い）">5<span class="segSubText">立ち上がり速い</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="footerBar">
+              <button type="button" class="btnBack" id="settingBackBtn">戻る</button>
+              <button type="button" class="btnReset" id="settingResetBtn">デフォルトに戻す</button>
+              <button type="button" class="btnPrevRace" id="settingPrevRaceBtn">前回のレースセッティングにする</button>
+              <button type="button" class="btnConfirm" id="settingConfirmBtn">決定してレース開始</button>
+            </div>
+          </div>
+        </div>
+        <div class="pauseFloat hidden" id="pauseFloat">
+          <div class="pauseCard">
+            <div class="pauseTitle">PAUSE / 一時停止</div>
+            <div class="pauseSub" id="pauseStatusSummary">走行中</div>
+            <div class="pauseActions">
+              <button type="button" class="mainBtn" id="pauseResumeBtn">再開（Esc / 再開）</button>
+              <button type="button" class="pauseRetireBtn" id="pauseRetireBtn">リタイア</button>
+            </div>
+          </div>
+        </div>
+        <div class="postRaceModeFloat hidden" id="postRaceModeFloat">
+          <div class="postRaceModeCard">
+            <div class="postRaceModeTitle">レース終了後の集計方式</div>
+            <div class="postRaceModeSub">残りのライバル車の結果を確定します。処理速度を選択してください。</div>
+            <div class="postRaceModeChoices">
+              <button type="button" class="postRaceModeChoice selected" data-post-race-mode="standard">
+                <strong>標準</strong><span>基準となる計算</span><small>前バージョンの高速方式。時間刻みは1/60秒です。</small>
+              </button>
+              <button type="button" class="postRaceModeChoice" data-post-race-mode="fast">
+                <strong>高速</strong><span>計算回数を約1/2に</span><small>時間刻みを1/30秒に広げて進めます。</small>
+              </button>
+              <button type="button" class="postRaceModeChoice" data-post-race-mode="superfast">
+                <strong>超高速</strong><span>計算回数を約1/4に</span><small>時間刻みを1/15秒に広げて進めます。結果への影響を確認してください。</small>
+              </button>
+            </div>
+            <div class="postRaceDrawHeading">集計中のレース描画</div>
+            <div class="postRaceDrawChoices">
+              <button type="button" class="postRaceDrawChoice selected" data-post-race-draw="on">描画あり</button>
+              <button type="button" class="postRaceDrawChoice" data-post-race-draw="off">描画なし</button>
+            </div>
+            <div class="postRaceModeNote">描画なしではコース・車・天候エフェクトを止め、順位表と進捗表示だけを更新します。3方式と描画2種類の計6パターンを比較できます。</div>
+            <button type="button" class="mainBtn" id="postRaceModeStartBtn">この方式で集計開始</button>
+          </div>
+        </div>
+        <div class="raceResultFloat hidden" id="raceResultFloat">
+          <div class="raceResultCard">
+            <div class="raceResultHeader">
+              <div class="raceResultStepBadge" id="resultStepBadge">STEP 1 / 4</div>
+              <div class="raceResultTitle" id="resultScreenTitle">決勝リザルト・ポイント</div>
+              <div class="raceResultSub" id="resultScreenSub">リザルト確認中</div>
+            </div>
+            <div class="raceResultBody" id="resultScreenBody"></div>
+            <div class="raceResultActions">
+              <button type="button" class="subBtn" id="resultPrevBtn">前へ</button>
+              <button type="button" class="mainBtn" id="resultNextBtn">次へ</button>
+              <button type="button" class="subBtn" id="resultFinishBtn">レース設定画面に戻る</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <button id="openSetupBtn" class="subBtn">レース設定 / 最初からやり直す</button>
+      <div class="panel">
+        <div class="ptitle">レース状況</div>
+        <div id="eventDisplay" class="rank" style="font-size:13px;color:#f2cc60;margin-bottom:3px">第1戦</div>
+        <div id="raceCourseDisplay" class="rank" style="font-size:17px;margin-bottom:8px">コースA（標準ミックス）</div>
+        <div id="rankDisplay" class="rank">1位 / 12台</div>
+        <div class="row"><span>周回:</span><b id="lapDisplay">1 / 5 周</b></div>
+        <div class="row"><span>速度:</span><b id="spdDisplay">0 km/h</b></div>
+        <div class="row"><span>状態:</span><b id="slipDisplay">通常走行</b></div>
+        <div class="row"><span>タイム:</span><b id="timeDisplay">0.000</b></div>
+        <div class="row"><span>描画FPS:</span><b id="fpsDisplay">60 fps</b></div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">コンディション</div>
+        <div class="row"><span>本体HP:</span><b id="bodyDisplay" class="condVal">100%</b></div>
+        <div class="bar"><i id="bodyBar" style="background:#f85149"></i></div>
+        <div class="row" style="margin-top:6px"><span>タイヤ:</span><b id="tireDisplay" class="condVal">100%</b></div>
+        <div class="bar"><i id="tireBar" style="background:#3fb950"></i></div>
+        <div class="row" style="margin-top:6px"><span>ターボ:</span><b id="turboDisplay" class="condVal" style="color:#58a6ff">100%</b></div>
+        <div class="bar"><i id="turboBar" style="background:#58a6ff"></i></div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">操作</div>
+        走行中: Escで一時停止（再開／リタイア）<br>
+        終了後: Space(1回目)で設定画面 / (2回目)で同条件開始<br>
+        PC: ↑↓←→ / WASD ＋ Space<br>
+        スマホ: コース下のコントロールパネル操作<br>
+        右縁石を越えて分岐レーンへ入るとピットイン
+      </div>
+      <div class="panel">
+        <div class="ptitle">組み合わせ別 最速タイム</div>
+        <div id="bestCondLabel" class="bestSub"></div>
+        <div id="bestTimeVal" class="bestVal">--.---</div>
+      </div>
+    </div>
+    <div class="vPadDock" id="vPadDock">
+      <div class="vZone vSteer" id="vSteerZone">
+        <div class="vSteerArrows"><span class="arrL">◀</span><span class="arrR">▶</span></div>
+        <div class="vSteerSub">左右ステア（ワイド領域）</div>
+      </div>
+      <div class="vRightCluster">
+        <div class="vZone vBrake" id="vBrakeZone">BRAKE<span>ブレーキ</span></div>
+        <div class="vZone vAccelTurbo" id="vAccelTurboZone">
+          <div class="vTurboBadge">▲ TURBO</div>
+          <div class="vAccelMain">ACCEL</div>
+          <div class="vAccelSub">押しで加速 / 上でターボ</div>
+        </div>
+      </div>
+    </div>
+    <div class="hist">
+      <b>バージョン管理（外部スプレッドシート管理へ移行済み）</b>
+      <div>最新：v1.7.00.9（固定時間刻み・ラップタイム計測を修正）</div>
+    </div>
+  </div>
+  <script src="js/data/teams-and-courses.js"></script>
+  <script src="js/data/parts-and-tuning.js"></script>
+  <script src="js/data/machine-settings-state.js"></script>
+  <script src="js/engine/audio.js"></script>
+  <script src="js/engine/sprites.js"></script>
+  <script src="js/engine/physics-and-parts.js"></script>
+  <script src="js/engine/qualifying.js"></script>
+  <script src="js/ui/machine-setting-ui.js"></script>
+  <script src="js/ui/hud-and-menus.js"></script>
+  <script src="js/ui/race-results.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

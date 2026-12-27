@@ -1,0 +1,254 @@
+*{box-sizing:border-box;-webkit-touch-callout:none}
+body{margin:0;padding:10px;background:#16191e;color:#e6edf3;font-family:Meiryo,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+h1{font-size:18px;margin:0 0 8px 0}
+.wrap{display:grid;grid-template-columns:minmax(0,744px) 265px;gap:14px;align-items:start;justify-content:center;width:100%;max-width:1030px}
+.gameArea{grid-column:1;display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.canvasBox{position:relative;width:100%;border-radius:6px;overflow:hidden;border:2px solid #444c56;background:#1b222c}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+
+/* Overlay layers strictly confined to canvasBox */
+.modeFloat{position:absolute;inset:0;background:rgba(13,17,23,0.92);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20;overflow-y:auto}
+.modeFloat.hidden,.hidden{display:none!important}
+.modeCard{width:100%;max-width:420px;background:#161b22;border:2px solid #f2cc60;border-radius:12px;padding:26px 22px;box-shadow:0 14px 38px rgba(0,0,0,.72);display:flex;flex-direction:column;gap:14px;text-align:center}
+.modeTitle{font-size:clamp(28px,6vw,42px);font-weight:900;letter-spacing:3px;color:#f2cc60}
+.modeSub{font-size:14px;color:#c9d1d9;margin-bottom:8px}
+.modeButton{min-height:64px;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.modeButton span{font-size:12px;font-weight:500}
+.teamModeButton{background:#30363d;border-color:#8b949e}
+.modeNotice{font-size:12px;line-height:1.6;color:#f2cc60;background:#2d2512;border:1px solid #6e5718;border-radius:6px;padding:9px}
+
+.setupFloat{position:absolute;inset:0;background:rgba(13,17,23,0.90);display:flex;align-items:center;justify-content:center;padding:12px;z-index:22;overflow-y:auto}
+.setupCard{width:100%;max-width:440px;background:#161b22;border:2px solid #58a6ff;border-radius:10px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,0.65);display:flex;flex-direction:column;gap:8px}
+.setupTitle{font-size:17px;font-weight:bold;color:#f2cc60;text-align:center;margin-bottom:2px}
+.setupSub{font-size:12px;color:#8b949e;text-align:center;margin-bottom:2px}
+.setupGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.setupField{display:flex;flex-direction:column;gap:3px}
+.setupField label{font-size:11px;color:#8b949e;font-weight:bold}
+.setupBestBox{background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+.setupBestBox span{font-size:11px;color:#8b949e}
+.setupBestBox b{font-size:16px;color:#7ee787}
+
+.vPadDock{grid-column:1 / -1;width:100%;background:#21262d;border:1px solid #444c56;border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:stretch;gap:10px;touch-action:none}
+.vZone{touch-action:none;border-radius:10px;border:2px solid #444c56;background:#161b22;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6edf3;font-weight:bold;position:relative;transition:background-color 0.05s,border-color 0.05s,transform 0.05s;cursor:pointer}
+.vSteer{flex:1;min-width:0;height:112px;border-color:#58a6ff}
+.vSteer.activeL,.vSteer.activeR{background:#1c3d6e;border-color:#79c0ff}
+.vSteerArrows{display:flex;width:100%;justify-content:space-around;align-items:center;font-size:24px}
+.vSteerArrows span{padding:8px 20px;border-radius:8px;transition:background-color 0.05s,color 0.05s}
+.vSteer.activeL .arrL{background:#1f6feb;color:#fff}
+.vSteer.activeR .arrR{background:#1f6feb;color:#fff}
+.vSteerSub{font-size:11px;color:#8b949e;margin-top:4px}
+.vRightCluster{display:flex;align-items:stretch;gap:10px;flex-shrink:0}
+.vBrake{width:106px;height:112px;border-color:#f85149;background:#2a1619;font-size:15px}
+.vBrake span{font-size:11px;font-weight:normal;color:#ffa198;margin-top:4px}
+.vBrake.active{background:#da3633;border-color:#ff7b72;color:#fff;transform:scale(0.97)}
+.vBrake.active span{color:#fff}
+.vAccelTurbo{width:146px;height:112px;border-color:#3fb950;background:#14291b;font-size:15px;justify-content:space-between;padding:8px 8px}
+.vTurboBadge{font-size:11px;padding:2px 10px;border-radius:99px;background:#3a2e12;border:1px solid #d29922;color:#f2cc60}
+.vAccelMain{font-size:16px}
+.vAccelSub{font-size:10px;font-weight:normal;color:#8b949e}
+.vAccelTurbo.accelOn{background:#238636;border-color:#56d364;color:#fff}
+.vAccelTurbo.accelOn .vAccelSub{color:#e6edf3}
+.vAccelTurbo.turboOn{background:#d29922;border-color:#f2cc60;color:#111418}
+.vAccelTurbo.turboOn .vTurboBadge{background:#111418;color:#f2cc60;border-color:#111418}
+.vAccelTurbo.turboOn .vAccelSub{color:#111418}
+
+.side{grid-column:2;width:265px;background:#21262d;border:1px solid #444c56;border-radius:6px;padding:10px;font-size:12px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.hist{grid-column:1 / -1;width:100%;background:#21262d;border:1px solid #444c56;border-radius:6px;padding:10px 12px;font-size:12px;line-height:1.6}
+.hist b{color:#f2cc60;display:block;margin-bottom:4px}
+.hist ul{margin:0;padding-left:18px}
+.panel{background:#161b22;border:1px solid #30363d;border-radius:4px;padding:8px}
+.ptitle{font-weight:bold;color:#58a6ff;margin-bottom:4px;border-bottom:1px solid #30363d;padding-bottom:2px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.condVal{font-size:16px;font-weight:bold}
+.rank{font-size:20px;font-weight:bold;text-align:center;color:#f2cc60}
+.bar{width:100%;height:7px;background:#30363d;border-radius:4px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:100%}
+select,button.mainBtn{width:100%;padding:8px 6px;margin-bottom:2px;font-size:13px;font-weight:bold;border-radius:4px;cursor:pointer}
+select{background:#21262d;color:#e6edf3;border:1px solid #444c56}
+button.mainBtn{background:#1f6feb;color:#fff;border:none;min-height:46px;font-size:15px}
+button.subBtn{width:100%;padding:7px 6px;font-size:12px;font-weight:bold;border-radius:4px;cursor:pointer;background:#30363d;color:#e6edf3;border:1px solid #484f58}
+.bestVal{font-size:30px;line-height:1.25;font-weight:bold;color:#7ee787;text-align:center;margin:6px 0}
+.bestSub{font-size:15px;font-weight:bold;color:#e6edf3;text-align:center;line-height:1.4;margin-bottom:4px}
+@keyframes blinkWarn{0%,49%{opacity:1}50%,100%{opacity:0.25}}
+.blinkRed{color:#ff7b72;animation:blinkWarn 0.45s infinite}
+
+@media (max-width:760px){
+  .wrap{display:flex;flex-direction:column;align-items:center}
+  .gameArea{order:1;width:100%;max-width:744px}
+  .vPadDock{order:2;width:100%;max-width:744px}
+  .side{order:3;width:100%;max-width:744px}
+  .hist{order:4;width:100%;max-width:744px}
+  .vBrake{width:88px;height:108px}
+  .vAccelTurbo{width:124px;height:108px}
+  .vSteer{height:108px}
+}
+@media (max-width:480px){
+  .setupCard{padding:10px 12px;gap:6px}
+  .setupTitle{font-size:15px}
+  .setupGrid{gap:6px}
+  select{padding:6px 4px;font-size:12px}
+  .vBrake{width:76px;height:104px;font-size:13px}
+  .vAccelTurbo{width:110px;height:104px;font-size:13px}
+  .vSteer{height:104px}
+}
+
+.qualifyingBtn{background:#238636!important;border:1px solid #56d364!important}
+.raceStartBtn{background:#30363d!important;border:1px solid #484f58!important;color:#e6edf3!important}
+.qualifyingResultFloat{position:absolute;inset:0;z-index:24;background:rgba(13,17,23,0.92);display:flex;align-items:center;justify-content:center;padding:12px}
+.qualifyingResultCard{width:100%;max-width:560px;max-height:100%;overflow:hidden;background:#161b22;border:2px solid #f2cc60;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,.65)}
+.qualifyingResultTitle{font-size:22px;font-weight:bold;color:#f2cc60;text-align:center}
+.qualifyingResultSub{font-size:12px;color:#8b949e;text-align:center}
+.qualifyingResultList{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:3px;padding:2px}
+.qualifyingResultRow{display:grid;grid-template-columns:46px minmax(90px,1fr) minmax(90px,1fr) 108px;gap:8px;align-items:center;padding:6px 8px;background:#21262d;border-radius:4px;font-size:13px}
+.qualifyingResultRow.player{background:#17365d;color:#c9e2ff;font-weight:bold}
+.qualifyingResultRank{color:#f2cc60;font-weight:bold;text-align:center}
+.qualifyingResultTeam{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9da7b3;font-size:12px}
+.qualifyingResultName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qualifyingResultTime{text-align:right;font-variant-numeric:tabular-nums}
+.qualifyingResultActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}
+.qualifyingResultActions button{margin:0;min-height:44px}
+@media(max-width:480px){
+  .qualifyingResultCard{padding:10px;gap:6px}
+  .qualifyingResultTitle{font-size:19px}
+  .qualifyingResultRow{grid-template-columns:36px minmax(64px,1fr) minmax(68px,1fr) 86px;font-size:12px;padding:6px;gap:5px}
+  .qualifyingResultActions{grid-template-columns:1fr}
+}
+
+.qualifyingLapSummary{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:6px 8px;background:#0d1117;border:1px solid #30363d;border-radius:5px;font-size:11px;color:#c9d1d9;max-height:84px;overflow-y:auto}
+.qualifyingLapSummary:empty{display:none}
+.qualifyingLapItem{white-space:nowrap;padding:3px 6px;background:#21262d;border-radius:3px}
+.qualifyingLapItem.best{color:#7ee787;border:1px solid #238636}
+
+.careerFlowCard{width:min(680px,100%);max-height:88vh;overflow:auto}
+#careerFlowContent{width:100%;max-height:62vh;overflow-y:auto;margin:10px 0}
+.careerTabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.careerTabs button{flex:1;min-width:58px}
+.careerTabs .selected,.careerTeam.selected,.careerChoice.selected,.careerCourse.selected{outline:2px solid #58a6ff;background:#17365b!important}
+.careerTeamList{display:grid;grid-template-columns:1fr;gap:7px}
+.careerTeam,.careerChoice,.careerCourse{width:100%;border:1px solid #394553;border-radius:8px;background:#202833;color:#e6edf3;padding:11px;text-align:left;cursor:pointer}
+.careerTeam{display:flex;align-items:center;gap:10px}
+.careerTeam small{display:block;color:#9da7b3;font-size:11px;margin-top:3px}
+.careerTeam strong{margin-left:auto}
+.teamSwatches{display:flex;gap:3px}
+.teamSwatches i{display:block;width:14px;height:34px;border-radius:3px;border:1px solid #ffffff55}
+.careerChoice,.careerCourse{margin:5px 0;text-align:center}
+.careerFlowActions{display:flex;gap:8px;margin-top:12px}
+.careerFlowActions button{flex:1}
+
+/* Machine Setting Overlay UI */
+.machineSettingFloat{position:absolute;inset:0;z-index:26;background:#0d1117;display:flex;align-items:stretch;justify-content:center;padding:0;overflow:hidden}
+.verticalSettingPanel{width:100%;height:100%;min-height:0;background:#161b22;border:2px solid #58a6ff;border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.topHeader{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:6px;gap:8px;flex-shrink:0}
+.topTitle{font-size:16px;font-weight:bold;color:#f2cc60}
+.topSub{font-size:11px;color:#8b949e}
+.settingTeamBadge{background:#21262d;border:1px solid #f2cc60;color:#f2cc60;font-size:11px;font-weight:bold;padding:4px 9px;border-radius:5px;white-space:nowrap}
+.upperStage{display:grid;grid-template-columns:164px 1fr;gap:10px;align-items:stretch;height:218px;flex-shrink:0}
+.carPreviewBox{position:relative;background:radial-gradient(circle at 50% 50%,#1d2633 0%,#0d1117 78%);border:1px solid #30363d;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.carGridLines{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(88,166,255,0.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(88,166,255,0.07) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+#carPreviewCanvas{position:relative;z-index:2;image-rendering:pixelated}
+.partHighlightTag{position:absolute;top:6px;left:6px;z-index:3;background:rgba(22,27,34,0.9);border:1px solid #58a6ff;color:#79c0ff;font-size:10px;font-weight:bold;padding:2px 6px;border-radius:4px}
+.mechanicStageRight{position:relative;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.speechBubbleFull{position:relative;background:#161b22;border:1.5px solid #58a6ff;border-radius:8px;padding:8px 11px;font-size:11.5px;line-height:1.48;color:#e6edf3;flex:1;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:6px;overflow-y:auto}
+.speechTitle{font-weight:bold;color:#79c0ff;margin-bottom:3px;font-size:12.5px}
+.speechTradeoff{margin-top:4px;font-size:11px;color:#7ee787;font-weight:bold}
+.mechanicBottomRow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-shrink:0}
+.mechanicCaptionBox{display:flex;flex-direction:column;gap:2px;padding-left:4px}
+.mechanicLabel{font-size:12px;font-weight:bold;color:#f2cc60}
+.mechanicSubHint{font-size:10.5px;color:#8b949e}
+.mechanicFaceSlot{width:62px;height:62px;border-radius:8px;background:#161b22;border:1.5px solid #f2cc60;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;position:relative}
+.mechanicFacePlaceholder{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:#8b949e;text-align:center;line-height:1.25}
+.mechanicFacePlaceholder span{font-size:20px;margin-bottom:1px}
+.partsScrollArea{flex:1;min-height:0;overflow-y:auto;background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.partCard{background:#161b22;border:1.5px solid #30363d;border-radius:7px;padding:7px 9px;cursor:pointer;transition:border-color 0.1s,background-color 0.1s}
+.partCard:hover,.partCard.isActive{border-color:#f2cc60;background:#1c222d}
+.partCardTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
+.partLabel{font-size:12.5px;font-weight:bold;color:#e6edf3}
+.partCard.isActive .partLabel{color:#f2cc60}
+.partCurrentBadge{font-size:11px;font-weight:bold;color:#79c0ff;background:#0d1117;border:1px solid #30363d;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.segGroup{display:grid;gap:5px}
+.segCols3{grid-template-columns:repeat(3,1fr)}
+.segCols4{grid-template-columns:repeat(4,1fr)}
+.segCols5{grid-template-columns:repeat(5,1fr)}
+.segBtn{background:#21262d;color:#c9d1d9;border:1px solid #444c56;border-radius:5px;padding:5px 4px;font-size:11px;font-weight:bold;text-align:center;cursor:pointer}
+.segBtn:hover{border-color:#79c0ff}
+.segBtn.selected{background:#1f6feb;border-color:#79c0ff;color:#ffffff}
+.segSubText{display:block;font-size:9px;font-weight:normal;color:#8b949e;margin-top:1px}
+.segBtn.selected .segSubText{color:#dbeafe}
+.engineAxes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:5px;background:#0d1117;border:1px solid #21262d;border-radius:5px;padding:3px 6px;font-size:10px;color:#8b949e;text-align:center}
+.engineAxes b{display:block;font-size:11px;letter-spacing:1px;margin-top:1px}
+.starFilled{color:#f2cc60}
+.starEmpty{color:#3b434e}
+.footerBar{display:grid;grid-template-columns:76px 128px 1fr 176px;gap:6px;flex-shrink:0}
+.btnBack{background:#21262d;color:#c9d1d9;border:1px solid #484f58;border-radius:6px;padding:8px 4px;font-size:12px;font-weight:bold;cursor:pointer}
+.btnReset{background:#30363d;color:#e6edf3;border:1px solid #484f58;border-radius:6px;padding:8px 4px;font-size:11.5px;font-weight:bold;cursor:pointer}
+.btnPrevRace{background:#1f3a5f;color:#c9e2ff;border:1px solid #58a6ff;border-radius:6px;padding:8px 6px;font-size:11.5px;font-weight:bold;cursor:pointer}
+.btnPrevRace:disabled{opacity:0.45;cursor:not-allowed}
+.btnConfirm{background:#238636;color:#ffffff;border:1px solid #56d364;border-radius:6px;padding:8px 6px;font-size:13px;font-weight:bold;cursor:pointer}
+@media (max-width:560px){
+  .upperStage{grid-template-columns:116px 1fr;height:auto;min-height:176px}
+  .mechanicFaceSlot{width:52px;height:52px}
+  .footerBar{grid-template-columns:1fr 1fr}
+}
+
+/* Pause Overlay */
+.pauseFloat{position:absolute;inset:0;z-index:28;background:rgba(13,17,23,0.90);display:flex;align-items:center;justify-content:center;padding:16px}
+.pauseCard{width:100%;max-width:380px;background:#161b22;border:2px solid #f2cc60;border-radius:10px;padding:20px 18px;box-shadow:0 14px 36px rgba(0,0,0,0.75);display:flex;flex-direction:column;gap:12px;text-align:center}
+.pauseTitle{font-size:22px;font-weight:bold;color:#f2cc60}
+.pauseSub{font-size:12px;color:#c9d1d9;line-height:1.5;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px}
+.pauseActions{display:flex;flex-direction:column;gap:8px}
+.pauseRetireBtn{width:100%;padding:10px;font-size:13px;font-weight:bold;border-radius:6px;cursor:pointer;background:#6e1d24;color:#ffa198;border:1px solid #f85149}
+.pauseRetireBtn:hover{background:#8e242d;color:#ffffff}
+
+/* 4-Stage Race Result Overlay */
+.raceResultFloat{position:absolute;inset:0;z-index:27;background:rgba(13,17,23,0.94);display:flex;align-items:center;justify-content:center;padding:12px}
+.raceResultCard{width:100%;max-width:660px;max-height:100%;background:#161b22;border:2px solid #f2cc60;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 38px rgba(0,0,0,0.75);overflow:hidden}
+.raceResultHeader{border-bottom:1px solid #30363d;padding-bottom:8px;display:flex;flex-direction:column;gap:3px}
+.raceResultStepBadge{display:inline-block;align-self:flex-start;background:#21262d;border:1px solid #58a6ff;color:#79c0ff;font-size:11px;font-weight:bold;padding:2px 8px;border-radius:999px}
+.raceResultTitle{font-size:20px;font-weight:bold;color:#f2cc60}
+.raceResultSub{font-size:12px;color:#8b949e}
+.raceResultBody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.resultFlBanner{background:#221c0c;border:1px solid #d29922;border-radius:6px;padding:7px 10px;font-size:12px;color:#f2cc60;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.resultTableList{display:flex;flex-direction:column;gap:4px}
+.resultRow{display:grid;grid-template-columns:44px minmax(88px,1fr) minmax(110px,1.2fr) 96px 64px;gap:6px;align-items:center;padding:6px 8px;background:#21262d;border-radius:5px;font-size:12.5px}
+.resultRow.isPlayer{background:#17365d;border:1px solid #58a6ff;color:#c9e2ff;font-weight:bold}
+.resultRowHead{background:#0d1117;color:#8b949e;font-size:11px;font-weight:bold;border:1px solid #30363d}
+.resultRank{color:#f2cc60;font-weight:bold;text-align:center}
+.resultTeam{color:#9da7b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
+.resultDriver{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resultTime{text-align:right;font-variant-numeric:tabular-nums}
+.resultPts{text-align:right;font-weight:bold;color:#7ee787;font-variant-numeric:tabular-nums}
+.flBadge{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:4px;background:#d29922;color:#111418;font-size:10px;font-weight:900;vertical-align:middle}
+.prizeBox{background:#0d1117;border:1px solid #30363d;border-radius:7px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.prizeRow{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:#161b22;border:1px solid #21262d;border-radius:5px;font-size:12.5px;gap:10px}
+.prizeRowLabel{color:#e6edf3;font-weight:bold}
+.prizeRowMeta{color:#8b949e;font-size:11px;margin-top:2px}
+.prizeRowVal{color:#f2cc60;font-weight:bold;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prizeTotalRow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#1c2430;border:1px solid #58a6ff;border-radius:6px;font-size:13.5px;font-weight:bold;color:#79c0ff}
+.raceResultActions{display:grid;grid-template-columns:100px 1fr 170px;gap:8px;padding-top:4px;flex-shrink:0}
+.raceResultActions button{margin:0;min-height:42px}
+@media (max-width:560px){
+  .resultRow{grid-template-columns:36px minmax(64px,1fr) minmax(82px,1.1fr) 74px 54px;gap:4px;font-size:11px;padding:5px 6px}
+  .raceResultActions{grid-template-columns:1fr 1fr}
+  #resultFinishBtn{grid-column:1 / -1}
+}
+
+
+/* Post-race processing mode selector */
+.postRaceModeFloat{position:absolute;inset:0;z-index:29;background:rgba(13,17,23,0.94);display:flex;align-items:center;justify-content:center;padding:14px}
+.postRaceModeCard{width:100%;max-width:520px;background:#161b22;border:2px solid #58a6ff;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 38px rgba(0,0,0,.75)}
+.postRaceModeTitle{font-size:21px;font-weight:bold;color:#f2cc60;text-align:center}
+.postRaceModeSub{font-size:12px;color:#c9d1d9;text-align:center;line-height:1.6}
+.postRaceModeChoices{display:grid;grid-template-columns:1fr;gap:8px}
+.postRaceModeChoice{display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto;gap:3px 10px;text-align:left;padding:10px 12px;border:1px solid #484f58;border-radius:7px;background:#21262d;color:#e6edf3;cursor:pointer}
+.postRaceModeChoice strong{grid-row:1 / 3;align-self:center;font-size:17px;color:#c9d1d9;text-align:center}
+.postRaceModeChoice span{font-size:12px;font-weight:bold;color:#79c0ff}
+.postRaceModeChoice small{font-size:11px;color:#9da7b3;line-height:1.4}
+.postRaceModeChoice.selected{border:2px solid #58a6ff;background:#17365d;padding:9px 11px}
+.postRaceModeChoice.selected strong{color:#ffffff}
+.postRaceModeNote{font-size:11px;color:#8b949e;line-height:1.5;background:#0d1117;border:1px solid #30363d;border-radius:6px;padding:8px}
+@media(max-width:560px){.postRaceModeCard{padding:13px}.postRaceModeTitle{font-size:18px}}
+
+.postRaceDrawHeading{font-size:12px;font-weight:bold;color:#c9d1d9;margin-top:2px}
+.postRaceDrawChoices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.postRaceDrawChoice{padding:10px;border:1px solid #484f58;border-radius:7px;background:#21262d;color:#e6edf3;font-weight:bold;cursor:pointer}
+.postRaceDrawChoice.selected{border:2px solid #58a6ff;background:#17365d;padding:9px;color:#fff}

@@ -315,9 +315,9 @@ function renderRaceResultStep() {
     titleEl.textContent = "レースけっか";
     subEl.textContent = "";
     var playerRetired = !!(sum.playerEntry && sum.playerEntry.retired);
-    var playerRank = sum.playerEntry && sum.playerEntry.rank ? sum.playerEntry.rank : "-";
+    var playerRank = sum.playerEntry && sum.playerEntry.rank ? Number(sum.playerEntry.rank) : "-";
     var hardMode = window.kidsSelectedDifficulty === "hard" && window.kidsSelectedMode === "story";
-    if (hardMode && !playerRetired && playerRank === 1) {
+    if (hardMode && !playerRetired && Number(playerRank) === 1) {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +

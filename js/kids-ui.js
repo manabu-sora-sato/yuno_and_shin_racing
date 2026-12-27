@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.13
+ * Version: 0.14
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -88,7 +88,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.13</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.14</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -273,7 +273,7 @@
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
     window.kidsHardRivalProfiles = [
       // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
-      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.03 },
+      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.025 },
       { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.02 },
       { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.01 }
     ];

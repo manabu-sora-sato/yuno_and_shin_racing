@@ -708,6 +708,11 @@ function update(dt) {
   // レース中にブレーキを3秒連続で押すとプレイヤーはリタイアします。
   if (phase === "racing" && player && !player.finished && !player.retired && isPressed("ArrowDown")) {
     brakeRetireHoldTime += dt;
+    var retireCountdownEl = document.getElementById("kidsRetireCountdown");
+    if (retireCountdownEl && window.kidsModeActive === true) {
+      retireCountdownEl.textContent = "リタイアまで " + Math.max(1, Math.ceil(3.0 - brakeRetireHoldTime));
+      retireCountdownEl.classList.add("visible");
+    }
     if (brakeRetireHoldTime >= 3.0) {
       brakeRetireHoldTime = 0;
       triggerPlayerRetire();
@@ -715,6 +720,8 @@ function update(dt) {
     }
   } else {
     brakeRetireHoldTime = 0;
+    var retireCountdownEl = document.getElementById("kidsRetireCountdown");
+    if (retireCountdownEl) retireCountdownEl.classList.remove("visible");
   }
   var isInv = !!(cs && cs.invincible);
   var isInfLaps = !isFinite(LAPS);
@@ -932,7 +939,7 @@ function update(dt) {
       var tMul = wInfo.turboMul !== undefined ? wInfo.turboMul : 1.0;
       var difficultyTurbo = ds.turboPower !== undefined ? ds.turboPower : 0.70;
       var turboFactor = difficultyTurbo * tMul;
-      if (window.kidsModeActive === true) turboFactor *= 2.0; // キッズ版：ブーストの加速力・最高速上昇を強化
+      if (window.kidsModeActive === true) turboFactor *= 3.0; // キッズ版：ブーストの加速力・最高速上昇をさらに強化
       if (tb) {
         var turboTopAdd = (0.08 + Math.max(0, cs.turbo - 1) * 0.08) * turboFactor;
         ms += cs.maxSpd * turboTopAdd;

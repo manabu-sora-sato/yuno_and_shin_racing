@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.31
+ * Version: 0.33
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.31</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.33</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -164,7 +164,6 @@
             '<span class="kids-start-name kids-start-name-shin">シン</span>' +
           '</div>' +
           '<p class="kids-lead">' + chosenName + 'で あそぼう！</p>' +
-          '
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
           (progress.hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
           makeButton("キャラクターを かえる", "open-title", "kids-secondary") + '</section>';

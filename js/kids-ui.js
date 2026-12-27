@@ -29,6 +29,8 @@
   var selectedCarType = "std";
   var originalCarColors = null;
   var selectedMode = "story";
+  // 共通結果画面にも現在のモードを伝え、ストーリー専用演出を誤表示しない。
+  window.kidsSelectedMode = selectedMode;
   var selectedCourse = "mix";
   var tabletControlsEnabled = true;
   var progressByCharacter = { sister: { easyCleared: false, hardCleared: false }, brother: { easyCleared: false, hardCleared: false } };
@@ -338,10 +340,10 @@
       case "open-title": showScreen("title"); break;
       case "open-config": showScreen("config"); break;
       case "open-mode": showScreen("mode"); break;
-      case "choose-story": selectedMode = "story"; selectedCarType = "std"; showScreen("difficulty"); break;
-      case "choose-free": if (getProgress().hardCleared) { selectedMode = "free"; showScreen("machine"); } break;
-      case "choose-sister": selectedCharacter = "sister"; selectedMode = "story"; showScreen("controls"); break;
-      case "choose-brother": selectedCharacter = "brother"; selectedMode = "story"; showScreen("controls"); break;
+      case "choose-story": selectedMode = "story"; window.kidsSelectedMode = selectedMode; selectedCarType = "std"; showScreen("difficulty"); break;
+      case "choose-free": if (getProgress().hardCleared) { selectedMode = "free"; window.kidsSelectedMode = selectedMode; showScreen("machine"); } break;
+      case "choose-sister": selectedCharacter = "sister"; selectedMode = "story"; window.kidsSelectedMode = selectedMode; showScreen("controls"); break;
+      case "choose-brother": selectedCharacter = "brother"; selectedMode = "story"; window.kidsSelectedMode = selectedMode; showScreen("controls"); break;
       case "open-character": showScreen("character"); break;
       case "open-machine": showScreen("machine"); break;
       case "choose-car-std": selectedCarType = "std"; showScreen("machine"); break;

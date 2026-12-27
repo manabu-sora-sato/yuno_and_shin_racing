@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 専用物理処理対応
- * Version: 0.06
+ * Version: 0.07
  * キッズ版ではタイヤ消耗・タイヤ性能低下・ピット作業を無効化し、
  * HPとターボの自動回復、および一定量の衝突ダメージを適用します。
  */
@@ -457,6 +457,14 @@ function resetPostFinishStandingsState() {
 }
 
 function beginPostRaceStandingsProcessing() {
+  // キッズ版はプレイヤーの完走・リタイア時点で結果を確定し、NPCの後処理を行わない。
+  if (window.kidsModeActive === true) {
+    postFinishStandingsLocked = true;
+    postRaceProcessingActive = false;
+    postRaceModeSelectionPending = false;
+    postRaceModeSelectionShown = false;
+    return;
+  }
   if (!isFinite(GOAL) || areAllRaceEntrantsSettled()) {
     postFinishStandingsLocked = true;
     postRaceProcessingActive = false;
@@ -1057,6 +1065,8 @@ function update(dt) {
 
   for (var i = 0; i < rivals.length; i++) {
     var r = rivals[i];
+    // キッズ版はプレイヤーの結果確定後、NPCをその場で停止させる。
+    if (window.kidsModeActive === true && (phase === "finished" || phase === "retired")) continue;
     // 集計中は、すでに結果が確定した車の走行・退避・煙アニメーション更新を省略する。
     if (postRaceProcessingActive && (r.finished || r.retired)) continue;
     if (r.invTimer > 0) r.invTimer -= dt;

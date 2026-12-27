@@ -429,7 +429,7 @@ function initGrid() {
     gridSlots.push(getGridPosByRank(g));
   }
 
-  var playerGridRank = getQualifyingGridRank("PLAYER");
+  var playerGridRank = (window.kidsModeActive === true) ? 0 : getQualifyingGridRank("PLAYER");
   if (playerGridRank < 0 || playerGridRank >= totalGrid) playerGridRank = totalGrid - 1;
   var pSlot = gridSlots[playerGridRank];
   player = {
@@ -498,12 +498,17 @@ function initGrid() {
     var displayCharName = (matchedNpc && matchedNpc.driverName) ? matchedNpc.driverName : (col.code + "-" + usedNameNum[col.code]);
     var displayTeamName = matchedMasterTeam ? matchedMasterTeam.name : col.code;
     var driverProfile = driverMaster[driverId] || { qualifyingAbility: 1.0, consistency: 0.90 };
-    var rivalGridRank = getQualifyingGridRank(driverId);
+    var rivalGridRank = (window.kidsModeActive === true) ? (i + 1) : getQualifyingGridRank(driverId);
     if (rivalGridRank < 0 || rivalGridRank >= totalGrid) rivalGridRank = i;
     var rSlot = gridSlots[rivalGridRank];
     var safeTLane = Math.max(-maxLaneSafe, Math.min(maxLaneSafe, s.lane));
     var rBody = (matchedMasterTeam && matchedMasterTeam.bodyColor) ? matchedMasterTeam.bodyColor : col.body;
     var rWing = (matchedMasterTeam && matchedMasterTeam.wingColor) ? matchedMasterTeam.wingColor : col.wing;
+    if (window.kidsModeActive === true && Array.isArray(window.kidsNpcColorPalette)) {
+      var kidsNpcColor = window.kidsNpcColorPalette[i % window.kidsNpcColorPalette.length];
+      rBody = kidsNpcColor.body;
+      rWing = kidsNpcColor.wing;
+    }
     rivals.push({
       driverId: driverId,
       name: displayCharName,

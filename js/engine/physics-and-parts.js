@@ -918,7 +918,7 @@ function update(dt) {
       var tMul = wInfo.turboMul !== undefined ? wInfo.turboMul : 1.0;
       var difficultyTurbo = ds.turboPower !== undefined ? ds.turboPower : 0.70;
       var turboFactor = difficultyTurbo * tMul;
-      if (window.kidsModeActive === true) turboFactor *= 1.5;
+      if (window.kidsModeActive === true) turboFactor *= 2.0; // キッズ版：ブーストの加速力・最高速上昇を強化
       if (tb) {
         var turboTopAdd = (0.08 + Math.max(0, cs.turbo - 1) * 0.08) * turboFactor;
         ms += cs.maxSpd * turboTopAdd;

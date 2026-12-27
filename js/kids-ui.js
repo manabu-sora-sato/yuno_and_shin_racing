@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.34</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.35</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -130,8 +130,8 @@
             '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">Space</b><span><strong>ブースト</strong>：アクセルと いっしょに おすと はやくなるよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-brake-key">↓</b><span><strong>ブレーキ</strong>：くるまの スピードを おとすよ。</span></div>' +
             '<div class="kids-control-item"><b class="kids-control-key kids-retire-key">↓<br>3びょう</b><span><strong>リタイア</strong>：ブレーキを 3びょう おしつづけると レースを やめるよ。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-durability-key">たいきゅう</b><span><strong>たいきゅうゲージ</strong>：ぶつかると へっていくよ。のこりに きをつけよう。</span></div>' +
-            '<div class="kids-control-item"><b class="kids-control-key kids-boost-key">ブースト</b><span><strong>ブーストゲージ</strong>：つかうと へるよ。ゲージを みながら つかおう。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-explain-gauge kids-explain-durability"><span>たいきゅう</span><i class="kids-gauge-track"><i></i></i></b><span><strong>たいきゅうゲージ</strong>：ぶつかると へるよ。のこりに きをつけよう。</span></div>' +
+            '<div class="kids-control-item"><b class="kids-control-key kids-explain-gauge kids-explain-boost"><span>ブースト</span><i class="kids-gauge-track"><i></i></i></b><span><strong>ブーストゲージ</strong>：つかうと へるよ。はしると かいふくするよ。</span></div>' +
           '</div>' +
           '<p class="kids-note">スマホ・タブレットは、がめんの下にある そうさボタンをつかってね。</p>' +
           makeButton("わかった！ つぎへ", "open-mode", "kids-primary") +

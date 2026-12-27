@@ -532,7 +532,7 @@ function initGrid() {
       teamCode: col.code,
       isPlayer: false,
       z: rSlot.z, lane: rSlot.lane, tLane: safeTLane,
-      speed: 0, maxSpeed: s.spd * ds.rMul, body: rBody, wing: rWing,
+      speed: 0, maxSpeed: s.spd * (kidsSpecialRival ? (kidsSpecialRival.speedMultiplier || 1) : 1) * ds.rMul, body: rBody, wing: rWing,
       qualifyingAbility: driverProfile.qualifyingAbility, consistency: driverProfile.consistency,
       bodyHp: 100, tire: 100, turbo: 100, wear: s.wear, turboBoost: s.turbo,
       turboActive: false, pitMode: "none", pitStopTimer: 0, pitDoneThisLap: false,

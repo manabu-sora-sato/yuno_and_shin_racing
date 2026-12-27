@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.30
+ * Version: 0.31
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -17,7 +17,7 @@
     "ダメージははしっていればすこしずつかいふくするよ。",
     "こんざつしているときにはブーストでにげよう。",
     "いつもぜんりょくではしるひつようはないよ。あぶないときはアクセルをゆるめよう。",
-    "コースのそとにでると、くるまのそくどが大きくおちるよ。",
+    "コースのそとにでると、くるまのそくどが おおきくおちるよ。",
     "みどりがいちばんはやいよ。",
     "ハンドルはすこしずつおしてみよう。おしすぎるとコースアウトするよ。",
     "コースをおぼえるとはしるのがらくになるよ。",
@@ -107,7 +107,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.30</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.31</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -210,7 +210,7 @@
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + (!getProgress().easyCleared ? " kids-choice-locked" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled aria-disabled=\"true\"" : "") + '>' +
-              '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? "早いライバルが登場" : "かんたんを クリアすると あそべるよ") + '</span></button>' +
+              '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? (selectedMode === "story" ? "なぞの ライバルが とうじょう" : "はやい ライバルが とうじょう") : "かんたんを くりあすると あそべるよ") + '</span></button>' +
           '</div>' +
           (selectedMode === "story" ? "" : makeButton("つぎへ", "open-course", "kids-primary")) +
           makeButton("もどる", selectedMode === "story" ? "open-mode" : "open-machine", "kids-secondary") +
@@ -221,7 +221,7 @@
     if (screen === "hard-intro") {
       root.innerHTML =
         '<section class="kids-card kids-hard-intro-card">' +
-          '<h2>早いライバルが登場</h2>' +
+          '<h2>なぞの ライバルが あらわれた！</h2>' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
           '<div class="kids-message-frame">この3人に かてるかな？<br>さいごまで あきらめずに はしろう！</div>' +
           makeButton("レースへ！", "start-race", "kids-primary") +
@@ -302,6 +302,47 @@
 
     window.kidsModeActive = true;
     window.kidsSelectedDifficulty = selectedDifficulty;
+    window.kidsSelectedMode = selectedMode;
+    // キッズ版で実際に見える共通HUD・タッチ操作を、ひらがな中心の表示にする。
+    function setKidsText(id, value) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+    setKidsText("openSetupBtn", "タイトルにもどる");
+    var sidePanels = document.querySelectorAll(".side .panel");
+    if (sidePanels[0]) {
+      var title = sidePanels[0].querySelector(".ptitle");
+      if (title) title.textContent = "レースのようす";
+      var labels = sidePanels[0].querySelectorAll(".row span");
+      if (labels[0]) labels[0].textContent = "しゅんい：";
+      if (labels[1]) labels[1].textContent = "しゅうかい：";
+      if (labels[2]) labels[2].textContent = "スピード：";
+      if (labels[3]) labels[3].textContent = "じょうたい：";
+      if (labels[4]) labels[4].textContent = "タイム：";
+      var fpsRow = sidePanels[0].querySelector("#fpsDisplay");
+      if (fpsRow && fpsRow.parentElement) fpsRow.parentElement.style.display = "none";
+    }
+    if (sidePanels[1]) {
+      var conditionTitle = sidePanels[1].querySelector(".ptitle");
+      if (conditionTitle) conditionTitle.textContent = "くるまのじょうたい";
+      var conditionLabels = sidePanels[1].querySelectorAll(".row span");
+      if (conditionLabels[0]) conditionLabels[0].textContent = "くるま：";
+      if (conditionLabels[1]) conditionLabels[1].textContent = "タイヤ：";
+      if (conditionLabels[2]) conditionLabels[2].textContent = "ブースト：";
+    }
+    if (sidePanels[2]) {
+      sidePanels[2].innerHTML = '<div class="ptitle">そうさ</div>はしっているとき：Escで おやすみ<br>Space：ブースト<br>↓ / Sを 3びょう おすと リタイア<br>スマホは がめんのボタンを つかってね。';
+    }
+    var steerHint = document.querySelector(".vSteerSub");
+    if (steerHint) steerHint.textContent = "ひだり・みぎ";
+    var brakeZone = document.getElementById("vBrakeZone");
+    if (brakeZone) brakeZone.innerHTML = "ブレーキ";
+    var turboBadge = document.querySelector(".vTurboBadge");
+    if (turboBadge) turboBadge.textContent = "▲ ブースト";
+    var accelMain = document.querySelector(".vAccelMain");
+    if (accelMain) accelMain.textContent = "アクセル";
+    var accelSub = document.querySelector(".vAccelSub");
+    if (accelSub) accelSub.textContent = "おすと はしる／うえで ブースト";
     window.kidsSelectedCharacter = selectedCharacter;
     window.kidsSteeringLevel = steeringLevel;
     // 通常NPC用の色（家族5色：赤・黄・ピンク・青・緑とは重複させません）。
@@ -424,8 +465,8 @@
     }
 
 
-    // v0.15: ハードモード初優勝時の5画面記念セレモニー。
-    // 既存のレース結果処理を残し、優勝時だけ表示内容とページ数を拡張します。
+    // v0.15: ハードモード初ゆうしょう時の5画面記念セレモニー。
+    // 既存のレース結果処理を残し、ゆうしょう時だけ表示内容とページ数を拡張します。
     var originalOpenRaceResultFlow = window.openRaceResultFlow;
     var originalRenderRaceResultStep = window.renderRaceResultStep;
 
@@ -479,7 +520,7 @@
         var freeWinnerName = window.kidsSelectedCharacter === "brother" ? "シン" : "ユノ";
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image kids-winner-image" src="' + freeWinnerImage + '" alt="' + freeWinnerName + 'の優勝写真">' +
+            '<img class="kids-story-image kids-winner-image" src="' + freeWinnerImage + '" alt="' + freeWinnerName + 'のゆうしょう写真">' +
             '<div class="kids-message-frame">1いで ゴール！<br>' + freeWinnerName + '、ゆうしょうおめでとう！</div>' +
           '</div>';
       } else if (isHardLowerFinish && step === 1) {
@@ -511,14 +552,14 @@
       } else if (step === 3) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image kids-polaroid-photo" src="img/family.jpeg" alt="家族みんなの記念写真">' +
-            '<div class="kids-message-frame">みんなで記念撮影！</div>' +
+            '<img class="kids-story-image kids-polaroid-photo" src="img/family.jpeg" alt="家族みんなのきねんしゃしん">' +
+            '<div class="kids-message-frame">みんなで きねんさつえい！</div>' +
           '</div>';
       } else if (step === 4) {
         var winnerImage = window.kidsSelectedCharacter === "brother"
           ? "img/shin_winner.jpeg"
           : "img/yuno_winner.jpeg";
-        var winnerAlt = window.kidsSelectedCharacter === "brother" ? "シンの優勝記念写真" : "ユノの優勝記念写真";
+        var winnerAlt = window.kidsSelectedCharacter === "brother" ? "シンのゆうしょうきねんしゃしん" : "ユノのゆうしょうきねんしゃしん";
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image kids-winner-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
@@ -526,13 +567,13 @@
           '</div>';
       } else if (step === 5) {
         bodyEl.innerHTML =
-          '<div class="kids-prize-scene"><img class="kids-prize-card" src="img/card.jpeg" alt="記念品のカード"><div class="kids-message-frame">おじさんから プレゼントがあるよ！<br>このがめんを おじさんにみせてね。</div></div>';
+          '<div class="kids-prize-scene"><img class="kids-prize-card" src="img/card.jpeg" alt="きねんひんのカード"><div class="kids-message-frame">おじさんから プレゼントがあるよ！<br>このがめんを おじさんにみせてね。</div></div>';
       } else {
         bodyEl.innerHTML =
           '<div class="kids-result-scene"><div class="kids-message-frame">フリーレースで<br>あそべるようになったよ！</div></div>';
       }
 
-      nextBtn.textContent = isHardLowerFinish ? (step < 2 ? "つぎへ" : "もどる") : (step < 6 ? "次へ" : "戻る");
+      nextBtn.textContent = isHardLowerFinish ? (step < 2 ? "つぎへ" : "もどる") : (step < 6 ? "つぎへ" : "もどる");
       bodyEl.scrollTop = 0;
     };
 

@@ -187,8 +187,38 @@ function drawCar(x, y, body, wing, tilt, isSlip, isTurbo, isRetired, isLapped, i
     ctx.beginPath(); ctx.moveTo(-17, -40); ctx.lineTo(0, -52); ctx.lineTo(17, -40); ctx.stroke();
   }
   if (isTurbo && !isRetired) {
-    ctx.fillStyle = "#ffa657";
-    ctx.beginPath(); ctx.moveTo(-6, 32); ctx.lineTo(0, 46); ctx.lineTo(6, 32); ctx.closePath(); ctx.fill();
+    // ブースト中は車体後方に大きな炎を描き、加速状態を分かりやすくします。
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    var flameGlow = ctx.createRadialGradient(0, 48, 2, 0, 48, 30);
+    flameGlow.addColorStop(0, "rgba(255,255,220,0.95)");
+    flameGlow.addColorStop(0.35, "rgba(255,190,45,0.78)");
+    flameGlow.addColorStop(1, "rgba(255,75,20,0)");
+    ctx.fillStyle = flameGlow;
+    ctx.beginPath(); ctx.ellipse(0, 49, 20, 27, 0, 0, Math.PI * 2); ctx.fill();
+    var flame = ctx.createLinearGradient(0, 31, 0, 83);
+    flame.addColorStop(0, "#fff7b2");
+    flame.addColorStop(0.28, "#ffe45c");
+    flame.addColorStop(0.68, "#ff8a24");
+    flame.addColorStop(1, "rgba(255,48,12,0.08)");
+    ctx.fillStyle = flame;
+    ctx.beginPath();
+    ctx.moveTo(-11, 29);
+    ctx.quadraticCurveTo(-17, 49, -7, 67);
+    ctx.lineTo(-3, 57);
+    ctx.lineTo(0, 84);
+    ctx.lineTo(5, 59);
+    ctx.lineTo(10, 70);
+    ctx.quadraticCurveTo(19, 47, 11, 29);
+    ctx.quadraticCurveTo(4, 39, 0, 31);
+    ctx.quadraticCurveTo(-5, 39, -11, 29);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "rgba(255,255,235,0.92)";
+    ctx.beginPath();
+    ctx.moveTo(-4, 31); ctx.quadraticCurveTo(-8, 47, 0, 65);
+    ctx.quadraticCurveTo(7, 47, 4, 31); ctx.closePath(); ctx.fill();
+    ctx.restore();
   }
   var sprite = getPixelCarSprite(body, wing);
   ctx.imageSmoothingEnabled = false;

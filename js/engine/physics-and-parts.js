@@ -1206,12 +1206,14 @@ function update(dt) {
       else if (cv > 65) curveMul = ds.cBrake * (0.85 + 0.15 * baseWInfoR.grip);
       else if (cv > 35) curveMul = 1 - (1 - ds.cBrake) * 0.45;
       var ts = r.maxSpeed * rTf * rHpF * curveMul * wInfoR.topMul * rSlope.topMul;
-      if (r.turboActive && !r.noTurbo) {
+      // キッズ版ではNPCのブーストを無効化し、プレイヤーとの速度差を抑えます。
+      var npcTurboEnabled = window.kidsModeActive !== true;
+      if (npcTurboEnabled && r.turboActive && !r.noTurbo) {
         var rTMul = wInfoR.turboMul !== undefined ? wInfoR.turboMul : 1.0;
         var aiTurboPower = ds.turboPower !== undefined ? ds.turboPower : 0.70;
         ts += r.maxSpeed * (0.08 + Math.max(0, r.turboBoost - 1) * 0.08) * rTMul * aiTurboPower;
       }
-      if (r.speed < ts) r.speed += (0.34 + (r.noTurbo ? 0.025 : 0) + (r.turboActive ? 0.075 * (ds.turboPower || 0.70) * (wInfoR.turboMul !== undefined ? wInfoR.turboMul : 1) : 0)) * rTf * rSlope.accelMul; else r.speed += (ts - r.speed) * 0.14;
+      if (r.speed < ts) r.speed += (0.34 + (r.noTurbo ? 0.025 : 0) + (npcTurboEnabled && r.turboActive ? 0.075 * (ds.turboPower || 0.70) * (wInfoR.turboMul !== undefined ? wInfoR.turboMul : 1) : 0)) * rTf * rSlope.accelMul; else r.speed += (ts - r.speed) * 0.14;
       r.speed += rSlope.gravityAccel * rTf;
       if (r.speed < 0) r.speed = 0;
       if (window.kidsModeActive !== true && r.speed > 1) {

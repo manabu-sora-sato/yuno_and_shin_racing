@@ -326,7 +326,10 @@ function renderRaceResultStep() {
     } else if (playerRetired && step === 2) {
       var hints = Array.isArray(window.kidsRetireHints) ? window.kidsRetireHints.filter(function(h) { return typeof h === "string" && h.trim(); }) : [];
       var hint = hints.length ? hints[Math.floor(Math.random() * hints.length)] : "";
-      bodyEl.innerHTML = '<div class="kids-result-message kids-retire-hint"><strong>ヒント</strong><br>' + hint + '</div>';
+      var safeHint = hint.replace(/[&<>"']/g, function(ch) {
+        return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch];
+      });
+      bodyEl.innerHTML = '<div class="kids-result-message kids-retire-hint"><strong>ヒント</strong><br>' + safeHint + '</div>';
     } else if (hardMode && playerRetired) {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
@@ -337,7 +340,7 @@ function renderRaceResultStep() {
       bodyEl.innerHTML =
         '<div class="kids-result-scene">' +
           '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人のライバル">' +
-          '<div class="kids-message-frame">ざんねん！<br>つぎは がんばってね！</div>' +
+          '<div class="kids-message-frame">まだまだ れんしゅうが たりないな。<br>つぎは がんばってね！</div>' +
         '</div>';
     } else if (playerRetired) {
       bodyEl.innerHTML = '<div class="kids-result-message">ざんねん！<br>さいごまで はしれなかったね。</div>';

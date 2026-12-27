@@ -821,8 +821,8 @@ function update(dt) {
     }
   }
 
-  var rawLt = !!(isPressed("ArrowLeft") || isPressed("KeyA"));
-  var rawRt = !!(isPressed("ArrowRight") || isPressed("KeyD"));
+  var rawLt = !!(isPressed("ArrowLeft"));
+  var rawRt = !!(isPressed("ArrowRight"));
   steerHistory.push({ lt: rawLt, rt: rawRt });
   if (steerHistory.length > 45) steerHistory.shift();
 
@@ -903,7 +903,7 @@ function update(dt) {
         player.pitMode = "none";
       }
     } else {
-      var up = isPressed("ArrowUp") || isPressed("KeyW"), dn = isPressed("ArrowDown") || isPressed("KeyS");
+      var up = isPressed("ArrowUp"), dn = isPressed("ArrowDown");
 
       var delayFrames = (window.kidsModeActive === true || isInv) ? 0 : getSteerDelayFrames(player.tire);
       var delayedIdx = Math.max(0, steerHistory.length - 1 - delayFrames);

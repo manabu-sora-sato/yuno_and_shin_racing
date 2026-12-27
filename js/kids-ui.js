@@ -88,12 +88,12 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.17</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.18</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
-            '<button type="button" class="kids-choice" data-action="choose-sister"><span class="kids-car-swatch car-red"></span><strong>ユノ</strong></button>' +
-            '<button type="button" class="kids-choice" data-action="choose-brother"><span class="kids-car-swatch car-yellow"></span><strong>シン</strong></button>' +
+            '<button type="button" class="kids-choice" data-action="choose-sister"><strong>ユノ</strong></button>' +
+            '<button type="button" class="kids-choice" data-action="choose-brother"><strong>シン</strong></button>' +
           '</div>' + makeButton("せってい", "open-config", "kids-secondary") +
         '</section>';
       return;
@@ -273,8 +273,8 @@
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
     window.kidsHardRivalProfiles = [
       // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
-      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.025 },
-      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.02 },
+      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.02 },
+      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.015 },
       { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.01 }
     ];
 

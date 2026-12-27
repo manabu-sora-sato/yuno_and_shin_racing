@@ -1038,7 +1038,19 @@ function update(dt) {
         } else if (nl > pl) {
           var lapLineZ = nextLapIndex * LAP;
           player.lapTimes[nl] = computeInterpolatedCrossingTime(prevPlayerZ, player.z, lapLineZ, elapsed, dt);
-          if (!isInfLaps && nl === LAPS) {
+          if (window.kidsModeActive === true) {
+            // キッズ版は英語のLAP表記を使わず、残り周回数をひらがなで表示する。
+            if (!isInfLaps && nl === LAPS) {
+              bText = "さいごの 1しゅう！";
+              playFinalLapBell();
+            } else if (isInfLaps) {
+              bText = nl + "しゅうめ！";
+              playTone(880, 0.15, "triangle", 0.08);
+            } else {
+              bText = "のこり " + Math.max(0, LAPS - nl) + "しゅう！";
+              playTone(880, 0.15, "triangle", 0.08);
+            }
+          } else if (!isInfLaps && nl === LAPS) {
             bText = "FINAL LAP!";
             playFinalLapBell();
           } else {

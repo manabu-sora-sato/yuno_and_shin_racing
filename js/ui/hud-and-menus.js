@@ -1024,8 +1024,13 @@ function draw(now) {
       lapDisplay.textContent = qualifyingTimingStarted ? ("予選 " + (qualifyingCompletedLaps + 1) + " / 3周") : "アウトラップ";
     } else if (phase === "qualifying_result") {
       lapDisplay.textContent = "予選終了";
+    } else if (phase === "retired") {
+      lapDisplay.textContent = "リタイア";
+    } else if (player.finished) {
+      lapDisplay.textContent = "ゴール";
     } else {
-      lapDisplay.textContent = phase === "retired" ? "RETIRED" : (player.finished ? "GOAL!" : (cl + " / " + formatLapsLabel(LAPS)));
+      var remainingLapsText = isFinite(LAPS) ? Math.max(0, LAPS - cl) : "∞";
+      lapDisplay.textContent = cl + "しゅうめ、のこり" + remainingLapsText + "しゅう";
     }
     spdDisplay.textContent = Math.round(player.speed * KMH_SCALE * getDisplaySpeedScale()) + " km/h";
     var stLabel = (onPuddle ? "水たまり走行(大雨相当)!" : (slip ? "スリップストリーム!" : "通常走行")) + " [" + (onPuddle ? "大雨(水たまり)" : wInfo.label) + "]";

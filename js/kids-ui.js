@@ -104,7 +104,7 @@
           '<h2>せってい</h2>' +
           '<p class="kids-lead">そうさを えらぼう</p>' +
           '<div class="kids-setting-row"><span>タブレットそうさ</span><button type="button" class="kids-toggle" data-action="toggle-tablet">' + (tabletControlsEnabled ? "ON" : "OFF") + '</button></div>' +
-          '<div class="kids-setting-row"><span>ハンドル操作</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "かるい" : (steeringLevel === 5 ? "おもい" : "ふつう")) + '</button></div>' +
+          '<div class="kids-setting-row"><span>ハンドル操作</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "1：かるい" : (steeringLevel === 5 ? "5：おもい" : "3：ふつう")) + '</button></div>' +
           '<p class="kids-note">かるい：すばやく曲がる ／ おもい：ゆっくり曲がる</p>' +
           makeButton("セーブデータを リセット", "confirm-reset", "kids-secondary") +
           (resetConfirmOpen ? '<div class="kids-reset-confirm"><strong>セーブデータを リセットしますか？</strong>' + makeButton("はい","reset-progress","kids-primary") + makeButton("いいえ","cancel-reset","kids-secondary") + '</div>' : '') +

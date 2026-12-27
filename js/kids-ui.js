@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.14
+ * Version: 0.15
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -88,7 +88,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.14</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.15</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -377,6 +377,92 @@
         showScreen("mode");
       };
     }
+
+
+    // v0.15: ハードモード初優勝時の5画面記念セレモニー。
+    // 既存のレース結果処理を残し、優勝時だけ表示内容とページ数を拡張します。
+    var originalOpenRaceResultFlow = window.openRaceResultFlow;
+    var originalRenderRaceResultStep = window.renderRaceResultStep;
+
+    window.renderRaceResultStep = function () {
+      var summary = window.raceResultState && window.raceResultState.summary;
+      var player = summary && summary.playerEntry;
+      var isKidsVictory = window.kidsModeActive === true &&
+        window.kidsSelectedDifficulty === "hard" &&
+        player && player.finished && !player.retired && player.rank === 1 &&
+        window.raceResultState.maxStep === 5;
+
+      if (!isKidsVictory) {
+        if (typeof originalRenderRaceResultStep === "function") originalRenderRaceResultStep();
+        return;
+      }
+
+      var step = window.raceResultState.step;
+      var titleEl = document.getElementById("resultScreenTitle");
+      var subEl = document.getElementById("resultScreenSub");
+      var badgeEl = document.getElementById("resultStepBadge");
+      var bodyEl = document.getElementById("resultScreenBody");
+      var prevBtn = document.getElementById("resultPrevBtn");
+      var nextBtn = document.getElementById("resultNextBtn");
+      var finishBtn = document.getElementById("resultFinishBtn");
+      if (!titleEl || !bodyEl || !nextBtn) return;
+
+      if (badgeEl) badgeEl.textContent = "";
+      if (subEl) subEl.textContent = "";
+      if (prevBtn) prevBtn.style.display = "none";
+      if (finishBtn) finishBtn.style.display = "none";
+      titleEl.textContent = step === 1 ? "優勝おめでとう！" : "優勝記念";
+
+      if (step === 1) {
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
+            '<div class="kids-message-frame">3人が ヘルメットを取ると……</div>' +
+          '</div>';
+      } else if (step === 2) {
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
+            '<div class="kids-message-frame">なんとレーサーは お母さん、お父さん、おじさんだった！</div>' +
+          '</div>';
+      } else if (step === 3) {
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="img/family.jpeg" alt="家族みんなの記念写真">' +
+            '<div class="kids-message-frame">みんなで記念撮影！</div>' +
+          '</div>';
+      } else if (step === 4) {
+        var winnerImage = window.kidsSelectedCharacter === "brother"
+          ? "img/shin_winner.jpeg"
+          : "img/yuno_winner.jpeg";
+        var winnerAlt = window.kidsSelectedCharacter === "brother" ? "シンの優勝記念写真" : "ユノの優勝記念写真";
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image" src="' + winnerImage + '" alt="' + winnerAlt + '">' +
+          '</div>';
+      } else {
+        bodyEl.innerHTML =
+          '<div class="kids-message-frame">おじさんが記念品を用意しているよ。<br>この画面をおじさんに見せてね。</div>';
+      }
+
+      nextBtn.textContent = step < 5 ? "次へ" : "戻る";
+      bodyEl.scrollTop = 0;
+    };
+
+    window.openRaceResultFlow = function (sortedAll) {
+      if (typeof originalOpenRaceResultFlow !== "function") return;
+      originalOpenRaceResultFlow(sortedAll);
+      var summary = window.raceResultState && window.raceResultState.summary;
+      var player = summary && summary.playerEntry;
+      var isKidsVictory = window.kidsModeActive === true &&
+        window.kidsSelectedDifficulty === "hard" &&
+        player && player.finished && !player.retired && player.rank === 1;
+      if (isKidsVictory) {
+        window.raceResultState.step = 1;
+        window.raceResultState.maxStep = 5;
+        window.renderRaceResultStep();
+      }
+    };
 
     var openSetup = document.getElementById("openSetupBtn");
     if (openSetup) {

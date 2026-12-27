@@ -7,7 +7,9 @@
 (function () {
   "use strict";
 
-  // ヒント本文はユーザー提供分のみ登録します。空配列の間はヒント画面を出しません。\n  window.kidsRetireHints = window.kidsRetireHints || [];\n  var selectedCharacter = "sister";
+  // ヒント本文はユーザー提供分のみ登録します。空配列の間はヒント画面を出しません。
+  window.kidsRetireHints = window.kidsRetireHints || [];
+  var selectedCharacter = "sister";
   var selectedDifficulty = "easy";
   var selectedCarType = "std";
   var originalCarColors = null;

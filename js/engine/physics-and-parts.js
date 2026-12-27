@@ -910,10 +910,11 @@ function update(dt) {
       var tMul = wInfo.turboMul !== undefined ? wInfo.turboMul : 1.0;
       var difficultyTurbo = ds.turboPower !== undefined ? ds.turboPower : 0.70;
       var turboFactor = difficultyTurbo * tMul;
+      if (window.kidsModeActive === true) turboFactor *= 1.5;
       if (tb) {
         var turboTopAdd = (0.08 + Math.max(0, cs.turbo - 1) * 0.08) * turboFactor;
         ms += cs.maxSpd * turboTopAdd;
-        if (!isInv) player.turbo = Math.max(0, player.turbo - 22 * dt);
+        if (!isInv) player.turbo = Math.max(0, player.turbo - (window.kidsModeActive === true ? 30 : 22) * dt);
         else player.turbo = 100;
       } else if (isInv) {
         player.turbo = 100;
@@ -934,13 +935,18 @@ function update(dt) {
       var steerVis = 0.15 * dullness * (0.65 + 0.35 * wSteerMul);
 
       var respCfg = getActiveResponseSetting();
+      if (window.kidsModeActive === true) {
+        var kidsLevel = [1, 3, 5].indexOf(Number(window.kidsSteeringLevel)) >= 0 ? Number(window.kidsSteeringLevel) : 3;
+        respCfg = { enabled: true, level: kidsLevel };
+        st *= kidsLevel === 1 ? 1.25 : (kidsLevel === 5 ? 0.75 : 1.0);
+      }
       if (!respCfg.enabled) {
         currentResponseSteerRate = 0;
         if (lt) { player.x -= st; player.steer = -steerVis; }
         else if (rt) { player.x += st; player.steer = steerVis; }
         else player.steer *= 0.7;
       } else {
-        var riseRate = RESPONSE_RISE_RATES[respCfg.level] !== undefined ? RESPONSE_RISE_RATES[respCfg.level] : 0.40;
+        var riseRate = window.kidsModeActive === true ? (respCfg.level === 1 ? 0.75 : (respCfg.level === 5 ? 0.18 : 0.40)) : (RESPONSE_RISE_RATES[respCfg.level] !== undefined ? RESPONSE_RISE_RATES[respCfg.level] : 0.40);
         var targetSignedSteer = 0;
         if (lt && !rt) targetSignedSteer = -1;
         else if (rt && !lt) targetSignedSteer = 1;

@@ -434,7 +434,7 @@ function initGrid() {
   if (playerGridRank < 0 || playerGridRank >= totalGrid) playerGridRank = totalGrid - 1;
   var pSlot = gridSlots[playerGridRank];
   player = {
-    driverId: "PLAYER", name: "YOU", teamName: pTeam.name, teamCode: playerTeamCode, isPlayer: true,
+    driverId: "PLAYER", name: (window.kidsModeActive ? (window.kidsSelectedCharacter === "sister" ? "ゆの" : "しん") : "YOU"), teamName: pTeam.name, teamCode: playerTeamCode, isPlayer: true,
     z: pSlot.z, x: roadX(pSlot.z) + pSlot.lane, y: H - 165,
     speed: 0, maxSpeed: cs.maxSpd, steer: 0, body: pTeam.body, wing: pTeam.wing,
     bodyHp: 100, tire: 100, turbo: 100,

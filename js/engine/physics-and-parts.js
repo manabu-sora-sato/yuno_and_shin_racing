@@ -567,7 +567,7 @@ function stepRemainingRaceStandings(dt, allowCutoff) {
     if (rLm < PIT_START) { r.pitDoneThisLap = false; }
     var rPitGeo = getPitGeometry(r.z, rLm);
 
-    if (r.pitMode === "none" && !r.pitDoneThisLap && (!isInfLaps && Math.floor(r.z / LAP) < LAPS - 1) && (r.tire < 40 || r.bodyHp < 45) && rLm >= PIT_START && rLm <= PIT_ENTRY_END) {
+    if (window.kidsModeActive !== true && r.pitMode === "none" && !r.pitDoneThisLap && (!isInfLaps && Math.floor(r.z / LAP) < LAPS - 1) && (r.tire < 40 || r.bodyHp < 45) && rLm >= PIT_START && rLm <= PIT_ENTRY_END) {
       r.pitMode = "entering";
     }
 
@@ -621,7 +621,12 @@ function stepRemainingRaceStandings(dt, allowCutoff) {
     } else {
       var cv = curveAt(r.z);
       var baseWInfoR = weatherDefs[wk] || weatherDefs.clear;
-      var rTf = 0.88 + 0.12 * (r.tire / 100);
+      if (window.kidsModeActive === true) {
+        r.tire = 100;
+        r.bodyHp = Math.min(100, r.bodyHp + 0.35 * dt);
+        r.turbo = Math.min(100, r.turbo + 18.0 * dt);
+      }
+      var rTf = (window.kidsModeActive === true) ? 1.0 : (0.88 + 0.12 * (r.tire / 100));
       var rHpF = 0.88 + 0.12 * (r.bodyHp / 100);
       var rBaseMaxSpeed = r.maxSpeed / ds.rMul;
       var rAccelBase = 0.34 * (rBaseMaxSpeed / 21.2);
@@ -635,7 +640,7 @@ function stepRemainingRaceStandings(dt, allowCutoff) {
       else r.speed += (ts - r.speed) * 0.14;
       r.speed += rSlope.gravityAccel * rTf;
       if (r.speed < 0) r.speed = 0;
-      if (r.speed > 1) {
+      if (window.kidsModeActive !== true && r.speed > 1) {
         r.tire = Math.max(0, r.tire - 0.68 * r.wear * ds.wMul * baseWInfoR.wear * (r.speed / r.maxSpeed) * dt);
       }
       var rPrevZ = r.z;
@@ -685,6 +690,13 @@ function update(dt) {
   var cs = cars[vk], ds = diffs[dk];
   var isInv = !!(cs && cs.invincible);
   var isInfLaps = !isFinite(LAPS);
+
+  // キッズ版：停止中も含めてHPとターボを自動回復。HP回復はゆっくり、ターボは速め。
+  if (window.kidsModeActive === true && phase === "racing" && player && !player.finished && !player.retired) {
+    player.tire = 100;
+    player.bodyHp = Math.min(100, player.bodyHp + 0.35 * dt);
+    player.turbo = Math.min(100, player.turbo + 18.0 * dt);
+  }
 
   if (bTimer > 0) { bTimer -= dt; if (bTimer <= 0) bSubText = ""; }
   if (invTimer > 0) invTimer -= dt;
@@ -766,7 +778,7 @@ function update(dt) {
   }
 
   if (!isInv && phase === "racing" && !player.finished && !player.retired && player.pitMode === "none") {
-    var minCond = Math.min(player.tire, player.bodyHp);
+    var minCond = (window.kidsModeActive === true) ? player.bodyHp : Math.min(player.tire, player.bodyHp);
     if (minCond <= 50 && condAlarmTimer <= 0) {
       var isCritical = (minCond < 30);
       condAlarmTimer = isCritical ? 0.32 : 0.65;
@@ -780,12 +792,12 @@ function update(dt) {
   if (steerHistory.length > 45) steerHistory.shift();
 
   var rc = roadX(player.z), dc = player.x - rc, lm = ((player.z % LAP) + LAP) % LAP;
-  var inPitZone = (phase === "racing" && lm >= PIT_ZONE_START);
+  var inPitZone = (window.kidsModeActive !== true && phase === "racing" && lm >= PIT_ZONE_START);
   var off = (!inPitZone) && (Math.abs(dc) > ROAD);
   if (lm < PIT_START) { player.pitDoneThisLap = false; }
 
-  var pitGeo = getPitGeometry(player.z, lm);
-  if (!player.finished && !player.retired && phase === "racing" && player.pitMode === "none" && !player.pitDoneThisLap && lm >= PIT_START && lm <= PIT_ENTRY_END) {
+  var pitGeo = (window.kidsModeActive === true) ? null : getPitGeometry(player.z, lm);
+  if (window.kidsModeActive !== true && !player.finished && !player.retired && phase === "racing" && player.pitMode === "none" && !player.pitDoneThisLap && lm >= PIT_START && lm <= PIT_ENTRY_END) {
     var enterMaxDc = (pitGeo !== null) ? (pitGeo.cx - rc + pitGeo.halfW + 20) : (ROAD + 170);
     if (dc > ROAD - 6 && dc < enterMaxDc) {
       player.pitMode = "entering";
@@ -805,7 +817,7 @@ function update(dt) {
   }
 
   if (!player.finished && !player.retired) {
-    if (player.pitMode === "entering") {
+    if (window.kidsModeActive !== true && player.pitMode === "entering") {
       currentResponseSteerRate = 0;
       var targetX = (pitGeo !== null) ? pitGeo.cx : (rc + ROAD + PIT_LANE_OFFSET);
       player.x += (targetX - player.x) * 0.16;
@@ -826,7 +838,7 @@ function update(dt) {
         bText = "PIT WORK (" + totalDur.toFixed(1) + "s)"; bSubText = ""; bTimer = totalDur;
         playTone(300, 0.14, "square", 0.08);
       }
-    } else if (player.pitMode === "stopped") {
+    } else if (window.kidsModeActive !== true && player.pitMode === "stopped") {
       currentResponseSteerRate = 0;
       var stopX = (pitGeo !== null) ? pitGeo.cx : (rc + ROAD + PIT_LANE_OFFSET);
       player.x += (stopX - player.x) * 0.25;
@@ -845,7 +857,7 @@ function update(dt) {
         bText = "PIT OUT!"; bSubText = ""; bTimer = 0.9;
         playTone(580, 0.18, "triangle", 0.09, 880);
       }
-    } else if (player.pitMode === "exiting") {
+    } else if (window.kidsModeActive !== true && player.pitMode === "exiting") {
       currentResponseSteerRate = 0;
       var followX = (pitGeo !== null) ? pitGeo.cx : (rc + ROAD * 0.45);
       player.x += (followX - player.x) * 0.22;
@@ -858,11 +870,11 @@ function update(dt) {
     } else {
       var up = isPressed("ArrowUp") || isPressed("KeyW"), dn = isPressed("ArrowDown") || isPressed("KeyS");
 
-      var delayFrames = isInv ? 0 : getSteerDelayFrames(player.tire);
+      var delayFrames = (window.kidsModeActive === true || isInv) ? 0 : getSteerDelayFrames(player.tire);
       var delayedIdx = Math.max(0, steerHistory.length - 1 - delayFrames);
       var delayedInput = steerHistory[delayedIdx] || { lt: false, rt: false };
       var lt = delayedInput.lt, rt = delayedInput.rt;
-      var dullness = isInv ? 1.0 : getTireSteerDullness(player.tire);
+      var dullness = (window.kidsModeActive === true || isInv) ? 1.0 : getTireSteerDullness(player.tire);
 
       onPuddle = (!off && isCarOnPuddle(player.z, player.x));
       var baseWInfo = weatherDefs[wk] || weatherDefs.clear;
@@ -883,7 +895,7 @@ function update(dt) {
       }
       var turboAvailable = !cs.noTurbo;
       var tb = turboAvailable && isPressed("Space") && (isInv || player.turbo > 0) && !off && up;
-      var tf = isInv ? 1.0 : (0.88 + 0.12 * (player.tire / 100));
+      var tf = (window.kidsModeActive === true || isInv) ? 1.0 : (0.88 + 0.12 * (player.tire / 100));
       var hpFactor = isInv ? 1.0 : (0.88 + 0.12 * (player.bodyHp / 100));
       var slope = getSlopeEffects(player.z, player.maxSpeed, cs.accel);
       var ms = player.maxSpeed * tf * hpFactor * wInfo.topMul * slope.topMul;
@@ -906,10 +918,10 @@ function update(dt) {
       player.speed += slope.gravityAccel * tf;
       if (player.speed > ms) player.speed += (ms - player.speed) * 0.15;
       if (player.speed < 0) player.speed = 0;
-      if (!isInv && player.speed > 1) {
-        player.tire = Math.max(0, player.tire - (off ? 3.6 : 0.72) * cs.wear * ds.wMul * wInfo.wear * (player.speed / player.maxSpeed) * dt);
-      } else if (isInv) {
+      if (window.kidsModeActive === true || isInv) {
         player.tire = 100;
+      } else if (player.speed > 1) {
+        player.tire = Math.max(0, player.tire - (off ? 3.6 : 0.72) * cs.wear * ds.wMul * wInfo.wear * (player.speed / player.maxSpeed) * dt);
       }
       var wSteerMul = wInfo.steerMul || 1.0;
       var st = player.speed > 0.3 ? (6.2 + player.speed * 0.22) * cs.steer * tf * dullness * wSteerMul : 0;
@@ -1070,7 +1082,7 @@ function update(dt) {
     if (rLm < PIT_START) { r.pitDoneThisLap = false; }
     var rPitGeo = getPitGeometry(r.z, rLm);
 
-    if (phase === "racing" && r.pitMode === "none" && !r.pitDoneThisLap && (!isInfLaps && Math.floor(r.z / LAP) < LAPS - 1) && (r.tire < 40 || r.bodyHp < 45) && rLm >= PIT_START && rLm <= PIT_ENTRY_END) {
+    if (window.kidsModeActive !== true && phase === "racing" && r.pitMode === "none" && !r.pitDoneThisLap && (!isInfLaps && Math.floor(r.z / LAP) < LAPS - 1) && (r.tire < 40 || r.bodyHp < 45) && rLm >= PIT_START && rLm <= PIT_ENTRY_END) {
       r.pitMode = "entering";
     }
 
@@ -1157,7 +1169,12 @@ function update(dt) {
         topMul: Math.min(baseWInfoR.topMul, heavyWInfoR.topMul),
         turboMul: Math.min(baseWInfoR.turboMul !== undefined ? baseWInfoR.turboMul : 1.0, heavyWInfoR.turboMul !== undefined ? heavyWInfoR.turboMul : 1.0)
       } : baseWInfoR;
-      var rTf = 0.88 + 0.12 * (r.tire / 100);
+      if (window.kidsModeActive === true) {
+        r.tire = 100;
+        r.bodyHp = Math.min(100, r.bodyHp + 0.35 * dt);
+        r.turbo = Math.min(100, r.turbo + 18.0 * dt);
+      }
+      var rTf = (window.kidsModeActive === true) ? 1.0 : (0.88 + 0.12 * (r.tire / 100));
       var rHpF = 0.88 + 0.12 * (r.bodyHp / 100);
       var rBaseMaxSpeed = r.maxSpeed / ds.rMul;
       var rAccelBase = 0.34 * (rBaseMaxSpeed / 21.2);
@@ -1175,7 +1192,7 @@ function update(dt) {
       if (r.speed < ts) r.speed += (0.34 + (r.noTurbo ? 0.025 : 0) + (r.turboActive ? 0.075 * (ds.turboPower || 0.70) * (wInfoR.turboMul !== undefined ? wInfoR.turboMul : 1) : 0)) * rTf * rSlope.accelMul; else r.speed += (ts - r.speed) * 0.14;
       r.speed += rSlope.gravityAccel * rTf;
       if (r.speed < 0) r.speed = 0;
-      if (r.speed > 1) {
+      if (window.kidsModeActive !== true && r.speed > 1) {
         r.tire = Math.max(0, r.tire - 0.68 * r.wear * ds.wMul * wInfoR.wear * (r.speed / r.maxSpeed) * dt);
       }
       var rPrevZ = r.z;
@@ -1231,7 +1248,7 @@ function update(dt) {
           rCar.speed = Math.min(rCar.speed, fCar.speed * 0.85);
           rCar.z -= 6;
           if (rCar.invTimer <= 0) {
-            rCar.bodyHp = Math.max(0, rCar.bodyHp - Math.round(ds.dmg * 0.6));
+            rCar.bodyHp = Math.max(0, rCar.bodyHp - ((window.kidsModeActive === true) ? ds.dmg : Math.round(ds.dmg * 0.6)));
             rCar.invTimer = 0.5;
             if (rCar.bodyHp <= 0) {
               rCar.bodyHp = 0;
@@ -1255,11 +1272,11 @@ function update(dt) {
         if (relZ >= 0) {
           var rel = Math.max(0.45, Math.abs(player.speed - r.speed) / 12 + 0.6);
           player.speed *= ds.cLoss;
-          if (!isInv) player.tire = Math.max(0, player.tire - 2.5 * ds.wMul);
+          if (!isInv && window.kidsModeActive !== true) player.tire = Math.max(0, player.tire - 2.5 * ds.wMul);
           player.x += (player.x < sx) ? -18 : 18;
           r.z += 16;
           if (invTimer <= 0) {
-            var dmg = isInv ? 0 : Math.round(ds.dmg * rel);
+            var dmg = isInv ? 0 : ((window.kidsModeActive === true) ? ds.dmg : Math.round(ds.dmg * rel));
             if (!isInv) player.bodyHp = Math.max(0, player.bodyHp - dmg);
             invTimer = 0.45;
             bText = isInv ? "INVINCIBLE HIT!" : ((r.isLapped ? "LAPPED CRASH! -" : "CRASH! -") + dmg + "%");
@@ -1276,7 +1293,7 @@ function update(dt) {
           r.speed = Math.min(r.speed, player.speed * 0.60);
           r.z -= 18;
           if (r.invTimer <= 0) {
-            r.bodyHp = Math.max(0, r.bodyHp - Math.round(ds.dmg * 0.75));
+            r.bodyHp = Math.max(0, r.bodyHp - ((window.kidsModeActive === true) ? ds.dmg : Math.round(ds.dmg * 0.75)));
             r.invTimer = 0.45;
             playTone(260, 0.11, "square", 0.08, 160);
             if (r.bodyHp <= 0) {

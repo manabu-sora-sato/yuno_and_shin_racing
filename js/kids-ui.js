@@ -113,6 +113,7 @@
         '<section class="kids-card">' +
           '<h2>どのレースにする？</h2>' +
           '<p class="kids-lead">まずは ストーリーに ちょうせん！</p>' +
+          '<p class="kids-note">' + (progress.hardCleared ? "ストーリー ぜんぶ クリア！フリーレース OK！" : (progress.easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
           (progress.hardCleared
             ? makeButton("フリーレース", "choose-free", "kids-primary")

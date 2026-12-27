@@ -1,3 +1,4 @@
+// Kids Edition v0.04: hard mode adds three named family rivals; grid ranks remain unique.
 window.addEventListener("DOMContentLoaded", function() {
   c = document.getElementById("game");
   ctx = c.getContext("2d");
@@ -498,21 +499,35 @@ function initGrid() {
     var displayCharName = (matchedNpc && matchedNpc.driverName) ? matchedNpc.driverName : (col.code + "-" + usedNameNum[col.code]);
     var displayTeamName = matchedMasterTeam ? matchedMasterTeam.name : col.code;
     var driverProfile = driverMaster[driverId] || { qualifyingAbility: 1.0, consistency: 0.90 };
-    var rivalGridRank = (window.kidsModeActive === true) ? (i + 1) : getQualifyingGridRank(driverId);
+    var rivalGridRank = (window.kidsModeActive === true) ? i : getQualifyingGridRank(driverId);
     if (rivalGridRank < 0 || rivalGridRank >= totalGrid) rivalGridRank = i;
     var rSlot = gridSlots[rivalGridRank];
     var safeTLane = Math.max(-maxLaneSafe, Math.min(maxLaneSafe, s.lane));
     var rBody = (matchedMasterTeam && matchedMasterTeam.bodyColor) ? matchedMasterTeam.bodyColor : col.body;
     var rWing = (matchedMasterTeam && matchedMasterTeam.wingColor) ? matchedMasterTeam.wingColor : col.wing;
-    if (window.kidsModeActive === true && Array.isArray(window.kidsNpcColorPalette)) {
-      var kidsNpcColor = window.kidsNpcColorPalette[i % window.kidsNpcColorPalette.length];
+    var kidsSpecialRival = (window.kidsModeActive === true &&
+      dk === "hard" &&
+      Array.isArray(window.kidsHardRivalProfiles) &&
+      i < window.kidsHardRivalProfiles.length)
+      ? window.kidsHardRivalProfiles[i]
+      : null;
+    if (kidsSpecialRival) {
+      rBody = kidsSpecialRival.body;
+      rWing = kidsSpecialRival.wing;
+    } else if (window.kidsModeActive === true && Array.isArray(window.kidsNpcColorPalette)) {
+      var kidsNpcColorIndex = (dk === "hard") ? (i - 3) : i;
+      var kidsNpcColor = window.kidsNpcColorPalette[
+        ((kidsNpcColorIndex % window.kidsNpcColorPalette.length) + window.kidsNpcColorPalette.length) %
+        window.kidsNpcColorPalette.length
+      ];
       rBody = kidsNpcColor.body;
       rWing = kidsNpcColor.wing;
     }
+    var kidsRivalDisplayName = kidsSpecialRival ? kidsSpecialRival.name : displayCharName;
     rivals.push({
       driverId: driverId,
-      name: displayCharName,
-      shortCodeName: col.code + "-" + usedNameNum[col.code],
+      name: kidsRivalDisplayName,
+      shortCodeName: kidsSpecialRival ? kidsSpecialRival.name : (col.code + "-" + usedNameNum[col.code]),
       teamName: displayTeamName,
       teamCode: col.code,
       isPlayer: false,

@@ -312,3 +312,6 @@ body.kids-mode #qualifyingResultFloat{display:none!important}
   .kids-machine-grid{grid-template-columns:1fr}
   .kids-machine-grid .kids-choice{min-height:86px}
 }
+
+/* キッズ版ではタイヤ管理UIを表示しません（タイヤ消耗・性能影響なし）。 */
+body.kids-racing #tireConditionGroup{display:none!important}

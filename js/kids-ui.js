@@ -316,9 +316,9 @@
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
     window.kidsHardRivalProfiles = [
       // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
-      { name: "おじさん", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.02 },
-      { name: "おとうさん", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.015 },
-      { name: "おかあさん", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.01 }
+      { name: "みどり", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.02 },
+      { name: "あお", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.015 },
+      { name: "ピンク", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.01 }
     ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";
@@ -433,7 +433,7 @@
       var isKidsVictory = window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank === 1 &&
-        window.raceResultState.maxStep === 5;
+        window.raceResultState.maxStep === 6;
       var isHardLowerFinish = window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
         player && player.finished && !player.retired && player.rank > 1 &&

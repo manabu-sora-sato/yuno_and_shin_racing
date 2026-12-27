@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.26
+ * Version: 0.28
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -106,8 +106,8 @@
     if (screen === "title") {
       root.innerHTML =
         '<section class="kids-card">' +
-          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=026" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.26</span></div>' +
+          '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
+          '<div class="kids-version">キッズ版 <span>v0.28</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -432,18 +432,24 @@
     window.renderRaceResultStep = function () {
       var summary = window.raceResultState && window.raceResultState.summary;
       var player = summary && summary.playerEntry;
-      var isKidsVictory = selectedMode === "story" &&
+      var playerRank = player ? Number(player.rank) : NaN;
+      var isHardStory = selectedMode === "story" &&
         window.kidsModeActive === true &&
-        window.kidsSelectedDifficulty === "hard" &&
-        player && player.finished && !player.retired && player.rank === 1 &&
+        window.kidsSelectedDifficulty === "hard";
+      var isKidsVictory = isHardStory &&
+        player && player.finished && !player.retired && playerRank === 1 &&
         window.raceResultState.maxStep === 6;
-      var isHardLowerFinish = selectedMode === "story" &&
+      var isHardLowerFinish = isHardStory &&
+        player && player.finished && !player.retired && playerRank > 1 &&
+        window.raceResultState.maxStep === 2;
+      // フリーレースの難しいで1位なら、3人のストーリー演出を使わず表彰台写真だけを表示。
+      var isFreeHardVictory = selectedMode === "free" &&
         window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
-        player && player.finished && !player.retired && player.rank > 1 &&
-        window.raceResultState.maxStep === 2;
+        player && player.finished && !player.retired && playerRank === 1 &&
+        window.raceResultState.maxStep === 1;
 
-      if (!isKidsVictory && !isHardLowerFinish) {
+      if (!isKidsVictory && !isHardLowerFinish && !isFreeHardVictory) {
         if (typeof originalRenderRaceResultStep === "function") originalRenderRaceResultStep();
         return;
       }
@@ -466,7 +472,17 @@
       if (headerEl) headerEl.style.display = "none";
       titleEl.textContent = "";
 
-      if (isHardLowerFinish && step === 1) {
+      if (isFreeHardVictory) {
+        var freeWinnerImage = window.kidsSelectedCharacter === "brother"
+          ? "img/shin_winner.jpeg"
+          : "img/yuno_winner.jpeg";
+        var freeWinnerName = window.kidsSelectedCharacter === "brother" ? "シン" : "ユノ";
+        bodyEl.innerHTML =
+          '<div class="kids-result-scene">' +
+            '<img class="kids-story-image kids-winner-image" src="' + freeWinnerImage + '" alt="' + freeWinnerName + 'の優勝写真">' +
+            '<div class="kids-message-frame">1いで ゴール！<br>' + freeWinnerName + '、優勝おめでとう！</div>' +
+          '</div>';
+      } else if (isHardLowerFinish && step === 1) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
@@ -525,13 +541,22 @@
       originalOpenRaceResultFlow(sortedAll);
       var summary = window.raceResultState && window.raceResultState.summary;
       var player = summary && summary.playerEntry;
+      var playerRank = player ? Number(player.rank) : NaN;
       var isKidsVictory = selectedMode === "story" &&
         window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&
-        player && player.finished && !player.retired && player.rank === 1;
+        player && player.finished && !player.retired && playerRank === 1;
+      var isFreeHardVictory = selectedMode === "free" &&
+        window.kidsModeActive === true &&
+        window.kidsSelectedDifficulty === "hard" &&
+        player && player.finished && !player.retired && playerRank === 1;
       if (isKidsVictory) {
         window.raceResultState.step = 1;
         window.raceResultState.maxStep = 6;
+        window.renderRaceResultStep();
+      } else if (isFreeHardVictory) {
+        window.raceResultState.step = 1;
+        window.raceResultState.maxStep = 1;
         window.renderRaceResultStep();
       } else if (selectedMode === "story" && window.kidsModeActive === true &&
         player && player.finished && !player.retired &&

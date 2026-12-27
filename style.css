@@ -449,3 +449,56 @@ body.kids-racing #tireConditionGroup{display:none!important}
   .kids-controls-card .kids-control-item{min-height:68px}
   .kids-controls-card .kids-control-key{flex-basis:92px}
 }
+
+
+/* Kids v0.24: キャラクター選択後のスタート画像 */
+.kids-start-visual{
+  position:relative;
+  width:min(100%,620px);
+  aspect-ratio:4 / 3;
+  margin:10px auto 14px;
+  overflow:hidden;
+  border:4px solid #f2b900;
+  border-radius:16px;
+  background:#172b4d;
+}
+.kids-start-visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.kids-start-visual::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.kids-start-visual.kids-start-yuno::after{
+  background:linear-gradient(to right,transparent 0%,transparent 48%,rgba(0,0,0,.78) 54%,rgba(0,0,0,.78) 100%);
+}
+.kids-start-visual.kids-start-shin::after{
+  background:linear-gradient(to right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.78) 46%,transparent 52%,transparent 100%);
+}
+.kids-start-name{
+  position:absolute;
+  z-index:1;
+  bottom:10px;
+  min-width:76px;
+  padding:5px 12px;
+  border-radius:18px;
+  background:rgba(0,0,0,.72);
+  color:#fff;
+  font-size:18px;
+  font-weight:900;
+  text-align:center;
+  text-shadow:0 1px 3px #000;
+}
+.kids-start-name-yuno{left:24%}
+.kids-start-name-shin{right:24%}
+@media(max-width:560px){
+  .kids-start-visual{width:100%;border-width:3px}
+  .kids-start-name{font-size:15px;min-width:60px}
+  .kids-start-name-yuno{left:18%}
+  .kids-start-name-shin{right:18%}
+}

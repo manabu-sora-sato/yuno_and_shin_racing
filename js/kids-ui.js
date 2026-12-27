@@ -1,13 +1,13 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.19
+ * Version: 0.20
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
 (function () {
   "use strict";
 
-  var selectedCharacter = "sister";
+  // ヒント本文はユーザー提供分のみ登録します。空配列の間はヒント画面を出しません。\n  window.kidsRetireHints = window.kidsRetireHints || [];\n  var selectedCharacter = "sister";
   var selectedDifficulty = "easy";
   var selectedCarType = "std";
   var originalCarColors = null;
@@ -88,7 +88,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
-          '<div class="kids-version">キッズ版 <span>v0.19</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.20</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -417,18 +417,18 @@
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3viser.jpeg" alt="ヘルメットをかぶった3人">' +
-            '<div class="kids-message-frame">3人が ヘルメットを取ると……</div>' +
+            '<div class="kids-message-frame">すばらしい はしりだったね！<br>3人が ヘルメットを とると……</div>' +
           '</div>';
       } else if (step === 2) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
             '<img class="kids-story-image" src="img/3members.jpeg" alt="ヘルメットを取った3人">' +
-            '<div class="kids-message-frame">なんとレーサーは お母さん、お父さん、おじさんだった！</div>' +
+            '<div class="kids-message-frame">こんかいの ゆうしょうは<br>' + (window.kidsSelectedCharacter === "brother" ? "しんさんです！" : "ゆのさんです！") + '<br>おめでとうございます！</div>' +
           '</div>';
       } else if (step === 3) {
         bodyEl.innerHTML =
           '<div class="kids-result-scene">' +
-            '<img class="kids-story-image" src="img/family.jpeg" alt="家族みんなの記念写真">' +
+            '<img class="kids-story-image kids-polaroid-photo" src="img/family.jpeg" alt="家族みんなの記念写真">' +
             '<div class="kids-message-frame">みんなで記念撮影！</div>' +
           '</div>';
       } else if (step === 4) {
@@ -460,6 +460,13 @@
       if (isKidsVictory) {
         window.raceResultState.step = 1;
         window.raceResultState.maxStep = 5;
+        window.renderRaceResultStep();
+      } else if (window.kidsModeActive === true && player && player.retired) {
+        var availableHints = Array.isArray(window.kidsRetireHints)
+          ? window.kidsRetireHints.filter(function(h) { return typeof h === "string" && h.trim(); })
+          : [];
+        window.raceResultState.step = 1;
+        window.raceResultState.maxStep = availableHints.length ? 2 : 1;
         window.renderRaceResultStep();
       }
     };

@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.08
+ * Version: 0.09
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -89,11 +89,11 @@
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg" alt="ユノ＆シンレーシング">' +
           '<div class="kids-version">キッズ版</div>' +
-          '<img class="kids-character-image" src="img/yunoshin_start.jpeg" alt="おねえちゃんとシンちゃん">' +
+
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
-            '<button type="button" class="kids-choice" data-action="choose-sister"><span class="kids-car-swatch car-red"></span><strong>おねえちゃん</strong></button>' +
-            '<button type="button" class="kids-choice" data-action="choose-brother"><span class="kids-car-swatch car-yellow"></span><strong>おとうと</strong></button>' +
+            '<button type="button" class="kids-choice" data-action="choose-sister"><span class="kids-car-swatch car-red"></span><strong>ユノ</strong></button>' +
+            '<button type="button" class="kids-choice" data-action="choose-brother"><span class="kids-car-swatch car-yellow"></span><strong>シン</strong></button>' +
           '</div>' + makeButton("せってい", "open-config", "kids-secondary") +
         '</section>';
       return;
@@ -118,7 +118,7 @@
       var progress = getProgress();
       root.innerHTML =
         '<section class="kids-card"><h2>どのレースにする？</h2>' +
-          '<p class="kids-lead">' + (selectedCharacter === "sister" ? "おねえちゃん" : "おとうと") + 'で あそぼう！</p>' +
+          '<p class="kids-lead">' + (selectedCharacter === "sister" ? "ユノ" : "シン") + 'で あそぼう！</p>' +
           '<p class="kids-note">' + (getProgress().hardCleared ? "ストーリー クリア！フリーレース OK！" : (getProgress().easyCleared ? "かんたん クリア！むずかしいが あそべるよ！" : "かんたんを クリアすると むずかしいが あそべるよ")) + '</p>' +
           makeButton("ストーリーモード", "choose-story", "kids-primary") +
           (getProgress().hardCleared ? makeButton("フリーレース", "choose-free", "kids-primary") : '<div class="kids-locked"><strong>フリーレース</strong><span>むずかしい ストーリーを クリアすると あそべるよ</span></div>') +
@@ -132,9 +132,9 @@
           '<h2>どちらで はしる？</h2>' +
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice ' + (selectedCharacter === "sister" ? "selected" : "") + '" data-action="choose-sister">' +
-              '<span class="kids-car-swatch car-red"></span><strong>おねえちゃん</strong></button>' +
+              '<span class="kids-car-swatch car-red"></span><strong>ユノ</strong></button>' +
             '<button type="button" class="kids-choice ' + (selectedCharacter === "brother" ? "selected" : "") + '" data-action="choose-brother">' +
-              '<span class="kids-car-swatch car-yellow"></span><strong>おとうと</strong></button>' +
+              '<span class="kids-car-swatch car-yellow"></span><strong>シン</strong></button>' +
           '</div>' +
           makeButton("つぎへ", "open-machine", "kids-primary") +
           makeButton("もどる", "open-mode", "kids-secondary") +

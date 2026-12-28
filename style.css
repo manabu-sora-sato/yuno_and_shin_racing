@@ -566,3 +566,42 @@ html.kids-startup #kidsFlow{visibility:visible!important}
   }
   .kids-controls-card .kids-explain-gauge .kids-gauge-track{height:8px}
 }
+
+
+/* v0.36: 設定画面の隠し難易度切り替え */
+.kids-rival-level{
+  padding:12px 14px;
+  border-radius:14px;
+  background:#e8eef6;
+}
+.kids-rival-level-title{
+  margin-bottom:8px;
+  color:#172b4d;
+  font-size:17px;
+  font-weight:900;
+}
+.kids-rival-level-options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.kids-rival-level-option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  border:2px solid #c4cfdd;
+  border-radius:12px;
+  background:#fff;
+  color:#172b4d;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+}
+.kids-rival-level-option input{
+  width:20px;
+  height:20px;
+  margin:0;
+  accent-color:#16834a;
+}

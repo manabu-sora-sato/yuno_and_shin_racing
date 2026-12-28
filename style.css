@@ -605,3 +605,32 @@ html.kids-startup #kidsFlow{visibility:visible!important}
   margin:0;
   accent-color:#16834a;
 }
+
+
+/* v0.37: 隠し難易度切り替えは説明文なしのラジオボタン2個だけにする */
+.kids-rival-level{
+  padding:4px 0;
+  background:transparent;
+}
+.kids-rival-level-options{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+}
+.kids-rival-level-option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  min-height:34px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+}
+.kids-rival-level-option input{
+  width:22px;
+  height:22px;
+  margin:0;
+  cursor:pointer;
+}

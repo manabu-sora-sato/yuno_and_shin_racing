@@ -111,7 +111,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.36</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.37</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -151,9 +151,9 @@
           '<div class="kids-setting-row"><span>タブレットそうさ</span><button type="button" class="kids-toggle" data-action="toggle-tablet">' + (tabletControlsEnabled ? "ON" : "OFF") + '</button></div>' +
           '<div class="kids-setting-row"><span>ハンドルのうごき</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "1：かるい" : (steeringLevel === 5 ? "5：おもい" : "3：ふつう")) + '</button></div>' +
           '<p class="kids-note">かるい：すばやくまがる ／ おもい：ゆっくりまがる</p>' +
-          '<div class="kids-rival-level"><div class="kids-rival-level-title">レースの むずかしさ</div><div class="kids-rival-level-options">' +
-            '<label class="kids-rival-level-option"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-assist" ' + (hardRivalLevel === "assist" ? "checked" : "") + '><span>やさしい</span></label>' +
-            '<label class="kids-rival-level-option"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-normal" ' + (hardRivalLevel === "normal" ? "checked" : "") + '><span>ふつう</span></label>' +
+          '<div class="kids-rival-level"><div class="kids-rival-level-options">' +
+            '<label class="kids-rival-level-option" aria-label="左の設定"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-assist" ' + (hardRivalLevel === "assist" ? "checked" : "") + '></label>' +
+            '<label class="kids-rival-level-option" aria-label="右の設定"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-normal" ' + (hardRivalLevel === "normal" ? "checked" : "") + '></label>' +
           '</div></div>' +
           makeButton("セーブデータを リセット", "confirm-reset", "kids-secondary") +
           (resetConfirmOpen ? '<div class="kids-reset-confirm"><strong>セーブデータを リセットしますか？</strong>' + makeButton("はい","reset-progress","kids-primary") + makeButton("いいえ","cancel-reset","kids-secondary") + '</div>' : '') +

@@ -74,6 +74,17 @@ window.addEventListener("DOMContentLoaded", function() {
   vSteerZone = document.getElementById("vSteerZone");
   vBrakeZone = document.getElementById("vBrakeZone");
   vAccelTurboZone = document.getElementById("vAccelTurboZone");
+  [
+    ["vAccelButtonZone", "accelButton"], ["vBrakeButtonZone", "brake"],
+    ["vSteerFlickZone", "steerFlick"], ["vLeftButtonZone", "left"],
+    ["vRightButtonZone", "right"], ["vBrakeAutoZone", "brake"],
+    ["vLeftButton4Zone", "left"], ["vRightButton4Zone", "right"],
+    ["vBoostLeftZone", "boost"], ["vBoostRightZone", "boost"],
+    ["vBrakeBoostZone", "brake"]
+  ].forEach(function(item) {
+    var el = document.getElementById(item[0]);
+    if (el) { vPadExtraZones.push({ el: el, zone: item[1] }); }
+  });
 
   try {
     var saved = localStorage.getItem("f1_circus_best_v140");
@@ -129,6 +140,7 @@ window.addEventListener("DOMContentLoaded", function() {
   bindVirtualZone(vSteerZone, "steer");
   bindVirtualZone(vBrakeZone, "brake");
   bindVirtualZone(vAccelTurboZone, "accel");
+  vPadExtraZones.forEach(function(item) { bindVirtualZone(item.el, item.zone); });
 
   window.addEventListener("pointerup", function(e) {
     if (activePointers[e.pointerId]) {
@@ -301,6 +313,7 @@ var vSteerZone = null;
 var vBrakeZone = null;
 var vAccelTurboZone = null;
 var activePointers = {};
+var vPadExtraZones = [];
 
 function handleCanvasTap(clientX, clientY) {
   if ((phase !== "finished" && phase !== "retired") || !resultReturnBtnRect) return false;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-  <title>ユノ＆シンレーシング | キッズ版 v0.37</title>
+  <title>ユノ＆シンレーシング | キッズ版 v0.38</title>
   <script>document.documentElement.classList.add("kids-startup");</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -461,22 +461,32 @@
       </div>
     </div>
     <div class="vPadDock" id="vPadDock">
-      <div class="vZone vSteer" id="vSteerZone">
-        <div class="vSteerArrows"><span class="arrL">◀</span><span class="arrR">▶</span></div>
-        <div class="vSteerSub">左右ステア（ワイド領域）</div>
-      </div>
-      <div class="vRightCluster">
+      <div class="vPadLayout vPadLayout1" data-pad-layout="1">
+        <div class="vZone vSteer" id="vSteerZone"><div class="vSteerArrows"><span class="arrL">◀</span><span class="arrR">▶</span></div><div class="vSteerSub">左右</div></div>
         <div class="vZone vBrake" id="vBrakeZone">BRAKE<span>ブレーキ</span></div>
-        <div class="vZone vAccelTurbo" id="vAccelTurboZone">
-          <div class="vTurboBadge">▲ TURBO</div>
-          <div class="vAccelMain">ACCEL</div>
-          <div class="vAccelSub">押しで加速 / 上でターボ</div>
-        </div>
+        <div class="vZone vAccelTurbo" id="vAccelTurboZone"><div class="vTurboBadge">▲ BOOST</div><div class="vAccelMain">ACCEL</div><div class="vAccelSub">上フリックでブースト</div></div>
+      </div>
+      <div class="vPadLayout vPadLayout2" data-pad-layout="2">
+        <div class="vZone vAccelTurbo" id="vAccelButtonZone"><div class="vAccelMain">ACCEL</div><div class="vAccelSub">アクセル</div></div>
+        <div class="vZone vBrake" id="vBrakeButtonZone">BRAKE<span>ブレーキ</span></div>
+        <div class="vZone vSteer" id="vSteerFlickZone"><div class="vSteerArrows"><span>◀</span><span>▶</span></div><div class="vSteerSub">上フリックでブースト</div></div>
+      </div>
+      <div class="vPadLayout vPadLayout3" data-pad-layout="3">
+        <div class="vZone vDirection" id="vLeftButtonZone">◀</div>
+        <div class="vZone vBrake" id="vBrakeAutoZone">BRAKE<span>ブレーキ</span></div>
+        <div class="vZone vDirection" id="vRightButtonZone">▶</div>
+      </div>
+      <div class="vPadLayout vPadLayout4" data-pad-layout="4">
+        <div class="vZone vDirection" id="vLeftButton4Zone">◀</div>
+        <div class="vZone vBoost" id="vBoostLeftZone">BOOST</div>
+        <div class="vZone vBrake" id="vBrakeBoostZone">BRAKE<span>ブレーキ</span></div>
+        <div class="vZone vBoost" id="vBoostRightZone">BOOST</div>
+        <div class="vZone vDirection" id="vRightButton4Zone">▶</div>
       </div>
     </div>
     <div class="hist">
       <b>バージョン管理（外部スプレッドシート管理へ移行済み）</b>
-      <div>キッズ版：v0.37（初期表示・操作説明統合）</div>
+      <div>キッズ版：v0.38（初期表示・操作説明統合）</div>
     </div>
   </div>
   <script src="js/data/teams-and-courses.js"></script>

@@ -634,3 +634,29 @@ html.kids-startup #kidsFlow{visibility:visible!important}
   margin:0;
   cursor:pointer;
 }
+
+
+/* v0.38: 4種類のタブレット操作パネル */
+.vPadLayout{display:none;flex:1;align-items:stretch;justify-content:space-between;gap:10px;min-width:0}
+body.kids-mode.kids-racing .vPadDock[data-layout="1"] .vPadLayout1,
+body.kids-mode.kids-racing .vPadDock[data-layout="2"] .vPadLayout2,
+body.kids-mode.kids-racing .vPadDock[data-layout="3"] .vPadLayout3,
+body.kids-mode.kids-racing .vPadDock[data-layout="4"] .vPadLayout4{display:flex}
+.vPadDock[data-layout="2"]{flex-direction:row}
+.vPadDock[data-layout="3"] .vDirection,
+.vPadDock[data-layout="4"] .vDirection{flex:1;min-width:44px;height:112px;border-color:#58a6ff;background:#14243a;font-size:30px}
+.vPadDock .vBoost{width:94px;height:112px;border-color:#d29922;background:#3a2e12;color:#f2cc60;font-size:13px}
+.vPadDock .vBoost.active{background:#d29922;color:#111418}
+.vPadDock .vPadLayout2 .vSteer{flex:1}
+.vPadDock .vPadLayout2 .vAccelTurbo{width:120px}
+.kids-tablet-layout-setting{padding:8px 12px;border-radius:12px;background:#e8eef6;color:#172b4d}
+.kids-tablet-layout-setting>strong{display:block;margin-bottom:7px;font-size:15px}
+.kids-tablet-layout-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kids-tablet-layout-options label{display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border:2px solid #c4cfdd;border-radius:10px;background:#fff;font-weight:900;cursor:pointer}
+.kids-tablet-layout-options input{width:18px;height:18px;margin:0;accent-color:#16834a}
+@media(max-width:560px){
+ .vPadLayout{gap:5px}
+ .vPadDock .vBoost{width:62px;height:104px;font-size:11px}
+ .vPadDock .vPadLayout2 .vAccelTurbo{width:82px}
+ .vPadDock .vPadLayout3 .vDirection,.vPadDock .vPadLayout4 .vDirection{height:104px;min-width:34px}
+}

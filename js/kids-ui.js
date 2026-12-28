@@ -274,7 +274,10 @@
     document.body.classList.toggle("kids-tablet-controls", tabletControlsEnabled);
     document.body.dataset.kidsTabletLayout = String(tabletControlLayout);
     var pad = document.getElementById("vPadDock");
-    if (pad) pad.setAttribute("aria-hidden", tabletControlsEnabled ? "false" : "true");
+    if (pad) {
+      pad.setAttribute("aria-hidden", tabletControlsEnabled ? "false" : "true");
+      pad.setAttribute("data-layout", String(tabletControlLayout));
+    }
   }
 
   function startKidsRace() {

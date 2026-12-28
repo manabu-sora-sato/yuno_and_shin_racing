@@ -262,7 +262,7 @@ body.kids-mode .setupFloat,
 body.kids-mode .qualifyingResultFloat,
 body.kids-mode .machineSettingFloat{display:none!important}
 body.kids-mode #openSetupBtn{display:none!important}
-body.kids-mode:not(.kids-tablet-controls) .vPadDock{display:none!important}
+body.kids-mode:not(.kids-racing) .vPadDock{display:none!important}
 body.kids-mode.kids-racing .vPadDock{display:flex}
 .kids-flow{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 15%,#263c5a 0%,#111a2b 58%,#090e18 100%);color:#fff;font-family:Meiryo,sans-serif;overflow-y:auto}
 .kids-flow.hidden{display:none!important}

@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.33
+ * Version: 0.36
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -35,6 +35,8 @@
   var tabletControlsEnabled = true;
   var progressByCharacter = { sister: { easyCleared: false, hardCleared: false }, brother: { easyCleared: false, hardCleared: false } };
   var steeringLevel = 3;
+  // 難しいモードのライバル速度。normalが従来設定、assistがやさしい設定。
+  var hardRivalLevel = "normal";
   var resetConfirmOpen = false;
   function getProgress() { return progressByCharacter[selectedCharacter]; }
   var root = null;
@@ -45,6 +47,7 @@
       var saved = JSON.parse(localStorage.getItem("yunoShinKidsPreferences") || "{}");
       tabletControlsEnabled = saved.tabletControls !== false;
       steeringLevel = [1, 3, 5].indexOf(Number(saved.steeringLevel)) >= 0 ? Number(saved.steeringLevel) : 3;
+      hardRivalLevel = saved.hardRivalLevel === "assist" ? "assist" : "normal";
     } catch (e) {
       tabletControlsEnabled = true;
     }
@@ -85,7 +88,8 @@
     try {
       localStorage.setItem("yunoShinKidsPreferences", JSON.stringify({
         tabletControls: tabletControlsEnabled,
-        steeringLevel: steeringLevel
+        steeringLevel: steeringLevel,
+        hardRivalLevel: hardRivalLevel
       }));
     } catch (e) {
       // 保存できない環境でもゲームは続けられます。
@@ -107,7 +111,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.35</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.36</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -147,6 +151,10 @@
           '<div class="kids-setting-row"><span>タブレットそうさ</span><button type="button" class="kids-toggle" data-action="toggle-tablet">' + (tabletControlsEnabled ? "ON" : "OFF") + '</button></div>' +
           '<div class="kids-setting-row"><span>ハンドルのうごき</span><button type="button" class="kids-toggle" data-action="cycle-steering">' + (steeringLevel === 1 ? "1：かるい" : (steeringLevel === 5 ? "5：おもい" : "3：ふつう")) + '</button></div>' +
           '<p class="kids-note">かるい：すばやくまがる ／ おもい：ゆっくりまがる</p>' +
+          '<div class="kids-rival-level"><div class="kids-rival-level-title">レースの むずかしさ</div><div class="kids-rival-level-options">' +
+            '<label class="kids-rival-level-option"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-assist" ' + (hardRivalLevel === "assist" ? "checked" : "") + '><span>やさしい</span></label>' +
+            '<label class="kids-rival-level-option"><input type="radio" name="kidsHardRivalLevel" data-action="set-rival-normal" ' + (hardRivalLevel === "normal" ? "checked" : "") + '><span>ふつう</span></label>' +
+          '</div></div>' +
           makeButton("セーブデータを リセット", "confirm-reset", "kids-secondary") +
           (resetConfirmOpen ? '<div class="kids-reset-confirm"><strong>セーブデータを リセットしますか？</strong>' + makeButton("はい","reset-progress","kids-primary") + makeButton("いいえ","cancel-reset","kids-secondary") + '</div>' : '') +
           makeButton("もどる", "open-title", "kids-secondary") +
@@ -358,11 +366,14 @@
     ];
 
     // むずかしいモード専用のシークレットライバル。先頭3枠に最速の性能を割り当てます。
+    var rivalSpeedMultipliers = hardRivalLevel === "assist"
+      ? [1.010, 1.005, 1.002]
+      : [1.020, 1.015, 1.010];
     window.kidsHardRivalProfiles = [
-      // 緑が最速、青が2番手、ピンクが3番手。main.js側で速度倍率にも反映します。
-      { name: "みどり", body: "#22a447", wing: "#b8f2c8", speedMultiplier: 1.02 },
-      { name: "あお", body: "#2684ff", wing: "#b8dcff", speedMultiplier: 1.015 },
-      { name: "ピンク", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: 1.01 }
+      // 緑・青・ピンクの速度倍率は設定画面の難易度選択に連動します。
+      { name: "みどり", body: "#22a447", wing: "#b8f2c8", speedMultiplier: rivalSpeedMultipliers[0] },
+      { name: "あお", body: "#2684ff", wing: "#b8dcff", speedMultiplier: rivalSpeedMultipliers[1] },
+      { name: "ピンク", body: "#ff4fa3", wing: "#ffd1e6", speedMultiplier: rivalSpeedMultipliers[2] }
     ];
 
     if (typeof gameMode !== "undefined") gameMode = "test";
@@ -413,6 +424,10 @@
         tabletControlsEnabled = !tabletControlsEnabled; savePreferences(); applyTabletPreference(); showScreen("config"); break;
       case "cycle-steering":
         steeringLevel = steeringLevel === 1 ? 3 : (steeringLevel === 3 ? 5 : 1); savePreferences(); showScreen("config"); break;
+      case "set-rival-assist":
+        hardRivalLevel = "assist"; savePreferences(); showScreen("config"); break;
+      case "set-rival-normal":
+        hardRivalLevel = "normal"; savePreferences(); showScreen("config"); break;
       case "confirm-reset": resetConfirmOpen = true; showScreen("config"); break;
       case "reset-progress": resetAllProgress(); resetConfirmOpen = false; showScreen("config"); break;
       case "cancel-reset": resetConfirmOpen = false; showScreen("config"); break;

@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.40
+ * Version: 0.41
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -110,7 +110,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.40</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.41</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -147,7 +147,7 @@
         '<section class="kids-card">' +
           '<h2>せってい</h2>' +
           '<p class="kids-lead">そうさを えらぼう</p>' +
-          '<div class="kids-tablet-layout-setting"><strong>そうさパネル</strong><div class="kids-tablet-layout-list">' +
+          '<div class="kids-tablet-layout-setting"><strong>タブレットそうさパネル</strong><div class="kids-tablet-layout-list">' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 1 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-1" ' + (tabletControlLayout === 1 ? "checked" : "") + '><span class="kids-layout-number">1</span><span class="kids-layout-preview"><b class="mini-steer">← →</b><b class="mini-brake">ブレーキ</b><b class="mini-accel">アクセル<br>↑ブースト</b></span><span class="kids-layout-description">アクセルを上フリックでブースト</span></label>' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 2 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-2" ' + (tabletControlLayout === 2 ? "checked" : "") + '><span class="kids-layout-number">2</span><span class="kids-layout-preview"><b class="mini-accel">アクセル</b><b class="mini-brake">ブレーキ</b><b class="mini-steer">← →<small>↑フリック</small></b></span><span class="kids-layout-description">左右エリアを上フリックでブースト</span></label>' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 3 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-3" ' + (tabletControlLayout === 3 ? "checked" : "") + '><span class="kids-layout-number">3</span><span class="kids-layout-preview"><b class="mini-steer">←</b><b class="mini-brake">ブレーキ</b><b class="mini-steer">→</b></span><span class="kids-layout-description">アクセル自動・左右同時押しでブースト</span></label>' +

@@ -318,24 +318,42 @@ function updateVirtualPadVisuals() {
 function recomputeTouchKeys() {
   var next = {};
   var brakeHeld = false;
+  var leftHeld = false;
+  var rightHeld = false;
+  var boostHeld = false;
+  var layout = Number(document.body.dataset.kidsTabletLayout || 1);
   var ids = Object.keys(activePointers);
   for (var i = 0; i < ids.length; i++) {
     var p = activePointers[ids[i]];
-    if (p.zone === "steer") {
-      var rect = vSteerZone.getBoundingClientRect();
+    if (p.zone === "steer" || p.zone === "steerFlick") {
+      var steerEl = p.zone === "steer" ? vSteerZone : document.getElementById("vSteerFlickZone");
+      var rect = steerEl.getBoundingClientRect();
       var cx = rect.left + rect.width * 0.5;
       var dead = rect.width * 0.06;
       var dx = p.x - cx;
       if (dx < -dead) next.ArrowLeft = true;
       else if (dx > dead) next.ArrowRight = true;
+      if (p.zone === "steerFlick" && p.startY - p.y > 22) boostHeld = true;
+    } else if (p.zone === "left") {
+      leftHeld = true;
+    } else if (p.zone === "right") {
+      rightHeld = true;
     } else if (p.zone === "brake") {
       brakeHeld = true;
     } else if (p.zone === "accel") {
-      var dy = p.startY - p.y;
       next.ArrowUp = true;
-      if (dy > 22) next.Space = true;
+      if (p.startY - p.y > 22) boostHeld = true;
+    } else if (p.zone === "accelButton") {
+      next.ArrowUp = true;
+    } else if (p.zone === "boost") {
+      boostHeld = true;
     }
   }
+  if (layout === 3 || layout === 4) next.ArrowUp = true;
+  if (leftHeld) next.ArrowLeft = true;
+  if (rightHeld) next.ArrowRight = true;
+  if (layout === 3 && leftHeld && rightHeld) boostHeld = true;
+  if (boostHeld) next.Space = true;
   if (brakeHeld) {
     next.ArrowDown = true;
     delete next.ArrowUp;

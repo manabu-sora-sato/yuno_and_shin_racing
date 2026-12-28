@@ -308,11 +308,28 @@ function startRace() {
 }
 
 function updateVirtualPadVisuals() {
-  vSteerZone.classList.toggle("activeL", !!touchKeys.ArrowLeft);
-  vSteerZone.classList.toggle("activeR", !!touchKeys.ArrowRight);
-  vBrakeZone.classList.toggle("active", !!touchKeys.ArrowDown);
-  vAccelTurboZone.classList.toggle("accelOn", !!touchKeys.ArrowUp && !touchKeys.Space);
-  vAccelTurboZone.classList.toggle("turboOn", !!touchKeys.Space);
+  if (vSteerZone) {
+    vSteerZone.classList.toggle("activeL", !!touchKeys.ArrowLeft);
+    vSteerZone.classList.toggle("activeR", !!touchKeys.ArrowRight);
+  }
+  if (vBrakeZone) vBrakeZone.classList.toggle("active", !!touchKeys.ArrowDown);
+  if (vAccelTurboZone) {
+    vAccelTurboZone.classList.toggle("accelOn", !!touchKeys.ArrowUp && !touchKeys.Space);
+    vAccelTurboZone.classList.toggle("turboOn", !!touchKeys.Space);
+  }
+  var visualStates = [
+    ["vAccelButtonZone", !!touchKeys.ArrowUp && !touchKeys.Space],
+    ["vBrakeButtonZone", !!touchKeys.ArrowDown], ["vBrakeAutoZone", !!touchKeys.ArrowDown],
+    ["vBrakeBoostZone", !!touchKeys.ArrowDown],
+    ["vSteerFlickZone", !!touchKeys.ArrowLeft || !!touchKeys.ArrowRight],
+    ["vLeftButtonZone", !!touchKeys.ArrowLeft], ["vLeftButton4Zone", !!touchKeys.ArrowLeft],
+    ["vRightButtonZone", !!touchKeys.ArrowRight], ["vRightButton4Zone", !!touchKeys.ArrowRight],
+    ["vBoostLeftZone", !!touchKeys.Space], ["vBoostRightZone", !!touchKeys.Space]
+  ];
+  visualStates.forEach(function(item) {
+    var el = document.getElementById(item[0]);
+    if (el) el.classList.toggle("active", item[1]);
+  });
 }
 
 function recomputeTouchKeys() {

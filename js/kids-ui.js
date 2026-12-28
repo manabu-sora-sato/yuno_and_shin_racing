@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.36
+ * Version: 0.40
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -32,7 +32,6 @@
   // 共通結果画面にも現在のモードを伝え、ストーリー専用演出を誤表示しない。
   window.kidsSelectedMode = selectedMode;
   var selectedCourse = "mix";
-  var tabletControlsEnabled = true;
   var tabletControlLayout = 1;
   var progressByCharacter = { sister: { easyCleared: false, hardCleared: false }, brother: { easyCleared: false, hardCleared: false } };
   var steeringLevel = 3;
@@ -46,12 +45,10 @@
   function loadPreferences() {
     try {
       var saved = JSON.parse(localStorage.getItem("yunoShinKidsPreferences") || "{}");
-      tabletControlsEnabled = saved.tabletControls !== false;
       tabletControlLayout = [1, 2, 3, 4].indexOf(Number(saved.tabletControlLayout)) >= 0 ? Number(saved.tabletControlLayout) : 1;
       steeringLevel = [1, 3, 5].indexOf(Number(saved.steeringLevel)) >= 0 ? Number(saved.steeringLevel) : 3;
       hardRivalLevel = saved.hardRivalLevel === "assist" ? "assist" : "normal";
     } catch (e) {
-      tabletControlsEnabled = true;
     }
   }
 
@@ -89,7 +86,6 @@
   function savePreferences() {
     try {
       localStorage.setItem("yunoShinKidsPreferences", JSON.stringify({
-        tabletControls: tabletControlsEnabled,
         tabletControlLayout: tabletControlLayout,
         steeringLevel: steeringLevel,
         hardRivalLevel: hardRivalLevel
@@ -114,7 +110,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.39</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.40</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -151,7 +147,6 @@
         '<section class="kids-card">' +
           '<h2>せってい</h2>' +
           '<p class="kids-lead">そうさを えらぼう</p>' +
-          '<div class="kids-setting-row"><span>タブレットそうさ</span><button type="button" class="kids-toggle" data-action="toggle-tablet">' + (tabletControlsEnabled ? "ON" : "OFF") + '</button></div>' +
           '<div class="kids-tablet-layout-setting"><strong>そうさパネル</strong><div class="kids-tablet-layout-list">' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 1 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-1" ' + (tabletControlLayout === 1 ? "checked" : "") + '><span class="kids-layout-number">1</span><span class="kids-layout-preview"><b class="mini-steer">← →</b><b class="mini-brake">ブレーキ</b><b class="mini-accel">アクセル<br>↑ブースト</b></span><span class="kids-layout-description">アクセルを上フリックでブースト</span></label>' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 2 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-2" ' + (tabletControlLayout === 2 ? "checked" : "") + '><span class="kids-layout-number">2</span><span class="kids-layout-preview"><b class="mini-accel">アクセル</b><b class="mini-brake">ブレーキ</b><b class="mini-steer">← →<small>↑フリック</small></b></span><span class="kids-layout-description">左右エリアを上フリックでブースト</span></label>' +
@@ -271,11 +266,10 @@
   }
 
   function applyTabletPreference() {
-    document.body.classList.toggle("kids-tablet-controls", tabletControlsEnabled);
     document.body.dataset.kidsTabletLayout = String(tabletControlLayout);
     var pad = document.getElementById("vPadDock");
     if (pad) {
-      pad.setAttribute("aria-hidden", tabletControlsEnabled ? "false" : "true");
+      pad.setAttribute("aria-hidden", "false");
       pad.setAttribute("data-layout", String(tabletControlLayout));
     }
   }
@@ -433,8 +427,6 @@
       case "choose-course-mix": selectedCourse = "mix"; showScreen("course"); break;
       case "choose-course-speed": selectedCourse = "speed"; showScreen("course"); break;
       case "choose-course-tech": selectedCourse = "tech"; showScreen("course"); break;
-      case "toggle-tablet":
-        tabletControlsEnabled = !tabletControlsEnabled; savePreferences(); applyTabletPreference(); showScreen("config"); break;
       case "tablet-layout-1": case "tablet-layout-2": case "tablet-layout-3": case "tablet-layout-4":
         tabletControlLayout = Number(action.slice(-1)); savePreferences(); applyTabletPreference(); showScreen("config"); break;
       case "cycle-steering":

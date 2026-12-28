@@ -967,7 +967,7 @@ function update(dt) {
       if (window.kidsModeActive === true) {
         var kidsLevel = [1, 3, 5].indexOf(Number(window.kidsSteeringLevel)) >= 0 ? Number(window.kidsSteeringLevel) : 3;
         respCfg = { enabled: true, level: kidsLevel };
-        st *= kidsLevel === 1 ? 1.25 : (kidsLevel === 5 ? 0.75 : 1.0);
+        st *= kidsLevel === 1 ? 1.0 : (kidsLevel === 3 ? 0.90 : 0.80);
       }
       if (!respCfg.enabled) {
         currentResponseSteerRate = 0;
@@ -975,7 +975,7 @@ function update(dt) {
         else if (rt) { player.x += st; player.steer = steerVis; }
         else player.steer *= 0.7;
       } else {
-        var riseRate = window.kidsModeActive === true ? (respCfg.level === 1 ? 0.75 : (respCfg.level === 5 ? 0.18 : 0.40)) : (RESPONSE_RISE_RATES[respCfg.level] !== undefined ? RESPONSE_RISE_RATES[respCfg.level] : 0.40);
+        var riseRate = window.kidsModeActive === true ? (respCfg.level === 1 ? 0.40 : (respCfg.level === 3 ? 0.30 : 0.20)) : (RESPONSE_RISE_RATES[respCfg.level] !== undefined ? RESPONSE_RISE_RATES[respCfg.level] : 0.40);
         var targetSignedSteer = 0;
         if (lt && !rt) targetSignedSteer = -1;
         else if (rt && !lt) targetSignedSteer = 1;

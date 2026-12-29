@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.43
+ * Version: 0.44
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -110,7 +110,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.43</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.44</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -536,6 +536,7 @@
       var prevBtn = document.getElementById("resultPrevBtn");
       var nextBtn = document.getElementById("resultNextBtn");
       var finishBtn = document.getElementById("resultFinishBtn");
+      var replayBtn = document.getElementById("resultReplayBtn");
       if (!titleEl || !bodyEl || !nextBtn) return;
 
       if (badgeEl) badgeEl.style.display = "none";
@@ -616,6 +617,8 @@
       var summary = window.raceResultState && window.raceResultState.summary;
       var player = summary && summary.playerEntry;
       var playerRank = player ? Number(player.rank) : NaN;
+      var replayBtn = document.getElementById("resultReplayBtn");
+      if (replayBtn) replayBtn.style.display = player && playerRank > 1 ? "" : "none";
       var isKidsVictory = selectedMode === "story" &&
         window.kidsModeActive === true &&
         window.kidsSelectedDifficulty === "hard" &&

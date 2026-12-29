@@ -319,6 +319,7 @@ function updateVirtualPadVisuals() {
   }
   var visualStates = [
     ["vAccelButtonZone", !!touchKeys.ArrowUp && !touchKeys.Space],
+    ["vBoostAboveAccelZone", !!touchKeys.Space],
     ["vBrakeButtonZone", !!touchKeys.ArrowDown], ["vBrakeAutoZone", !!touchKeys.ArrowDown],
     ["vBrakeBoostZone", !!touchKeys.ArrowDown],
     ["vSteerFlickZone", !!touchKeys.ArrowLeft || !!touchKeys.ArrowRight],
@@ -350,7 +351,6 @@ function recomputeTouchKeys() {
       var dx = p.x - cx;
       if (dx < -dead) next.ArrowLeft = true;
       else if (dx > dead) next.ArrowRight = true;
-      if (p.zone === "steerFlick" && p.startY - p.y > 22) boostHeld = true;
     } else if (p.zone === "left") {
       leftHeld = true;
     } else if (p.zone === "right") {

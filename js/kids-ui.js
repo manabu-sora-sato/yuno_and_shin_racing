@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.42
+ * Version: 0.43
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -110,7 +110,7 @@
       root.innerHTML =
         '<section class="kids-card">' +
           '<img class="kids-title-logo" src="img/yunoshinlogo.jpeg?v=028" alt="ユノ＆シンレーシング" loading="eager">' +
-          '<div class="kids-version">キッズ版 <span>v0.42</span></div>' +
+          '<div class="kids-version">キッズ版 <span>v0.43</span></div>' +
 
           '<p class="kids-lead">どちらで あそぶ？</p>' +
           '<div class="kids-choice-grid">' +
@@ -149,7 +149,7 @@
           '<p class="kids-lead">そうさを えらぼう</p>' +
           '<div class="kids-tablet-layout-setting"><strong>タブレットそうさパネル</strong><div class="kids-tablet-layout-list">' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 1 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-1" ' + (tabletControlLayout === 1 ? "checked" : "") + '><span class="kids-layout-number">1</span><span class="kids-layout-preview"><b class="mini-steer">← →</b><b class="mini-brake">ブレーキ</b><b class="mini-accel">アクセル<br>↑ブースト</b></span><span class="kids-layout-description">アクセルを上フリックでブースト</span></label>' +
-            '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 2 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-2" ' + (tabletControlLayout === 2 ? "checked" : "") + '><span class="kids-layout-number">2</span><span class="kids-layout-preview"><b class="mini-accel">アクセル</b><b class="mini-brake">ブレーキ</b><b class="mini-steer">← →<small>↑フリック</small></b></span><span class="kids-layout-description">左右エリアを上フリックでブースト</span></label>' +
+            '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 2 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-2" ' + (tabletControlLayout === 2 ? "checked" : "") + '><span class="kids-layout-number">2</span><span class="kids-layout-preview"><span class="mini-accel-stack"><b class="mini-boost">ブースト</b><b class="mini-accel">アクセル</b></span><b class="mini-brake">ブレーキ</b><b class="mini-steer">← →</b></span><span class="kids-layout-description">アクセルの上にブーストボタン</span></label>' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 3 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-3" ' + (tabletControlLayout === 3 ? "checked" : "") + '><span class="kids-layout-number">3</span><span class="kids-layout-preview"><b class="mini-steer">←</b><b class="mini-brake">ブレーキ</b><b class="mini-steer">→</b></span><span class="kids-layout-description">アクセル自動・左右同時押しでブースト</span></label>' +
             '<label class="kids-tablet-layout-card ' + (tabletControlLayout === 4 ? "selected" : "") + '"><input type="radio" name="kidsTabletLayout" data-action="tablet-layout-4" ' + (tabletControlLayout === 4 ? "checked" : "") + '><span class="kids-layout-number">4</span><span class="kids-layout-preview"><b class="mini-steer">←</b><b class="mini-boost">ブースト</b><b class="mini-brake">ブレーキ</b><b class="mini-boost">ブースト</b><b class="mini-steer">→</b></span><span class="kids-layout-description">アクセル自動・左右にブーストボタン</span></label>' +
           '</div></div>' +
@@ -349,8 +349,8 @@
     if (sidePanels[2]) {
       sidePanels[2].innerHTML = '<div class="ptitle">そうさ</div>Space：ブースト<br>↓を 3びょう おすと リタイア<br>スマホは がめんのボタンを つかってね。';
     }
-    var steerHint = document.querySelector(".vSteerSub");
-    if (steerHint) steerHint.textContent = "ひだり・みぎ";
+    var steerHints = document.querySelectorAll(".vSteerSub");
+    steerHints.forEach(function (hint) { hint.textContent = "ひだり・みぎ"; });
     var brakeZone = document.getElementById("vBrakeZone");
     if (brakeZone) brakeZone.innerHTML = "ブレーキ";
     var turboBadge = document.querySelector(".vTurboBadge");
@@ -455,6 +455,14 @@
       if (!button || button.disabled) return;
       if (typeof unlockAudio === "function") unlockAudio();
       handleAction(button.getAttribute("data-action"));
+      // 画面を再描画した後、スマホでもメニュー先頭から表示する。
+      window.requestAnimationFrame(function () {
+        if (!root) return;
+        root.scrollTop = 0;
+        var activeCard = root.querySelector(".kids-card");
+        if (activeCard) activeCard.scrollTop = 0;
+        window.scrollTo(0, 0);
+      });
     });
     document.body.appendChild(root);
 

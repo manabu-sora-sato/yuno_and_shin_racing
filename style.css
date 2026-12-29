@@ -686,3 +686,20 @@ body.kids-mode.kids-racing .vPadDock[data-layout="4"] .vPadLayout4{display:flex}
  .kids-layout-preview b{font-size:10px;padding:4px 2px}
  .kids-layout-description{font-size:11px}
 }
+
+
+/* v0.43: レイアウト2はアクセルの上に独立したブーストボタンを配置 */
+.vPadLayout2 .vPadAccelStack{
+  display:flex;flex:0 0 120px;min-width:0;height:112px;
+  flex-direction:column;align-items:stretch;gap:4px;
+}
+.vPadLayout2 .vPadAccelStack .vBoost{width:100%;height:38px;flex:0 0 38px;font-size:12px}
+.vPadLayout2 .vPadAccelStack .vAccelTurbo{width:100%;height:auto;min-height:0;flex:1;padding:4px}
+@media(max-width:560px){
+  .vPadLayout2 .vPadAccelStack{flex-basis:82px;height:104px;gap:3px}
+  .vPadLayout2 .vPadAccelStack .vBoost{height:34px;flex-basis:34px;font-size:10px}
+}
+
+/* v0.43: 操作方法の見本でもブーストをアクセルの上に表示 */
+.kids-layout-preview .mini-accel-stack{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.kids-layout-preview .mini-accel-stack b{flex:1;min-height:0}

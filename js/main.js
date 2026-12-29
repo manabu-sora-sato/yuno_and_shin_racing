@@ -47,8 +47,10 @@ window.addEventListener("DOMContentLoaded", function() {
   var resultPrevBtn = document.getElementById("resultPrevBtn");
   var resultNextBtn = document.getElementById("resultNextBtn");
   var resultFinishBtn = document.getElementById("resultFinishBtn");
+  var resultReplayBtn = document.getElementById("resultReplayBtn");
   if (resultPrevBtn) resultPrevBtn.onclick = function() { if (typeof goPrevRaceResultStep === "function") goPrevRaceResultStep(); };
   if (resultNextBtn) resultNextBtn.onclick = function() { if (typeof goNextRaceResultStep === "function") goNextRaceResultStep(); };
+  if (resultReplayBtn) resultReplayBtn.onclick = function() { if (typeof replaySameRace === "function") replaySameRace(); };
   var postRaceModeChoices = document.querySelectorAll("[data-post-race-mode]");
   for (var prm = 0; prm < postRaceModeChoices.length; prm++) {
     postRaceModeChoices[prm].onclick = function() {

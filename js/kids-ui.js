@@ -1,6 +1,6 @@
 /*
  * FormulaStyle キッズ版 UIフロー
- * Version: 0.44
+ * Version: 0.45
  * タイトル画像・キャラクター選択画像・ハードモード演出を担当します。
  * キッズ版の固定ルールと難易度別ライバル編成を設定します。
  */
@@ -222,7 +222,7 @@
           '<div class="kids-choice-grid">' +
             '<button type="button" class="kids-choice ' + (selectedDifficulty === "easy" ? "selected" : "") + '" data-action="choose-easy">' +
               '<strong>かんたん</strong><span>はじめてでも あんしん</span></button>' +
-            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + (!getProgress().easyCleared ? " kids-choice-locked" : "") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled aria-disabled=\"true\"" : "") + '>' +
+            '<button type="button" class="kids-choice ' + (selectedDifficulty === "hard" ? "selected" : "") + (getProgress().easyCleared ? " kids-choice-unlocked" : " kids-choice-locked") + '" data-action="choose-hard"' + (!getProgress().easyCleared ? " disabled aria-disabled=\"true\"" : "") + '>' +
               '<strong>むずかしい</strong><span>' + (getProgress().easyCleared ? (selectedMode === "story" ? "なぞの ライバルが とうじょう" : "はやい ライバルが とうじょう") : "かんたんを くりあすると あそべるよ") + '</span></button>' +
           '</div>' +
           (selectedMode === "story" ? "" : makeButton("つぎへ", "open-course", "kids-primary")) +

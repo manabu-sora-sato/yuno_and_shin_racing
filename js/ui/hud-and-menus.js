@@ -271,6 +271,14 @@ function returnToSetupScreen() {
   playTone(520, 0.08, "triangle", 0.06);
 }
 
+// 現在のコース・難易度・車両・ゲームモードを維持して、同じレースを最初から再開します。
+function replaySameRace() {
+  if (!raceResultState || !raceResultState.isOpen || !raceResultState.summary) return;
+  var playerResult = raceResultState.summary.playerEntry;
+  if (!playerResult || Number(playerResult.rank) <= 1) return;
+  executeDirectMainRace();
+}
+
 function executeDirectMainRace() {
   unlockAudio();
   clearQualifyingData();

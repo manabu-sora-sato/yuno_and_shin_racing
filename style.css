@@ -703,3 +703,9 @@ body.kids-mode.kids-racing .vPadDock[data-layout="4"] .vPadLayout4{display:flex}
 /* v0.43: 操作方法の見本でもブーストをアクセルの上に表示 */
 .kids-layout-preview .mini-accel-stack{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
 .kids-layout-preview .mini-accel-stack b{flex:1;min-height:0}
+
+
+/* Kids Edition v0.45: 解放済みの「むずかしい」は通常の選択肢と同じ色で表示 */
+.kids-choice.kids-choice-unlocked{background:#fff!important;border-color:#d0d9e5!important;color:#172b4d!important;filter:none!important;opacity:1!important;cursor:pointer!important;}
+.kids-choice.kids-choice-unlocked:not(.selected){box-shadow:0 4px 0 #c4cfdd!important;}
+.kids-choice.kids-choice-unlocked.selected{background:#fff8dc!important;border-color:#f2b900!important;box-shadow:0 4px 0 #d59f00!important;}

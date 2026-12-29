@@ -75,7 +75,7 @@ window.addEventListener("DOMContentLoaded", function() {
   vBrakeZone = document.getElementById("vBrakeZone");
   vAccelTurboZone = document.getElementById("vAccelTurboZone");
   [
-    ["vAccelButtonZone", "accelButton"], ["vBrakeButtonZone", "brake"],
+    ["vAccelButtonZone", "accelButton"], ["vBoostAboveAccelZone", "boost"], ["vBrakeButtonZone", "brake"],
     ["vSteerFlickZone", "steerFlick"], ["vLeftButtonZone", "left"],
     ["vRightButtonZone", "right"], ["vBrakeAutoZone", "brake"],
     ["vLeftButton4Zone", "left"], ["vRightButton4Zone", "right"],
